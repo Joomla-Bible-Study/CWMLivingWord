@@ -13,14 +13,14 @@
     "npm": ">=10.1.0"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.65.1",
-    "@rollup/plugin-terser": "^1.0.2",
+    "@playwright/test": "^1.65.2",
+    "@rollup/plugin-terser": "^1.1.0",
     "csso": "^5.0.5",
-    "eslint": "^10.15.0",
-    "globals": "^17.14.0",
-    "rollup": "^4.68.5",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "rollup": "^4.70.0",
     "rollup-plugin-gzip": "^4.2.3"
   },
   "scripts": {
