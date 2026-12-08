@@ -301,6 +301,7 @@
     },
     "ars": {
         "endpoint": "https://www.christianwebministries.org",
+        "timezone": "America/Chicago",
         "categoryId": 7,
         "updateStreamId": 6,
         "environments": [
