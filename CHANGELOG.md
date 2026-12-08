@@ -9,7 +9,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- **CWM LivingWord is licensed under the GNU General Public License version 3 or later,** the license of the LivingWord component by Mike Leeper (MLWebTechnologies) that it is based on. Every code file's header and every installer manifest now credit that original, and `LICENSE.txt` and `copyright.txt` give the license text and both copyrights.
+- **CWM LivingWord is licensed under the GNU General Public License version 3 or later,** the license of the LivingWord component by Mike Leeper (MLWebTechnologies) that it is based on. Every code file's header and every installer manifest now credit that original, and `LICENSE.txt` and `copyright.txt`, which install with the component in `administrator/components/com_livingword/`, give the license text and both copyrights.
 
 ### Deprecated
 
