@@ -7,6 +7,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- **CWM LivingWord is licensed under the GNU General Public License version 3 or later,** the license of the LivingWord component by Mike Leeper (MLWebTechnologies) that it is based on. Every code file's header and every installer manifest now credit that original, and `LICENSE.txt` and `copyright.txt` give the license text and both copyrights.
+
 ### Deprecated
 
 - **PHP 8.3 support ends with Proclaim 11.** PHP 8.3 is supported until Proclaim 11 is released. From then on, the CWM extensions, this one included, require PHP 8.4 or later.
