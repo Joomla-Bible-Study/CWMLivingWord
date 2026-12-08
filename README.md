@@ -4,7 +4,7 @@ LivingWord (`com_livingword`) is a Joomla 5/6 Bible reading plan component maint
 
 Originally created by Mike Leeper (MLWebTechnologies) as a Joomla 3.x component, it has been rebuilt for Joomla 5+ with namespaced MVC, PSR-4 autoloading, and PHP 8.3+ patterns.
 
-**License:** GPL-2.0-or-later | **Current version:** see [Releases](https://github.com/Joomla-Bible-Study/CWMLivingWord/releases) (`build/versions.json` in the repo)
+**License:** GPL-3.0-or-later | **Current version:** see [Releases](https://github.com/Joomla-Bible-Study/CWMLivingWord/releases) (`build/versions.json` in the repo)
 
 ## Requirements
 
@@ -142,4 +142,4 @@ The build, dev and release tooling comes from [cwm-build-tools](https://github.c
 
 ## License
 
-GNU General Public License version 2 or later.
+GNU General Public License version 3 or later, the license of the LivingWord component for Joomla by Mike Leeper (MLWebTechnologies), which CWM LivingWord is based on. See [LICENSE.txt](LICENSE.txt) and [copyright.txt](copyright.txt).
