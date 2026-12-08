@@ -1,10 +1,12 @@
 <?php
 
 /**
+ * Based on LivingWord by Mike Leeper (MLWebTechnologies), Copyright (C) 2008-2014.
+ *
  * @package    Livingword.Plugin
  * @subpackage Task.Livingword
  * @copyright  (C) 2026 CWM Team All rights reserved
- * @license    GNU General Public License version 2 or later; see LICENSE.txt
+ * @license    GNU General Public License version 3 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
