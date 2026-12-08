@@ -44,6 +44,33 @@ class Com_livingwordInstallerScript
     protected string $minimumJoomla = '5.0.0';
 
     /**
+     * Norwegian files that releases before 5.8.2 installed under no-NO.
+     *
+     * Joomla's Norwegian (Bokmål) pack uses nb-NO, so they were never read. The
+     * component's language entries placed them in Joomla's own language folders,
+     * wherever a no-NO folder existed. Paths are relative to the site root.
+     *
+     * @var    string[]
+     * @since  5.8.2
+     */
+    private const array OBSOLETE_NORWEGIAN_FILES = [
+        'administrator/language/no-NO/com_livingword.ini',
+        'administrator/language/no-NO/com_livingword.sys.ini',
+        'language/no-NO/com_livingword.ini',
+    ];
+
+    /**
+     * Norwegian folders that the module and the task plugin copied under no-NO.
+     *
+     * @var    string[]
+     * @since  5.8.2
+     */
+    private const array OBSOLETE_NORWEGIAN_FOLDERS = [
+        'modules/mod_livingword/language/no-NO',
+        'plugins/task/livingword/language/no-NO',
+    ];
+
+    /**
      * Method to install the extension.
      *
      * @param   InstallerAdapter  $adapter  The adapter calling this method
@@ -179,6 +206,8 @@ class Com_livingwordInstallerScript
             // the library child had not been stored yet at our postflight.
             $this->registerScriptureConsumer();
 
+            self::removeObsoleteNorwegianFiles(JPATH_ROOT);
+
             Factory::getApplication()->enqueueMessage(
                 sprintf('CWM LivingWord has been updated to version %s.', $version),
                 'message'
@@ -186,6 +215,50 @@ class Com_livingwordInstallerScript
         }
 
         return true;
+    }
+
+    /**
+     * Remove the Norwegian copies that releases before 5.8.2 left under no-NO.
+     *
+     * Only Living Word's own files and folders go. Joomla's no-NO language
+     * folders stay, since another extension may still use them. A file that
+     * can't be removed is left alone: the update must not fail over it.
+     *
+     * @param   string  $root  The site root
+     *
+     * @return  int  How many files and folders were removed
+     *
+     * @since   5.8.2
+     */
+    private static function removeObsoleteNorwegianFiles(string $root): int
+    {
+        $removed = 0;
+
+        foreach (self::OBSOLETE_NORWEGIAN_FILES as $file) {
+            if (is_file($root . '/' . $file) && @unlink($root . '/' . $file)) {
+                $removed++;
+            }
+        }
+
+        foreach (self::OBSOLETE_NORWEGIAN_FOLDERS as $folder) {
+            $path = $root . '/' . $folder;
+
+            if (!is_dir($path)) {
+                continue;
+            }
+
+            foreach (glob($path . '/*') ?: [] as $file) {
+                if (is_file($file)) {
+                    @unlink($file);
+                }
+            }
+
+            if (@rmdir($path)) {
+                $removed++;
+            }
+        }
+
+        return $removed;
     }
 
     /**
