@@ -25,6 +25,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   - **The cause:** `#__livingword_notes`, added in 5.2.0, was the one table the uninstall left in place. Its notes stayed in the database, and a reinstall brought them back.
   - **Now:** the uninstall drops it, and a test checks that the uninstall drops every table the install creates.
 - **Norwegian sites see Living Word in Norwegian.** The translation shipped under the language tag `no-NO`, but Joomla's Norwegian (Bokmål) pack uses `nb-NO`, so Joomla never loaded it. It now ships as `nb-NO`, and an update removes the old `no-NO` copies from Joomla's language folders, the module and the task plugin.
+- **The module's German description closes its quote.** It opened „LivingWord with a German quote and closed it with a plain ", which Joomla's language debug reports. It now closes with “, as the module's other German file does.
 - **Translations keep Living Word's name.** Machine translation had renamed it in 51 values, such as "Живое Слово" and "Palabra viva". Each now names LivingWord as written, and `languages.protectedTerms` keeps it that way in later translation syncs.
 - **Importing reading plan details from CSV no longer raises a PHP deprecation on PHP 8.4 and 8.5.** The import called `fgetcsv()` without its `$escape` argument, which PHP 8.4 deprecates. It now passes the old default, a backslash, explicitly, so every file is read exactly as before.
 
