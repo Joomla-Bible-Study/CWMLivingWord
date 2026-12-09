@@ -201,8 +201,8 @@ class Com_livingwordInstallerScript
      *
      * Each table in {@see LEGACY_TABLES} counts when it exists without the
      * column the current version has. Only a fresh install asks: CWM's own
-     * uninstall drops its tables, and an update brings older CWM tables up to
-     * date itself, as 5.6.0 did when it gave links their catid.
+     * uninstall drops these three tables, and an update brings older CWM
+     * tables up to date itself, as 5.6.0 did when it gave links their catid.
      *
      * @param   array<string, list<string>|null>  $columns  Each table's column names, or null where it doesn't exist
      *
