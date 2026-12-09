@@ -13,6 +13,20 @@ Originally created by Mike Leeper (MLWebTechnologies) as a Joomla 3.x component,
   - PHP 8.3 is supported until Proclaim 11 is released. From then on, the CWM extensions, this one included, require PHP 8.4 or later.
 - MySQL 8.0+ / MariaDB 10.4+
 
+## Coming from LivingWord 3.x for Joomla 3
+
+CWM LivingWord was rebuilt from LivingWord 3.x, not upgraded from it. Nothing carries a 3.x site's plans, links or subscribers across: there's no upgrade path, and no importer yet ([#249](https://github.com/Joomla-Bible-Study/CWMLivingWord/issues/249) tracks one). Install it fresh.
+
+On a database that ever ran LivingWord 3.x, clear its tables first:
+- **Why:** 3.x's uninstall left its tables in place, and this installer keeps a table that already exists. So `#__livingword_plans`, `#__livingword_plans_details` and `#__livingword_links` would stay in their 3.x shape and break the component.
+- **What the installer does:** it now stops and names them.
+
+To clear them:
+
+1. Back up anything you need from `#__livingword` (3.x's subscribers), `#__livingword_plans`, `#__livingword_plans_details` and `#__livingword_links`. `#__` stands for the site's table prefix.
+2. Drop those four tables.
+3. Install CWM LivingWord.
+
 ## What's in the Package
 
 Install `pkg_livingword-{version}.zip` through Joomla's Extension Manager. It contains:
