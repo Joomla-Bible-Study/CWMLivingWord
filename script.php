@@ -73,6 +73,24 @@ class Com_livingwordInstallerScript
     ];
 
     /**
+     * Tables LivingWord 3.x shares with this version, each with a column the
+     * current version has and the 3.x one lacks.
+     *
+     * 3.x's uninstall SQL left its tables in place, its DROP statements being
+     * commented out. install.mysql.utf8.sql creates each table only if it is
+     * missing. So on a database that ever ran 3.x, these keep their 3.x columns
+     * and the component fails on the first query that needs a current one.
+     *
+     * @var    array<string, string>
+     * @since  5.8.2
+     */
+    private const array LEGACY_TABLES = [
+        '#__livingword_plans'         => 'title',
+        '#__livingword_plans_details' => 'plan_id',
+        '#__livingword_links'         => 'catid',
+    ];
+
+    /**
      * Method to install the extension.
      *
      * @param   InstallerAdapter  $adapter  The adapter calling this method
@@ -146,7 +164,88 @@ class Com_livingwordInstallerScript
             return false;
         }
 
+        // A database that once ran LivingWord 3.x still has its tables, and the
+        // install SQL keeps a table that exists, 3.x columns and all.
+        if ($route === 'install' || $route === 'discover_install') {
+            try {
+                $legacy = self::legacyTables($this->tableColumns(array_keys(self::LEGACY_TABLES)));
+            } catch (\Throwable) {
+                // A check that can't read the schema doesn't stop the install.
+                $legacy = [];
+            }
+
+            if ($legacy !== []) {
+                $db = Factory::getContainer()->get(DatabaseInterface::class);
+
+                Factory::getApplication()->enqueueMessage(
+                    Text::sprintf(
+                        'This database still has tables from LivingWord 3.x for Joomla 3: %s. CWM LivingWord cannot use them, '
+                        . 'and its installer keeps a table that already exists. There is no upgrade path from 3.x. Back up '
+                        . 'anything you need from these tables, and from %s (3.x\'s subscribers) if it exists, drop them, '
+                        . 'then install again.',
+                        implode(', ', array_map([$db, 'replacePrefix'], $legacy)),
+                        $db->replacePrefix('#__livingword')
+                    ),
+                    'error'
+                );
+
+                return false;
+            }
+        }
+
         return true;
+    }
+
+    /**
+     * Which tables are still in their LivingWord 3.x shape.
+     *
+     * Each table in {@see LEGACY_TABLES} counts when it exists without the
+     * column the current version has. Only a fresh install asks: CWM's own
+     * uninstall drops these three tables, and an update brings older CWM
+     * tables up to date itself, as 5.6.0 did when it gave links their catid.
+     *
+     * @param   array<string, list<string>|null>  $columns  Each table's column names, or null where it doesn't exist
+     *
+     * @return  list<string>  The 3.x tables, with the #__ prefix
+     *
+     * @since   5.8.2
+     */
+    private static function legacyTables(array $columns): array
+    {
+        $legacy = [];
+
+        foreach (self::LEGACY_TABLES as $table => $column) {
+            if (($columns[$table] ?? null) !== null && !\in_array($column, $columns[$table], true)) {
+                $legacy[] = $table;
+            }
+        }
+
+        return $legacy;
+    }
+
+    /**
+     * The column names of each table, or null for a table that doesn't exist.
+     *
+     * @param   string[]  $tables  Table names with the #__ prefix
+     *
+     * @return  array<string, list<string>|null>  Keyed by the names given
+     *
+     * @since   5.8.2
+     */
+    private function tableColumns(array $tables): array
+    {
+        $db       = Factory::getContainer()->get(DatabaseInterface::class);
+        $existing = array_map('strtolower', $db->getTableList());
+        $columns  = [];
+
+        foreach ($tables as $table) {
+            $name            = $db->replacePrefix($table);
+            $columns[$table] = \in_array(strtolower($name), $existing, true)
+                ? array_keys($db->getTableColumns($name))
+                : null;
+        }
+
+        return $columns;
     }
 
     /**
