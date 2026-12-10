@@ -36,6 +36,33 @@
 <changelogs>
 
     <!-- ============================================================ -->
+    <!-- 5.8.2                                                    -->
+    <!-- ============================================================ -->
+    <changelog>
+        <element>pkg_livingword</element>
+        <type>package</type>
+        <version>5.8.2</version>
+        <date>2026-12-10</date>
+        <security>
+            <item>The Utilities screen and its tasks need LivingWord's Configure permission and a form token, and backups no longer include subscribers' unsubscribe and email-action tokens.</item>
+        </security>
+        <fix>
+            <item>The Chronological and Biographical stock plans read in the right order. Updating moves 17 readings back to their days.</item>
+            <item>Installing on a database that ran LivingWord 3.x stops and says why.</item>
+            <item>Uninstalling removes readers' notes along with LivingWord's other tables.</item>
+            <item>Norwegian sites see LivingWord in Norwegian: the translation now ships as nb-NO.</item>
+            <item>Every translation keeps LivingWord's name, and the module's German description closes its quote.</item>
+        </fix>
+        <change>
+            <item>Bundles CWM Scripture 1.2.29, with library 1.1.33. Translation management no longer depends on the ScriptureLinks content plugin.</item>
+            <item>LivingWord is licensed under the GNU GPL version 3 or later, the license of the original LivingWord by Mike Leeper that it is based on.</item>
+        </change>
+        <note>
+            <item>PHP 8.3 is supported until CWM Proclaim 11 is released. From then on, LivingWord and the other CWM extensions require PHP 8.4 or later.</item>
+        </note>
+    </changelog>
+
+    <!-- ============================================================ -->
     <!-- 5.8.1                                                    -->
     <!-- ============================================================ -->
     <changelog>

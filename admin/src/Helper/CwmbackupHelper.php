@@ -18,7 +18,7 @@ namespace CWM\Component\Livingword\Administrator\Helper;
 /**
  * Builds the rows of the Utilities backup.
  *
- * @since  __DEPLOY_VERSION__
+ * @since  5.8.2
  */
 final class CwmbackupHelper
 {
@@ -31,7 +31,7 @@ final class CwmbackupHelper
      * ones the next time it emails a subscriber who has none.
      *
      * @var    array<string, list<string>>
-     * @since  __DEPLOY_VERSION__
+     * @since  5.8.2
      */
     public const array OMITTED = [
         '#__livingword_users' => ['unsubscribe_token', 'action_token'],
@@ -46,7 +46,7 @@ final class CwmbackupHelper
      *
      * @return  list<string>  The values in column order; NULL for a null or omitted column
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.8.2
      */
     public static function rowValues(string $table, array $row, callable $quote): array
     {
