@@ -16,6 +16,7 @@ namespace CWM\Component\Livingword\Administrator\Controller;
 
 // phpcs:enable PSR1.Files.SideEffects
 
+use CWM\Component\Livingword\Administrator\Helper\CwmbackupHelper;
 use CWM\Component\Livingword\Administrator\Helper\CwmcsvimportHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
@@ -46,6 +47,34 @@ class CwmutilitiesController extends BaseController
         '#__livingword_groups',
         '#__livingword_group_members',
     ];
+
+    /**
+     * Run a Utilities task, for a user with LivingWord's Configure permission
+     * and a form token.
+     *
+     * Each task acts on every subscriber at once: Backup hands over their rows,
+     * and the others change LivingWord's tables. So they need `core.admin` on
+     * the component, not just access to it, and a POST carrying the form token.
+     *
+     * @param   string  $task  The task to run
+     *
+     * @return  mixed  What the task returns
+     *
+     * @throws  \RuntimeException  403 when the user may not configure LivingWord
+     *
+     * @since   __DEPLOY_VERSION__
+     */
+    #[\Override]
+    public function execute($task): mixed
+    {
+        if (!$this->app->getIdentity()?->authorise('core.admin', 'com_livingword')) {
+            throw new \RuntimeException(Text::_('JLIB_APPLICATION_ERROR_ACCESS_FORBIDDEN'), 403);
+        }
+
+        $this->checkToken();
+
+        return parent::execute($task);
+    }
 
     /**
      * Optimize all LivingWord database tables.
@@ -116,9 +145,7 @@ class CwmutilitiesController extends BaseController
             $rows = $db->loadAssocList();
 
             foreach ($rows as $row) {
-                $values = array_map(function ($v) use ($db) {
-                    return $v === null ? 'NULL' : $db->quote($v);
-                }, $row);
+                $values = CwmbackupHelper::rowValues($table, $row, [$db, 'quote']);
 
                 $output .= 'INSERT INTO ' . $db->quoteName($realTable) . ' VALUES (' . implode(', ', $values) . ");\n";
             }
