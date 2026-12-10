@@ -158,6 +158,33 @@ const EXPECTATIONS = [
             ],
         ],
     ],
+
+    // 5.8.2.sql only moves stock readings back to their days: data, no DDL. The
+    // entry exists because the gate fails an update file that has none, and it
+    // carries 5.7.2's expectations forward because they are cumulative.
+    '5.8.2' => [
+        'tables'  => ['livingword_notes', 'livingword_tools'],
+        'columns' => [
+            'livingword_groups'   => ['join_mode'],
+            'livingword_users'    => ['action_token', 'audio_version', 'email_hour', 'timezone'],
+            'livingword_links'    => ['catid'],
+            'livingword_progress' => ['passage_index'],
+        ],
+        'indexes' => [
+            'livingword_users'    => ['idx_action_token'],
+            'livingword_links'    => ['idx_catid'],
+            'livingword_progress' => [
+                'idx_user_plan_day_passage' => [
+                    'unique'  => true,
+                    'columns' => ['user_id', 'plan_id', 'day', 'passage_index'],
+                ],
+                'idx_user_plan_day' => [
+                    'unique'  => false,
+                    'columns' => ['user_id', 'plan_id', 'day'],
+                ],
+            ],
+        ],
+    ],
 ];
 
 /** Every table install.sql is expected to create, regardless of version. */
