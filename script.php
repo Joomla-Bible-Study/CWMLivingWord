@@ -91,6 +91,24 @@ class Com_livingwordInstallerScript
     ];
 
     /**
+     * The name each LivingWord 3.x table is renamed to, out of this version's
+     * way, by its 3.x name. `#__livingword` holds 3.x's subscribers.
+     *
+     * The import in Utilities reads the tables under these names. A test holds
+     * this list and the import's together, as this script can't load the
+     * component's classes.
+     *
+     * @var    array<string, string>
+     * @since  __DEPLOY_VERSION__
+     */
+    private const array LEGACY_RENAMES = [
+        '#__livingword_plans'         => '#__livingword3_plans',
+        '#__livingword_plans_details' => '#__livingword3_plans_details',
+        '#__livingword_links'         => '#__livingword3_links',
+        '#__livingword'               => '#__livingword3',
+    ];
+
+    /**
      * Method to install the extension.
      *
      * @param   InstallerAdapter  $adapter  The adapter calling this method
@@ -169,6 +187,11 @@ class Com_livingwordInstallerScript
         if ($route === 'install' || $route === 'discover_install') {
             try {
                 $legacy = self::legacyTables($this->tableColumns(array_keys(self::LEGACY_TABLES)));
+
+                // 3.x's subscribers have a table of their own, renamed with the rest.
+                if ($legacy !== [] && $this->tableColumns(['#__livingword'])['#__livingword'] !== null) {
+                    $legacy[] = '#__livingword';
+                }
             } catch (\Throwable) {
                 // A check that can't read the schema doesn't stop the install.
                 $legacy = [];
@@ -179,12 +202,12 @@ class Com_livingwordInstallerScript
 
                 Factory::getApplication()->enqueueMessage(
                     Text::sprintf(
-                        'This database still has tables from LivingWord 3.x for Joomla 3: %s. CWM LivingWord cannot use them, '
-                        . 'and its installer keeps a table that already exists. There is no upgrade path from 3.x. Back up '
-                        . 'anything you need from these tables, and from %s (3.x\'s subscribers) if it exists, drop them, '
-                        . 'then install again.',
+                        'This database still has tables from LivingWord 3.x for Joomla 3: %s. CWM LivingWord\'s installer '
+                        . 'keeps a table that already exists, so it cannot create its own. Rename them, then install again. '
+                        . 'Once it is installed, Utilities, on LivingWord\'s dashboard, can import their plans, links and '
+                        . 'subscribers. To rename them, run this SQL: %s',
                         implode(', ', array_map([$db, 'replacePrefix'], $legacy)),
-                        $db->replacePrefix('#__livingword')
+                        self::renameSql($legacy, static fn (string $table): string => $db->quoteName($db->replacePrefix($table)))
                     ),
                     'error'
                 );
@@ -221,6 +244,31 @@ class Com_livingwordInstallerScript
         }
 
         return $legacy;
+    }
+
+    /**
+     * The statement that renames LivingWord 3.x's tables to the names the
+     * import reads them from.
+     *
+     * Only the tables given are named, as RENAME TABLE fails as a whole when
+     * one of them is missing.
+     *
+     * @param   list<string>               $tables  The 3.x tables on this database, with the #__ prefix
+     * @param   callable(string): string  $name    Gives a table's quoted name with the site's prefix
+     *
+     * @return  string  One RENAME TABLE statement
+     *
+     * @since   __DEPLOY_VERSION__
+     */
+    private static function renameSql(array $tables, callable $name): string
+    {
+        $renames = [];
+
+        foreach ($tables as $table) {
+            $renames[] = $name($table) . ' TO ' . $name(self::LEGACY_RENAMES[$table]);
+        }
+
+        return 'RENAME TABLE ' . implode(', ', $renames) . ';';
     }
 
     /**

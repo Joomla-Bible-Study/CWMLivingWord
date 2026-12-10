@@ -107,5 +107,24 @@ use Joomla\CMS\Router\Route;
                 </form>
             </div>
         </div>
+
+        <?php if ($this->legacyTables !== []) : ?>
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h3 class="card-title"><?php echo Text::_('COM_LIVINGWORD_IMPORT3X'); ?></h3>
+                </div>
+                <div class="card-body">
+                    <p><?php echo Text::_('COM_LIVINGWORD_IMPORT3X_DESC'); ?></p>
+                    <p><?php echo Text::sprintf('COM_LIVINGWORD_IMPORT3X_FOUND', htmlspecialchars(implode(', ', $this->legacyTables), ENT_QUOTES, 'UTF-8')); ?></p>
+                    <form action="<?php echo Route::_('index.php?option=com_livingword'); ?>" method="post">
+                        <button type="submit" name="task" value="cwmutilities.import3x" class="btn btn-primary">
+                            <span class="icon-upload" aria-hidden="true"></span>
+                            <?php echo Text::_('COM_LIVINGWORD_IMPORT3X_RUN'); ?>
+                        </button>
+                        <?php echo HTMLHelper::_('form.token'); ?>
+                    </form>
+                </div>
+            </div>
+        <?php endif; ?>
     </div>
 </div>

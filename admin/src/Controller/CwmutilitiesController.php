@@ -16,8 +16,13 @@ namespace CWM\Component\Livingword\Administrator\Controller;
 
 // phpcs:enable PSR1.Files.SideEffects
 
+use CWM\Component\Livingword\Administrator\Field\BibleVersionField;
 use CWM\Component\Livingword\Administrator\Helper\CwmbackupHelper;
 use CWM\Component\Livingword\Administrator\Helper\CwmcsvimportHelper;
+use CWM\Component\Livingword\Administrator\Import\LegacyImporter;
+use CWM\Component\Livingword\Administrator\Import\LegacyImportReport;
+use CWM\Component\Livingword\Administrator\Import\LinkCategoryResolver;
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\BaseController;
@@ -278,6 +283,101 @@ class CwmutilitiesController extends BaseController
 
         $app->enqueueMessage(Text::sprintf('COM_LIVINGWORD_CSV_RESULT', $imported, $errors));
         $this->setRedirect(Route::_('index.php?option=com_livingword&view=cwmutilities', false));
+    }
+
+    /**
+     * Import plans, links and subscribers from LivingWord 3.x's renamed tables.
+     *
+     * Running it again adds only what is still missing, so after a failure it
+     * carries on from where it stopped.
+     *
+     * @return  void
+     *
+     * @since   __DEPLOY_VERSION__
+     */
+    public function import3x(): void
+    {
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
+
+        $this->setRedirect(Route::_('index.php?option=com_livingword&view=cwmutilities', false));
+
+        try {
+            $report = (new LegacyImporter(
+                $db,
+                new LinkCategoryResolver($db),
+                array_keys(BibleVersionField::VERSIONS),
+                (string) ComponentHelper::getParams('com_livingword')->get('config_bible_version', 'kjv')
+            ))->run();
+        } catch (\Throwable $e) {
+            $this->app->enqueueMessage(Text::sprintf('COM_LIVINGWORD_IMPORT3X_FAILED', $e->getMessage()), 'error');
+
+            return;
+        }
+
+        $this->reportImport($report);
+    }
+
+    /**
+     * Tell the administrator what the import brought over and what it couldn't.
+     *
+     * @param   LegacyImportReport  $report  The import's report
+     *
+     * @return  void
+     *
+     * @since   __DEPLOY_VERSION__
+     */
+    private function reportImport(LegacyImportReport $report): void
+    {
+        $app   = $this->app;
+        $found = array_flip($report->tables);
+
+        if ($found === []) {
+            $app->enqueueMessage(Text::_('COM_LIVINGWORD_IMPORT3X_NONE'), 'warning');
+
+            return;
+        }
+
+        if (isset($found['#__livingword3_plans'], $found['#__livingword3_plans_details'])) {
+            $app->enqueueMessage(Text::sprintf(
+                'COM_LIVINGWORD_IMPORT3X_PLANS',
+                \count($report->plansCreated),
+                $report->readings,
+                \count($report->plansMatched)
+            ));
+        }
+
+        if (isset($found['#__livingword3_links'])) {
+            $app->enqueueMessage(Text::sprintf('COM_LIVINGWORD_IMPORT3X_LINKS', $report->links, $report->linksSkipped));
+        }
+
+        if (isset($found['#__livingword3'])) {
+            $app->enqueueMessage(Text::sprintf(
+                'COM_LIVINGWORD_IMPORT3X_SUBSCRIBERS',
+                $report->subscribers,
+                $report->subscribersSkipped,
+                $report->subscribersWithoutUser
+            ));
+        }
+
+        if ($report->subscribersWithoutPlan > 0) {
+            $app->enqueueMessage(Text::sprintf('COM_LIVINGWORD_IMPORT3X_NO_PLAN', $report->subscribersWithoutPlan), 'warning');
+        }
+
+        if ($report->versionsNotOffered !== []) {
+            $app->enqueueMessage(Text::sprintf('COM_LIVINGWORD_IMPORT3X_VERSIONS', implode(', ', $report->versionsNotOffered)), 'warning');
+        }
+
+        if ($report->unknownBooks !== []) {
+            $app->enqueueMessage(Text::sprintf('COM_LIVINGWORD_IMPORT3X_UNKNOWN_BOOKS', implode(', ', $report->unknownBooks)), 'warning');
+        }
+
+        if ($report->orphanReadings > 0) {
+            $app->enqueueMessage(Text::sprintf('COM_LIVINGWORD_IMPORT3X_ORPHANS', $report->orphanReadings), 'warning');
+        }
+
+        if ($report->figures > 0 || $report->parallelVersions > 0) {
+            $app->enqueueMessage(Text::sprintf('COM_LIVINGWORD_IMPORT3X_DROPPED', $report->figures, $report->parallelVersions), 'warning');
+        }
     }
 
     /**
