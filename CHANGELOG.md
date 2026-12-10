@@ -17,6 +17,9 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **The Chronological and Biographical stock plans read in the right order.**
+  - **The cause:** when the stock plans were converted from LivingWord 3.x, 17 readings got the wrong day, 16 of them day 0. A day's reading is picked by its position in day order, so the Chronological plan opened with John 13-17 and the epistles, the Biographical plan with Exodus 1:1-2:10, and the readings after them moved later.
+  - **Now:** new installs have the right days, and updating moves the 17 readings back on existing sites. A reading you have edited or moved is left as it is. If you're partway through one of these plans, your days shift once, back to the right readings.
 - **Installing on a database that ran LivingWord 3.x stops, and says why.**
   - **The cause:** 3.x's uninstall left its tables in place, and the installer keeps a table that already exists. So the plans, plan details and links tables stayed in their 3.x shape, and the component failed on its first query.
   - **Now:** the installer names those tables and asks for them to be backed up and dropped first.

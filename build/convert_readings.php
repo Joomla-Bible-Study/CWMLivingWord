@@ -138,6 +138,26 @@ function sqlEscape(string $value): string
     return str_replace("'", "''", $value);
 }
 
+/**
+ * The rows of an INSERT's VALUES list, one tuple per line as 3.x wrote them.
+ *
+ * Values are read with str_getcsv(), which understands 3.x's backslash-escaped
+ * apostrophes. A pattern that stopped at the first apostrophe misread every
+ * later value in a row such as `'Jesus Christ\'s Revelation to John'`, and so
+ * gave 16 Chronological readings and one Biographical reading the wrong day.
+ *
+ * @return list<list<string>>  Each row's values; NULL is the string "NULL"
+ */
+function valueRows(string $values): array
+{
+    preg_match_all('/^\((.*)\),?\s*$/m', $values, $lines);
+
+    return array_map(
+        static fn (string $line): array => array_map('trim', str_getcsv($line, ',', "'", '\\')),
+        $lines[1]
+    );
+}
+
 // --- Main ---
 
 $baseDir = dirname(__DIR__);
@@ -172,15 +192,7 @@ echo "-- Source: git commit 0bc45f3 (original Joomla 3 install SQL)\n\n";
 // --- Plans ---
 echo "-- Reading Plans\n";
 $planRows = [];
-preg_match_all("/\(([^)]+)\)/", $plansMatch[1], $planTuples);
-
-foreach ($planTuples[1] as $tuple) {
-    // Parse: 'id','name','description','message','audio','newtest','published','datetime','checked_out','ordering'
-    preg_match_all("/'([^']*)'|NULL|(\d+)/", $tuple, $vals);
-    $values = [];
-    foreach ($vals[0] as $v) {
-        $values[] = trim($v, "'");
-    }
+foreach (valueRows($plansMatch[1]) as $values) {
 
     if (count($values) < 10) {
         continue;
@@ -214,14 +226,7 @@ echo "-- Daily Readings (converted from LWBIBLEBOOK format)\n";
 
 $detailRows = [];
 $readingCount = 0;
-preg_match_all("/\(([^)]+)\)/", $detailsMatch[1], $detailTuples);
-
-foreach ($detailTuples[1] as $tuple) {
-    preg_match_all("/'([^']*)'|NULL|(\d+)/", $tuple, $vals);
-    $values = [];
-    foreach ($vals[0] as $v) {
-        $values[] = trim($v, "'");
-    }
+foreach (valueRows($detailsMatch[1]) as $values) {
 
     if (count($values) < 9) {
         continue;
@@ -260,14 +265,7 @@ foreach ($batches as $i => $batch) {
 // --- Links ---
 echo "-- Resource Links\n";
 $linkRows = [];
-preg_match_all("/\(([^)]+)\)/", $linksMatch[1], $linkTuples);
-
-foreach ($linkTuples[1] as $tuple) {
-    preg_match_all("/'([^']*)'|NULL|(\d+)/", $tuple, $vals);
-    $values = [];
-    foreach ($vals[0] as $v) {
-        $values[] = trim($v, "'");
-    }
+foreach (valueRows($linksMatch[1]) as $values) {
 
     if (count($values) < 9) {
         continue;
