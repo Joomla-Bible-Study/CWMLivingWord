@@ -15,6 +15,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - **PHP 8.3 support ends with Proclaim 11.** PHP 8.3 is supported until Proclaim 11 is released. From then on, the CWM extensions, this one included, require PHP 8.4 or later.
 
+### Security
+
+- **Utilities needs LivingWord's Configure permission, and backups leave out subscribers' email-link tokens.**
+  - **The cause:** Optimize, Check, Repair and Backup checked no form token and no permission beyond opening LivingWord, and answered a plain link. Backup returned every subscriber's row, including the tokens that let an emailed link unsubscribe them or mark their readings complete without a login.
+  - **Now:** every Utilities task, CSV import included, needs the Configure permission (`core.admin`) and a form token, and the Utilities screen needs the same permission. Backups write those two tokens as NULL; LivingWord makes new ones the next time it emails each subscriber.
+
 ### Fixed
 
 - **The Chronological and Biographical stock plans read in the right order.**
