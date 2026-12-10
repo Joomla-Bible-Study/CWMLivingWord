@@ -28,6 +28,7 @@
         ]
     },
     "build": {
+        "verifyManifestEntries": true,
         "_comment": "Builds com_livingword.zip \u2014 the component itself (admin/, site/, api/, media/, livingword.xml, script.php). cwm-package runs this as the 'self' include, then bundles its output with the other 4 sub-zips into pkg_livingword-{version}.zip. The build.outputGlob points at the PACKAGE output (what cwm-release publishes), not the component output.",
         "command": "cwm-package",
         "outputGlob": "build/dist/pkg_livingword-*.zip",
@@ -189,6 +190,7 @@
             }
         ],
         "verify": {
+            "manifestEntries": true,
             "expectedEntries": [
                 "pkg_livingword.xml",
                 "script.install.php",
