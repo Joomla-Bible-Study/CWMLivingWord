@@ -34,10 +34,13 @@ class BibleVersionField extends ListField
      * Common Bible translation codes, as the scripture library and BibleBrain
      * audio know them.
      *
-     * @var array
+     * The import from LivingWord 3.x keeps a subscriber's version only when
+     * it is one of these.
+     *
+     * @var array<string, string>
      * @since 5.8.0
      */
-    private const array VERSIONS = [
+    public const array VERSIONS = [
         'kjv'  => 'King James Version (KJV)',
         'nkjv' => 'New King James Version (NKJV)',
         'niv'  => 'New International Version (NIV)',

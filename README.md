@@ -15,17 +15,31 @@ Originally created by Mike Leeper (MLWebTechnologies) as a Joomla 3.x component,
 
 ## Coming from LivingWord 3.x for Joomla 3
 
-CWM LivingWord was rebuilt from LivingWord 3.x, not upgraded from it. Nothing carries a 3.x site's plans, links or subscribers across: there's no upgrade path, and no importer yet ([#249](https://github.com/Joomla-Bible-Study/CWMLivingWord/issues/249) tracks one). Install it fresh.
+CWM LivingWord was rebuilt from LivingWord 3.x, not upgraded from it, so its tables are different. An import in Utilities brings a 3.x site's plans, links and subscribers across.
 
-On a database that ever ran LivingWord 3.x, clear its tables first:
-- **Why:** 3.x's uninstall left its tables in place, and this installer keeps a table that already exists. So `#__livingword_plans`, `#__livingword_plans_details` and `#__livingword_links` would stay in their 3.x shape and break the component.
-- **What the installer does:** it now stops and names them.
+**1. Rename 3.x's tables.** 3.x's uninstall left its tables in place, and three of them share names with this version's. The installer keeps a table that already exists, so on a database that ran 3.x it stops and gives the SQL that renames them, each `livingword` becoming `livingword3`:
 
-To clear them:
+```sql
+RENAME TABLE `#__livingword_plans` TO `#__livingword3_plans`,
+  `#__livingword_plans_details` TO `#__livingword3_plans_details`,
+  `#__livingword_links` TO `#__livingword3_links`,
+  `#__livingword` TO `#__livingword3`;
+```
 
-1. Back up anything you need from `#__livingword` (3.x's subscribers), `#__livingword_plans`, `#__livingword_plans_details` and `#__livingword_links`. `#__` stands for the site's table prefix.
-2. Drop those four tables.
-3. Install CWM LivingWord.
+`#__` stands for the site's table prefix, and `#__livingword` holds 3.x's subscribers. Rename only the tables the database has.
+
+**2. Install CWM LivingWord.**
+
+**3. Import.** On LivingWord's dashboard, open **Utilities**. An **Import from LivingWord 3.x** card shows when the renamed tables are there. It needs LivingWord's Configure permission.
+
+What it does:
+
+- **Plans:** 3.x's stock plans are this version's, day for day, so they're matched by code and keep the readings they have. Other plans are created with their readings, which are rewritten from 3.x's book numbers to book names.
+- **Links:** they come over in link categories named as their 3.x categories. A link whose address is already here is skipped, whether it's on http or https.
+- **Subscribers:** each subscriber with a user account on this site comes over with their plan, Bible and audio versions, email setting, plan view, start date and offset. Anyone who already has LivingWord settings keeps them. A version this site doesn't offer becomes its default.
+- **Not carried over:** 3.x's reading figures, parallel Bible versions and per-reading audio have no counterpart here. Reading progress wasn't kept by 3.x.
+
+Running it again adds only what is still missing. The import reads the renamed tables and never changes them, so drop them once you're satisfied.
 
 ## What's in the Package
 

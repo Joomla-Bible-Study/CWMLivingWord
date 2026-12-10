@@ -54,6 +54,7 @@ class CwmutilitiesControllerTest extends TestCase
             'repair'    => ['repair'],
             'backup'    => ['backup'],
             'csvimport' => ['csvimport'],
+            'import3x'  => ['import3x'],
         ];
     }
 

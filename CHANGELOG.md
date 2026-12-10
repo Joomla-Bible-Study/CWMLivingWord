@@ -7,6 +7,14 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **Import plans, links and subscribers from LivingWord 3.x for Joomla 3.** On a database that ran 3.x, the installer now gives the SQL that renames 3.x's tables out of the way, instead of asking for them to be dropped. Once CWM LivingWord is installed, Utilities imports from the renamed tables:
+  - **Plans:** 3.x's stock plans match this version's, day for day, and keep their readings. Other plans are created with their readings, rewritten from 3.x's book numbers to book names.
+  - **Links:** each goes into a link category named as its 3.x category. A link whose address is already here, on http or https, is skipped.
+  - **Subscribers:** each one with a user account on the site comes over with their plan, Bible and audio versions, email setting, plan view, start date and offset. Anyone who already has LivingWord settings keeps them, and a version the site doesn't offer becomes its default.
+  - **Safe to run again:** it adds only what is still missing and never changes the 3.x tables. Its report lists what had no counterpart, such as reading figures and parallel Bible versions.
+
 ### Changed
 
 - **CWM LivingWord is licensed under the GNU General Public License version 3 or later,** the license of the LivingWord component by Mike Leeper (MLWebTechnologies) that it is based on. Every code file's header and every installer manifest now credit that original, and `LICENSE.txt` and `copyright.txt`, which install with the component in `administrator/components/com_livingword/`, give the license text and both copyrights.
