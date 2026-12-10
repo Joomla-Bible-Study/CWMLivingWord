@@ -62,7 +62,7 @@ class CwmutilitiesController extends BaseController
      *
      * @throws  \RuntimeException  403 when the user may not configure LivingWord
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.8.2
      */
     #[\Override]
     public function execute($task): mixed
