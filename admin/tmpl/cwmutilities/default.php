@@ -13,13 +13,12 @@
 
 // phpcs:enable PSR1.Files.SideEffects
 
+use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
-use Joomla\CMS\Session\Session;
 
 /** @var \CWM\Component\Livingword\Administrator\View\Cwmutilities\HtmlView $this */
 
-$token = Session::getFormToken();
 ?>
 <div class="row">
     <div class="col-lg-6">
@@ -29,20 +28,21 @@ $token = Session::getFormToken();
             </div>
             <div class="card-body">
                 <p><?php echo Text::_('COM_LIVINGWORD_DATABASE_MAINTENANCE_DESC'); ?></p>
-                <div class="btn-group" role="group">
-                    <a href="<?php echo Route::_('index.php?option=com_livingword&task=cwmutilities.optimize&' . $token . '=1'); ?>" class="btn btn-primary">
+                <form action="<?php echo Route::_('index.php?option=com_livingword'); ?>" method="post" class="btn-group" role="group">
+                    <button type="submit" name="task" value="cwmutilities.optimize" class="btn btn-primary">
                         <span class="icon-refresh" aria-hidden="true"></span>
                         <?php echo Text::_('COM_LIVINGWORD_OPTIMIZE'); ?>
-                    </a>
-                    <a href="<?php echo Route::_('index.php?option=com_livingword&task=cwmutilities.check&' . $token . '=1'); ?>" class="btn btn-info">
+                    </button>
+                    <button type="submit" name="task" value="cwmutilities.check" class="btn btn-info">
                         <span class="icon-search" aria-hidden="true"></span>
                         <?php echo Text::_('COM_LIVINGWORD_CHECK'); ?>
-                    </a>
-                    <a href="<?php echo Route::_('index.php?option=com_livingword&task=cwmutilities.repair&' . $token . '=1'); ?>" class="btn btn-warning">
+                    </button>
+                    <button type="submit" name="task" value="cwmutilities.repair" class="btn btn-warning">
                         <span class="icon-wrench" aria-hidden="true"></span>
                         <?php echo Text::_('COM_LIVINGWORD_REPAIR'); ?>
-                    </a>
-                </div>
+                    </button>
+                    <?php echo HTMLHelper::_('form.token'); ?>
+                </form>
             </div>
         </div>
 
@@ -52,10 +52,13 @@ $token = Session::getFormToken();
             </div>
             <div class="card-body">
                 <p><?php echo Text::_('COM_LIVINGWORD_BACKUP_DESC'); ?></p>
-                <a href="<?php echo Route::_('index.php?option=com_livingword&task=cwmutilities.backup&' . $token . '=1'); ?>" class="btn btn-success">
-                    <span class="icon-download" aria-hidden="true"></span>
-                    <?php echo Text::_('COM_LIVINGWORD_BACKUP_DOWNLOAD'); ?>
-                </a>
+                <form action="<?php echo Route::_('index.php?option=com_livingword'); ?>" method="post">
+                    <button type="submit" name="task" value="cwmutilities.backup" class="btn btn-success">
+                        <span class="icon-download" aria-hidden="true"></span>
+                        <?php echo Text::_('COM_LIVINGWORD_BACKUP_DOWNLOAD'); ?>
+                    </button>
+                    <?php echo HTMLHelper::_('form.token'); ?>
+                </form>
             </div>
         </div>
     </div>
