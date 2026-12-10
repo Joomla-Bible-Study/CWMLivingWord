@@ -34,64 +34,49 @@ class LegacyReadingConverterTest extends TestCase
     private const ROOT = __DIR__ . '/../../../..';
 
     /**
-     * Every stock reading 3.x shipped converts to a reading seeded in the same
-     * plan.
+     * Every stock reading 3.x shipped converts to the reading seeded on the
+     * same day of the same plan.
      *
-     * Compared as each plan's set of readings, not day by day: the stock seeds
-     * hold the same readings, but some days were numbered wrongly when they were
-     * converted, which is a separate fix.
+     * This is why the import matches 3.x's stock plans to the seeded ones and
+     * leaves their readings alone.
      *
      * @return  void
      *
      * @since   __DEPLOY_VERSION__
      */
-    #[TestDox('3.x\'s stock readings convert to exactly the readings the stock plans were seeded with')]
+    #[TestDox('3.x\'s stock readings convert to exactly the readings the stock plans were seeded with, day for day')]
     public function testStockReadingsMatchTheSeededPlans(): void
     {
-        $legacy = (string) file_get_contents(self::ROOT . '/tests/fixtures/livingword-3.0-install.sql');
-        $seeded = (string) file_get_contents(self::ROOT . '/admin/sql/install.mysql.utf8.sql');
+        $legacy  = (string) file_get_contents(self::ROOT . '/tests/fixtures/livingword-3.0-install.sql');
+        $install = (string) file_get_contents(self::ROOT . '/admin/sql/install.mysql.utf8.sql');
+        $aliases = array_column(MysqlDump::rows($install, '#__livingword_plans'), 'alias', 'id');
 
-        $planIds = [];
+        $seeded = [];
 
-        foreach (self::tuples($seeded, '#__livingword_plans`') as $row) {
-            $planIds[$row[1]] = (int) $row[0];
+        foreach (MysqlDump::rows($install, '#__livingword_plans_details') as $row) {
+            $seeded[] = $aliases[$row['plan_id']] . ' day ' . $row['ordering'] . ': ' . $row['reading'];
         }
 
-        // Each plan's seeded readings, the pool the converted 3.x readings must use up.
-        $pools = [];
+        $converted = [];
 
-        foreach (self::tuples($seeded, '#__livingword_plans_details`') as $row) {
-            $pools[(int) $row[0]][] = $row[2];
-        }
-
-        $compared = 0;
-        $missing  = [];
-
-        foreach (self::tuples($legacy, '#__livingword_plans_details ') as $row) {
-            // 3.x: id, plan code, reading, audio, figure, descrip, checked_out_time, checked_out, ordering.
+        foreach (MysqlDump::rows($legacy, '#__livingword_plans_details') as $row) {
             // Two stock rows have no plan code; 3.x never showed them.
-            if ($row[1] === '') {
+            if ($row['plan'] === '') {
                 continue;
             }
 
-            $converted = LegacyReadingConverter::convert($row[2]);
-            $this->assertSame([], $converted['unknownBooks'], $row[2] . ' names a book 3.x never had');
+            $reading = LegacyReadingConverter::convert((string) $row['reading']);
+            $this->assertSame([], $reading['unknownBooks'], $row['reading'] . ' names a book 3.x never had');
 
-            $planId = $planIds[$row[1]] ?? 0;
-            $index  = array_search($converted['reading'], $pools[$planId] ?? [], true);
-
-            if ($index === false) {
-                $missing[] = $row[1] . ' day ' . $row[8] . ': ' . $converted['reading'];
-            } else {
-                unset($pools[$planId][$index]);
-            }
-
-            $compared++;
+            $converted[] = $row['plan'] . ' day ' . $row['ordering'] . ': ' . $reading['reading'];
         }
 
-        $this->assertSame(1715, $compared, 'Every 3.x stock reading should have been compared');
-        $this->assertSame([], $missing, 'These 3.x readings convert to text no stock plan was seeded with');
-        $this->assertSame([], array_filter($pools), 'The seeds hold readings 3.x did not have');
+        sort($seeded);
+        sort($converted);
+
+        $this->assertCount(1715, $converted, 'Every 3.x stock reading should have been read');
+        $this->assertSame([], array_values(array_diff($converted, $seeded)), 'These 3.x readings are not seeded on that day');
+        $this->assertSame($seeded, $converted, 'The seeds and 3.x\'s readings should be the same list');
     }
 
     /**
@@ -138,35 +123,5 @@ class LegacyReadingConverterTest extends TestCase
     {
         $this->assertSame(['reading' => 'Obadiah 1', 'unknownBooks' => []], LegacyReadingConverter::convert('Obadiah 1'));
         $this->assertSame(['reading' => '', 'unknownBooks' => []], LegacyReadingConverter::convert(''));
-    }
-
-    /**
-     * The value tuples of one INSERT statement in an install SQL file.
-     *
-     * @param   string  $sql    The install SQL
-     * @param   string  $table  The table name as the INSERT writes it, with what follows it
-     *
-     * @return  list<list<string>>  Each row's values, unquoted; NULL is the string "NULL"
-     *
-     * @since   __DEPLOY_VERSION__
-     */
-    private static function tuples(string $sql, string $table): array
-    {
-        $rows = [];
-
-        foreach (preg_split('/;\s*\n/', $sql) ?: [] as $statement) {
-            if (!preg_match('/INSERT (?:IGNORE )?INTO `?' . preg_quote($table, '/') . '/', $statement)) {
-                continue;
-            }
-
-            // The last row of a file ends with the statement's semicolon.
-            preg_match_all("/^\((.*)\)[,;]?\s*$/m", $statement, $matches);
-
-            foreach ($matches[1] as $inner) {
-                $rows[] = array_map('trim', str_getcsv($inner, ',', "'", '\\'));
-            }
-        }
-
-        return $rows;
     }
 }

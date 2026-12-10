@@ -10,6 +10,7 @@
 
 namespace CWM\Component\Livingword\Tests;
 
+use CWM\Component\Livingword\Administrator\Import\LegacyImporter;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 
@@ -126,6 +127,61 @@ class LegacyTablesTest extends TestCase
             $this->assertContains($column, self::installColumns($table), "{$table} is created with {$column}.");
             $this->assertNotContains($column, self::COLUMNS_3X[$table], "{$table} in 3.x has no {$column}.");
         }
+    }
+
+    /**
+     * The rename advice names only the tables found, each with the name the
+     * import reads it from.
+     *
+     * @return  void
+     *
+     * @since   __DEPLOY_VERSION__
+     */
+    #[TestDox('the rename SQL names only the tables found, each renamed to the name the import reads')]
+    public function testTheRenameSqlNamesOnlyTheTablesFound(): void
+    {
+        $name = static fn (string $table): string => '`' . str_replace('#__', 'jos_', $table) . '`';
+
+        $this->assertSame(
+            'RENAME TABLE `jos_livingword_plans` TO `jos_livingword3_plans`, `jos_livingword_links` TO `jos_livingword3_links`, '
+            . '`jos_livingword` TO `jos_livingword3`;',
+            self::renameSql(['#__livingword_plans', '#__livingword_links', '#__livingword'], $name)
+        );
+    }
+
+    /**
+     * The installer renames the tables to the names the import reads.
+     *
+     * The installer script can't load the component's classes, so it keeps
+     * its own copy of the names; this holds the two together.
+     *
+     * @return  void
+     *
+     * @since   __DEPLOY_VERSION__
+     */
+    #[TestDox('the installer renames 3.x\'s tables to the names the import reads them from')]
+    public function testTheRenamesAreTheImportSources(): void
+    {
+        $renames = (new \ReflectionClassConstant(self::scriptClass(), 'LEGACY_RENAMES'))->getValue();
+
+        $this->assertSame(LegacyImporter::SOURCES, $renames);
+        $this->assertSame([], array_diff(array_keys(self::COLUMNS_3X), array_keys($renames)), 'Every table the installer refuses is renamed');
+    }
+
+    /**
+     * Run the installer script's renameSql().
+     *
+     * @param   list<string>               $tables  The 3.x tables found, with the #__ prefix
+     * @param   callable(string): string  $name    Gives a table's quoted name with the prefix
+     *
+     * @return  string  The statement
+     *
+     * @since   __DEPLOY_VERSION__
+     * @throws  \ReflectionException
+     */
+    private static function renameSql(array $tables, callable $name): string
+    {
+        return (new \ReflectionMethod(self::scriptClass(), 'renameSql'))->invoke(null, $tables, $name);
     }
 
     /**
