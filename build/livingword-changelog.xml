@@ -36,6 +36,27 @@
 <changelogs>
 
     <!-- ============================================================ -->
+    <!-- 5.9.0                                                    -->
+    <!-- ============================================================ -->
+    <changelog>
+        <element>pkg_livingword</element>
+        <type>package</type>
+        <version>5.9.0</version>
+        <date>2026-12-10</date>
+        <addition>
+            <item>Import plans, links and subscribers from LivingWord 3.x for Joomla 3. The installer gives the SQL that renames 3.x's tables, and Utilities imports from them; running it again adds only what is missing.</item>
+        </addition>
+        <fix>
+            <item>LivingWord pages no longer fail on Japanese, Russian and Czech sites, where some translations had broken placeholders.</item>
+            <item>Other broken translations are repaired, among them the Japanese invitation result, the Chinese invitation subject and the Dutch invitation email.</item>
+            <item>The group invitation page, preference messages and the web services plugin's settings are translated into all 13 other languages.</item>
+        </fix>
+        <note>
+            <item>PHP 8.3 is supported until CWM Proclaim 11 is released. From then on, LivingWord and the other CWM extensions require PHP 8.4 or later.</item>
+        </note>
+    </changelog>
+
+    <!-- ============================================================ -->
     <!-- 5.8.2                                                    -->
     <!-- ============================================================ -->
     <changelog>
