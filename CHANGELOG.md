@@ -7,27 +7,6 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-### Added
-
-- **Import plans, links and subscribers from LivingWord 3.x for Joomla 3.** On a database that ran 3.x, the installer now gives the SQL that renames 3.x's tables out of the way, instead of asking for them to be dropped. Once CWM LivingWord is installed, Utilities imports from the renamed tables:
-  - **Plans:** 3.x's stock plans match this version's, day for day, and keep their readings. Other plans are created with their readings, rewritten from 3.x's book numbers to book names.
-  - **Links:** each goes into a link category named as its 3.x category. A link whose address is already here, on http or https, is skipped.
-  - **Subscribers:** each one with a user account on the site comes over with their plan, Bible and audio versions, email setting, plan view, start date and offset. Anyone who already has LivingWord settings keeps them, and a version the site doesn't offer becomes its default.
-  - **Safe to run again:** it adds only what is still missing and never changes the 3.x tables. Its report lists what had no counterpart, such as reading figures and parallel Bible versions.
-
-### Fixed
-
-- **LivingWord pages no longer fail in Japanese, Russian and Czech.**
-  - **The cause:** machine translation had broken the placeholders in some strings. Japanese turned "Day %1$d of %2$d" into `%2日中%1日目`, Russian wrote `%д`, and Czech's "of %d" asked for two numbers. PHP throws on a `%` that forms no placeholder, or on a missing number.
-  - **Where it failed:** in Japanese, the calendar and group pages, and every page showing the LivingWord module. In Russian, the preferences page and the home page's onboarding panel. In Czech, the preferences page.
-  - **Other broken strings fixed with them:**
-    - Chinese strings that had dropped the number or passage they show.
-    - Japanese invitation results that always said 1 of 2.
-    - A Chinese invitation subject that named the site instead of the group.
-    - A Dutch invitation email that turned bold after the group's name.
-  - **Now:** those strings are translated again with their placeholders, and a test checks every translation's placeholders and HTML tags against English.
-- **The group invitation page, preference messages, the "Uncategorized" label and the API plugin's settings are translated.** They showed in English in all 13 other languages: 26 site strings, one admin string and the web services plugin were never translated.
-
 ### Milestone 1 — Engagement & Progress Tracking (planned)
 - Reading completion tracking per day (`#__livingword_progress` table)
 - Progress indicator: Day X of Y, percentage complete
@@ -51,6 +30,29 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - User-controlled email delivery time preference
 - Weekly progress digest email
 - CSV bulk import for reading plan details
+
+## [5.9.0] — 2026-12-10
+
+### Added
+
+- **Import plans, links and subscribers from LivingWord 3.x for Joomla 3.** On a database that ran 3.x, the installer now gives the SQL that renames 3.x's tables out of the way, instead of asking for them to be dropped. Once CWM LivingWord is installed, Utilities imports from the renamed tables:
+  - **Plans:** 3.x's stock plans match this version's, day for day, and keep their readings. Other plans are created with their readings, rewritten from 3.x's book numbers to book names.
+  - **Links:** each goes into a link category named as its 3.x category. A link whose address is already here, on http or https, is skipped.
+  - **Subscribers:** each one with a user account on the site comes over with their plan, Bible and audio versions, email setting, plan view, start date and offset. Anyone who already has LivingWord settings keeps them, and a version the site doesn't offer becomes its default.
+  - **Safe to run again:** it adds only what is still missing and never changes the 3.x tables. Its report lists what had no counterpart, such as reading figures and parallel Bible versions.
+
+### Fixed
+
+- **LivingWord pages no longer fail in Japanese, Russian and Czech.**
+  - **The cause:** machine translation had broken the placeholders in some strings. Japanese turned "Day %1$d of %2$d" into `%2日中%1日目`, Russian wrote `%д`, and Czech's "of %d" asked for two numbers. PHP throws on a `%` that forms no placeholder, or on a missing number.
+  - **Where it failed:** in Japanese, the calendar and group pages, and every page showing the LivingWord module. In Russian, the preferences page and the home page's onboarding panel. In Czech, the preferences page.
+  - **Other broken strings fixed with them:**
+    - Chinese strings that had dropped the number or passage they show.
+    - Japanese invitation results that always said 1 of 2.
+    - A Chinese invitation subject that named the site instead of the group.
+    - A Dutch invitation email that turned bold after the group's name.
+  - **Now:** those strings are translated again with their placeholders, and a test checks every translation's placeholders and HTML tags against English.
+- **The group invitation page, preference messages, the "Uncategorized" label and the API plugin's settings are translated.** They showed in English in all 13 other languages: 26 site strings, one admin string and the web services plugin were never translated.
 
 ## [5.8.2] — 2026-12-10
 
