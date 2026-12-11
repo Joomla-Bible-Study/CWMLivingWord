@@ -25,7 +25,7 @@ use Joomla\Database\DatabaseInterface;
  * import reads the renamed tables and never changes them. It is safe to run
  * again: what is already here is kept, and only what is missing is added.
  *
- * @since  __DEPLOY_VERSION__
+ * @since  5.9.0
  */
 final class LegacyImporter
 {
@@ -36,7 +36,7 @@ final class LegacyImporter
      * lists together.
      *
      * @var    array<string, string>
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     public const array SOURCES = [
         '#__livingword_plans'         => '#__livingword3_plans',
@@ -50,7 +50,7 @@ final class LegacyImporter
      * of this version's renamed by mistake is never read as 3.x's.
      *
      * @var    array<string, string>
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     private const array MARKERS = [
         '#__livingword3_plans'         => 'newtest',
@@ -63,7 +63,7 @@ final class LegacyImporter
      * How many readings one INSERT adds.
      *
      * @var    int
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     private const int BATCH = 100;
 
@@ -72,7 +72,7 @@ final class LegacyImporter
      * 0 for an empty title.
      *
      * @var    \Closure(string): int
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     private readonly \Closure $categoryId;
 
@@ -84,7 +84,7 @@ final class LegacyImporter
      * @param   list<string>              $versions        The Bible versions this site offers, in lowercase
      * @param   string                    $defaultVersion  The site's default Bible version
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     public function __construct(
         private readonly DatabaseInterface $db,
@@ -102,7 +102,7 @@ final class LegacyImporter
      *
      * @return  list<string>  The tables, with the `#__` prefix
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     public static function sourceTables(DatabaseInterface $db): array
     {
@@ -131,7 +131,7 @@ final class LegacyImporter
      *
      * @throws  \RuntimeException  When the database refuses a write; what was imported before it stays
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     public function run(): LegacyImportReport
     {
@@ -165,7 +165,7 @@ final class LegacyImporter
      *
      * @return  array<string, string>  Each 3.x plan's alias, by code key
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     private function importPlans(LegacyImportReport $report): array
     {
@@ -218,7 +218,7 @@ final class LegacyImporter
      *
      * @return  void
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     private function importLinks(LegacyImportReport $report): void
     {
@@ -243,7 +243,7 @@ final class LegacyImporter
      *
      * @return  void
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     private function importSubscribers(array $aliases, LegacyImportReport $report): void
     {
@@ -293,7 +293,7 @@ final class LegacyImporter
      *
      * @return  list<array<string, mixed>>
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     private function rows(string $table): array
     {
@@ -312,7 +312,7 @@ final class LegacyImporter
      *
      * @return  array<string, int>
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     private function planIds(): array
     {

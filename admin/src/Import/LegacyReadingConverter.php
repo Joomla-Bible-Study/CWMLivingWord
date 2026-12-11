@@ -24,7 +24,7 @@ namespace CWM\Component\Livingword\Administrator\Import;
  * with these names when they were seeded, so an imported plan's readings read
  * the same way as theirs.
  *
- * @since  __DEPLOY_VERSION__
+ * @since  5.9.0
  */
 final class LegacyReadingConverter
 {
@@ -32,7 +32,7 @@ final class LegacyReadingConverter
      * The English book name for each 3.x book number.
      *
      * @var    array<int, string>
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     public const array BOOKS = [
         1  => 'Genesis',
@@ -122,7 +122,7 @@ final class LegacyReadingConverter
      *                                                           `Ecclesiastes 1-3; John 12`,
      *                                                           and the book numbers it couldn't name
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     public static function convert(string $reading): array
     {
