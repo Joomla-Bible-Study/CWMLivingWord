@@ -19,7 +19,7 @@ namespace CWM\Component\Livingword\Administrator\Import;
  * What an import from LivingWord 3.x brought over, what it left alone, and
  * what had no counterpart.
  *
- * @since  __DEPLOY_VERSION__
+ * @since  5.9.0
  */
 final class LegacyImportReport
 {
@@ -27,7 +27,7 @@ final class LegacyImportReport
      * The renamed 3.x tables the import found, with the `#__` prefix.
      *
      * @var    list<string>
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     public array $tables = [];
 
@@ -35,7 +35,7 @@ final class LegacyImportReport
      * Aliases of the plans the import created.
      *
      * @var    list<string>
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     public array $plansCreated = [];
 
@@ -44,7 +44,7 @@ final class LegacyImportReport
      * they are.
      *
      * @var    list<string>
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     public array $plansMatched = [];
 
@@ -52,7 +52,7 @@ final class LegacyImportReport
      * Readings imported into the plans the import created.
      *
      * @var    int
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     public int $readings = 0;
 
@@ -60,7 +60,7 @@ final class LegacyImportReport
      * 3.x readings whose plan code names no 3.x plan, which 3.x never showed.
      *
      * @var    int
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     public int $orphanReadings = 0;
 
@@ -68,7 +68,7 @@ final class LegacyImportReport
      * Book numbers 3.x never had, found in readings that were kept as written.
      *
      * @var    list<int>
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     public array $unknownBooks = [];
 
@@ -76,7 +76,7 @@ final class LegacyImportReport
      * Imported readings whose 3.x figure had content, which has no counterpart.
      *
      * @var    int
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     public int $figures = 0;
 
@@ -84,7 +84,7 @@ final class LegacyImportReport
      * Links imported.
      *
      * @var    int
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     public int $links = 0;
 
@@ -92,7 +92,7 @@ final class LegacyImportReport
      * 3.x links skipped because their address is already here, or they have none.
      *
      * @var    int
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     public int $linksSkipped = 0;
 
@@ -100,7 +100,7 @@ final class LegacyImportReport
      * Subscribers imported.
      *
      * @var    int
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     public int $subscribers = 0;
 
@@ -108,7 +108,7 @@ final class LegacyImportReport
      * 3.x subscribers skipped because they already have settings here.
      *
      * @var    int
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     public int $subscribersSkipped = 0;
 
@@ -116,7 +116,7 @@ final class LegacyImportReport
      * 3.x subscribers skipped because their user account isn't on this site.
      *
      * @var    int
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     public int $subscribersWithoutUser = 0;
 
@@ -124,7 +124,7 @@ final class LegacyImportReport
      * Subscribers imported without a plan, their 3.x plan not being found.
      *
      * @var    int
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     public int $subscribersWithoutPlan = 0;
 
@@ -133,7 +133,7 @@ final class LegacyImportReport
      * Subscribers who chose one get the site's default instead.
      *
      * @var    list<string>
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     public array $versionsNotOffered = [];
 
@@ -142,7 +142,7 @@ final class LegacyImportReport
      * counterpart.
      *
      * @var    int
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     public int $parallelVersions = 0;
 }

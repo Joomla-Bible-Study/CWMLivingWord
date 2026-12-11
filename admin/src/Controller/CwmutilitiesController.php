@@ -293,7 +293,7 @@ class CwmutilitiesController extends BaseController
      *
      * @return  void
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     public function import3x(): void
     {
@@ -324,7 +324,7 @@ class CwmutilitiesController extends BaseController
      *
      * @return  void
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     private function reportImport(LegacyImportReport $report): void
     {

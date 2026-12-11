@@ -23,7 +23,7 @@ namespace CWM\Component\Livingword\Administrator\Import;
  * the database, so running the result twice adds nothing the second time:
  * plans are matched by alias, links by address and subscribers by user.
  *
- * @since  __DEPLOY_VERSION__
+ * @since  5.9.0
  */
 final class LegacyMapper
 {
@@ -35,7 +35,7 @@ final class LegacyMapper
      * version or audio version could be either.
      *
      * @var    array<string, string>
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     public const array AUDIO_TEXT_VERSIONS = [
         'CCB-A'      => 'CCB',
@@ -62,7 +62,7 @@ final class LegacyMapper
      * The longest alias a plan may have.
      *
      * @var    int
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     private const int ALIAS_LENGTH = 50;
 
@@ -77,7 +77,7 @@ final class LegacyMapper
      *
      * @return  string  The code to match by
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     public static function codeKey(string $code): string
     {
@@ -95,7 +95,7 @@ final class LegacyMapper
      *
      * @return  string  The alias, empty when the code has no letters or digits
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     public static function alias(string $code): string
     {
@@ -115,7 +115,7 @@ final class LegacyMapper
      *
      * @return  string  The address to compare by
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     public static function urlKey(string $url): string
     {
@@ -141,7 +141,7 @@ final class LegacyMapper
      * @return  array{create: list<array{plan: array<string, int|string>, readings: list<array<string, int|string>>}>, aliases: array<string, string>}
      *          The plans to create, and each 3.x plan's alias by its code key
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     public static function plans(array $plans, array $details, array $existing, LegacyImportReport $report): array
     {
@@ -243,7 +243,7 @@ final class LegacyMapper
      *
      * @return  list<array{link: array<string, int|string>, category: string}>  The links to add, without a category id
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     public static function links(array $links, array $existing, LegacyImportReport $report): array
     {
@@ -301,7 +301,7 @@ final class LegacyMapper
      *
      * @return  list<array<string, int|string|null>>  The subscribers to add
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     public static function subscribers(
         array $rows,
@@ -371,7 +371,7 @@ final class LegacyMapper
      *
      * @return  bool
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     private static function isUnset(string $value): bool
     {
@@ -387,7 +387,7 @@ final class LegacyMapper
      *
      * @return  string|null  The code, or null when none was chosen or it isn't offered
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     private static function version(string $code, array $versions, LegacyImportReport $report): ?string
     {
@@ -416,7 +416,7 @@ final class LegacyMapper
      *
      * @return  string|null  The date as Y-m-d
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     private static function date(string $date): ?string
     {
