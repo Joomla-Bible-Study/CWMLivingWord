@@ -181,7 +181,10 @@ function ghFetchLatestRelease(string $repo): array
     $body   = curl_exec($ch);
     $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     $error  = curl_error($ch);
-    curl_close($ch);
+
+    // Dropping the handle frees it: curl_close() has had no effect since
+    // PHP 8.0, and PHP 8.5 deprecates it.
+    unset($ch);
 
     if ($body === false) {
         throw new \RuntimeException("GitHub API request failed: $error");
@@ -231,7 +234,9 @@ function ghDownload(string $url, string $destination): void
     $ok     = curl_exec($ch);
     $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     $error  = curl_error($ch);
-    curl_close($ch);
+
+    // Release the handle, which holds the file, before closing the file.
+    unset($ch);
     fclose($fp);
 
     if (!$ok || $status !== 200) {
