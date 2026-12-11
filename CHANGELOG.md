@@ -31,6 +31,17 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **LivingWord pages no longer fail in Japanese, Russian and Czech.**
+  - **The cause:** machine translation had broken the placeholders in some strings. Japanese turned "Day %1$d of %2$d" into `%2日中%1日目`, Russian wrote `%д`, and Czech's "of %d" asked for two numbers. PHP throws on a `%` that forms no placeholder, or on a missing number.
+  - **Where it failed:** in Japanese, the calendar and group pages, and every page showing the LivingWord module. In Russian, the preferences page and the home page's onboarding panel. In Czech, the preferences page.
+  - **Other broken strings fixed with them:**
+    - Chinese strings that had dropped the number or passage they show.
+    - Japanese invitation results that always said 1 of 2.
+    - A Chinese invitation subject that named the site instead of the group.
+    - A Dutch invitation email that turned bold after the group's name.
+  - **Now:** those strings are translated again with their placeholders, and a test checks every translation's placeholders and HTML tags against English.
+- **The group invitation page, preference messages, the "Uncategorized" label and the API plugin's settings are translated.** They showed in English in all 13 other languages: 26 site strings, one admin string and the web services plugin were never translated.
+
 - **The Chronological and Biographical stock plans read in the right order.**
   - **The cause:** when the stock plans were converted from LivingWord 3.x, 17 readings got the wrong day, 16 of them day 0. A day's reading is picked by its position in day order, so the Chronological plan opened with John 13-17 and the epistles, the Biographical plan with Exodus 1:1-2:10, and the readings after them moved later.
   - **Now:** new installs have the right days, and updating moves the 17 readings back on existing sites. A reading you have edited or moved is left as it is. If you're partway through one of these plans, your days shift once, back to the right readings.

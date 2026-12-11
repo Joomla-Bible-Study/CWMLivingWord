@@ -42,6 +42,16 @@ class NorwegianLanguageTagTest extends TestCase
     private const array SKIP = ['/.git/', '/vendor/', '/node_modules/', '/libraries/', '/build/dist/', '/tests/fixtures/'];
 
     /**
+     * Old no-NO folders that never existed. These extensions were first
+     * translated after the language moved to nb-NO, so no site has a no-NO
+     * copy of theirs to remove.
+     *
+     * @var    string[]
+     * @since  __DEPLOY_VERSION__
+     */
+    private const array NEVER_NO_NO = ['plugins/webservices/livingword/language/no-NO'];
+
+    /**
      * The installer script class, loaded on first use.
      *
      * @return  string  The class name
@@ -143,7 +153,8 @@ class NorwegianLanguageTagTest extends TestCase
      *
      * Read from the manifests: each nb-NO entry in the component's language
      * lists was once a no-NO file in Joomla's own language folder, and each
-     * extension that copies a language folder holding nb-NO once copied no-NO.
+     * extension that copies a language folder holding nb-NO once copied no-NO,
+     * apart from those first translated after the move.
      *
      * @return  void
      *
@@ -184,6 +195,8 @@ class NorwegianLanguageTagTest extends TestCase
                 $folders[] = 'plugins/' . $xml['group'] . '/' . $element . '/language/no-NO';
             }
         }
+
+        $folders = array_values(array_diff($folders, self::NEVER_NO_NO));
 
         sort($files);
         sort($folders);
