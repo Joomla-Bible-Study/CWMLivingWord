@@ -99,7 +99,7 @@ class Com_livingwordInstallerScript
      * component's classes.
      *
      * @var    array<string, string>
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     private const array LEGACY_RENAMES = [
         '#__livingword_plans'         => '#__livingword3_plans',
@@ -258,7 +258,7 @@ class Com_livingwordInstallerScript
      *
      * @return  string  One RENAME TABLE statement
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     private static function renameSql(array $tables, callable $name): string
     {

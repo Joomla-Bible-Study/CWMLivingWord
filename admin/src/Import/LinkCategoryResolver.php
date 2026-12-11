@@ -27,7 +27,7 @@ use Joomla\Database\DatabaseInterface;
  * New ones are published at the top level, as 5.5.0's link category
  * migration created them.
  *
- * @since  __DEPLOY_VERSION__
+ * @since  5.9.0
  */
 final class LinkCategoryResolver
 {
@@ -35,7 +35,7 @@ final class LinkCategoryResolver
      * The category extension links use.
      *
      * @var    string
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     private const string EXTENSION = 'com_livingword.link';
 
@@ -43,7 +43,7 @@ final class LinkCategoryResolver
      * Ids already resolved, by lowercase title.
      *
      * @var    array<string, int>
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     private array $ids = [];
 
@@ -52,7 +52,7 @@ final class LinkCategoryResolver
      *
      * @param   DatabaseInterface  $db  The site's database
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     public function __construct(private readonly DatabaseInterface $db)
     {
@@ -67,7 +67,7 @@ final class LinkCategoryResolver
      *
      * @throws  \RuntimeException  When the category can't be created
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     public function __invoke(string $title): int
     {
@@ -87,7 +87,7 @@ final class LinkCategoryResolver
      *
      * @return  int  The id, or 0 when there's none
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     private function find(string $title): int
     {
@@ -118,7 +118,7 @@ final class LinkCategoryResolver
      *
      * @throws  \RuntimeException  When the category is refused
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.0
      */
     private function create(string $title): int
     {

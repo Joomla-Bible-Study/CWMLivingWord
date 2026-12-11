@@ -38,7 +38,7 @@ class HtmlView extends BaseHtmlView
      * site's table prefix. The import's card shows only when there are some.
      *
      * @var    list<string>
-     * @since  __DEPLOY_VERSION__
+     * @since  5.9.0
      */
     protected array $legacyTables = [];
 
