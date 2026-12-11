@@ -15,20 +15,6 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   - **Subscribers:** each one with a user account on the site comes over with their plan, Bible and audio versions, email setting, plan view, start date and offset. Anyone who already has LivingWord settings keeps them, and a version the site doesn't offer becomes its default.
   - **Safe to run again:** it adds only what is still missing and never changes the 3.x tables. Its report lists what had no counterpart, such as reading figures and parallel Bible versions.
 
-### Changed
-
-- **CWM LivingWord is licensed under the GNU General Public License version 3 or later,** the license of the LivingWord component by Mike Leeper (MLWebTechnologies) that it is based on. Every code file's header and every installer manifest now credit that original, and `LICENSE.txt` and `copyright.txt`, which install with the component in `administrator/components/com_livingword/`, give the license text and both copyrights.
-
-### Deprecated
-
-- **PHP 8.3 support ends with Proclaim 11.** PHP 8.3 is supported until Proclaim 11 is released. From then on, the CWM extensions, this one included, require PHP 8.4 or later.
-
-### Security
-
-- **Utilities needs LivingWord's Configure permission, and backups leave out subscribers' email-link tokens.**
-  - **The cause:** Optimize, Check, Repair and Backup checked no form token and no permission beyond opening LivingWord, and answered a plain link. Backup returned every subscriber's row, including the tokens that let an emailed link unsubscribe them or mark their readings complete without a login.
-  - **Now:** every Utilities task, CSV import included, needs the Configure permission (`core.admin`) and a form token, and the Utilities screen needs the same permission. Backups write those two tokens as NULL; LivingWord makes new ones the next time it emails each subscriber.
-
 ### Fixed
 
 - **LivingWord pages no longer fail in Japanese, Russian and Czech.**
@@ -41,21 +27,6 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
     - A Dutch invitation email that turned bold after the group's name.
   - **Now:** those strings are translated again with their placeholders, and a test checks every translation's placeholders and HTML tags against English.
 - **The group invitation page, preference messages, the "Uncategorized" label and the API plugin's settings are translated.** They showed in English in all 13 other languages: 26 site strings, one admin string and the web services plugin were never translated.
-
-- **The Chronological and Biographical stock plans read in the right order.**
-  - **The cause:** when the stock plans were converted from LivingWord 3.x, 17 readings got the wrong day, 16 of them day 0. A day's reading is picked by its position in day order, so the Chronological plan opened with John 13-17 and the epistles, the Biographical plan with Exodus 1:1-2:10, and the readings after them moved later.
-  - **Now:** new installs have the right days, and updating moves the 17 readings back on existing sites. A reading you have edited or moved is left as it is. If you're partway through one of these plans, your days shift once, back to the right readings.
-- **Installing on a database that ran LivingWord 3.x stops, and says why.**
-  - **The cause:** 3.x's uninstall left its tables in place, and the installer keeps a table that already exists. So the plans, plan details and links tables stayed in their 3.x shape, and the component failed on its first query.
-  - **Now:** the installer names those tables and asks for them to be backed up and dropped first.
-  - **No upgrade path:** there's none from 3.x; the README's "Coming from LivingWord 3.x" section says what to do.
-- **Uninstalling LivingWord removes readers' notes.**
-  - **The cause:** `#__livingword_notes`, added in 5.2.0, was the one table the uninstall left in place. Its notes stayed in the database, and a reinstall brought them back.
-  - **Now:** the uninstall drops it, and a test checks that the uninstall drops every table the install creates.
-- **Norwegian sites see Living Word in Norwegian.** The translation shipped under the language tag `no-NO`, but Joomla's Norwegian (Bokmål) pack uses `nb-NO`, so Joomla never loaded it. It now ships as `nb-NO`, and an update removes the old `no-NO` copies from Joomla's language folders, the module and the task plugin.
-- **The module's German description closes its quote.** It opened „LivingWord with a German quote and closed it with a plain ", which Joomla's language debug reports. It now closes with “, as the module's other German file does.
-- **Translations keep Living Word's name.** Machine translation had renamed it in 51 values, such as "Живое Слово" and "Palabra viva". Each now names LivingWord as written, and `languages.protectedTerms` keeps it that way in later translation syncs.
-- **Importing reading plan details from CSV no longer raises a PHP deprecation on PHP 8.4 and 8.5.** The import called `fgetcsv()` without its `$escape` argument, which PHP 8.4 deprecates. It now passes the old default, a backslash, explicitly, so every file is read exactly as before.
 
 ### Milestone 1 — Engagement & Progress Tracking (planned)
 - Reading completion tracking per day (`#__livingword_progress` table)
@@ -80,6 +51,50 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - User-controlled email delivery time preference
 - Weekly progress digest email
 - CSV bulk import for reading plan details
+
+## [5.8.2] — 2026-12-10
+
+### Security
+
+- **Utilities needs LivingWord's Configure permission, and backups leave out subscribers' email-link tokens.**
+  - **The cause:** Optimize, Check, Repair and Backup checked no form token and no permission beyond opening LivingWord, and answered a plain link. Backup returned every subscriber's row, including the tokens that let an emailed link unsubscribe them or mark their readings complete without a login.
+  - **Now:** every Utilities task, CSV import included, needs the Configure permission (`core.admin`) and a form token, and the Utilities screen needs the same permission. Backups write those two tokens as NULL; LivingWord makes new ones the next time it emails each subscriber.
+
+### Changed
+
+- **Bundles CWM Scripture 1.2.29**, with library 1.1.33. Translation management no longer depends on the ScriptureLinks content plugin, so turning that plugin off to stop `{scripture}` tags in articles leaves it working.
+- **CWM LivingWord is licensed under the GNU General Public License version 3 or later,** the license of the LivingWord component by Mike Leeper (MLWebTechnologies) that it is based on. Every code file's header and every installer manifest now credit that original, and `LICENSE.txt` and `copyright.txt`, which install with the component in `administrator/components/com_livingword/`, give the license text and both copyrights.
+
+### Fixed
+
+- **The Chronological and Biographical stock plans read in the right order.**
+  - **The cause:** when the stock plans were converted from LivingWord 3.x, 17 readings got the wrong day, 16 of them day 0. A day's reading is picked by its position in day order, so the Chronological plan opened with John 13-17 and the epistles, the Biographical plan with Exodus 1:1-2:10, and the readings after them moved later.
+  - **Now:** new installs have the right days, and updating moves the 17 readings back on existing sites. A reading you have edited or moved is left as it is. If you're partway through one of these plans, your days shift once, back to the right readings.
+- **Installing on a database that ran LivingWord 3.x stops, and says why.**
+  - **The cause:** 3.x's uninstall left its tables in place, and the installer keeps a table that already exists. So the plans, plan details and links tables stayed in their 3.x shape, and the component failed on its first query.
+  - **Now:** the installer names those tables and asks for them to be backed up and dropped first.
+  - **No upgrade path:** there's none from 3.x; the README's "Coming from LivingWord 3.x" section says what to do.
+- **Uninstalling LivingWord removes readers' notes.**
+  - **The cause:** `#__livingword_notes`, added in 5.2.0, was the one table the uninstall left in place. Its notes stayed in the database, and a reinstall brought them back.
+  - **Now:** the uninstall drops it, and a test checks that the uninstall drops every table the install creates.
+- **Norwegian sites see Living Word in Norwegian.** The translation shipped under the language tag `no-NO`, but Joomla's Norwegian (Bokmål) pack uses `nb-NO`, so Joomla never loaded it. It now ships as `nb-NO`, and an update removes the old `no-NO` copies from Joomla's language folders, the module and the task plugin.
+- **The module's German description closes its quote.** It opened „LivingWord with a German quote and closed it with a plain ", which Joomla's language debug reports. It now closes with “, as the module's other German file does.
+- **Translations keep Living Word's name.** Machine translation had renamed it in 51 values, such as "Живое Слово" and "Palabra viva". Each now names LivingWord as written, and `languages.protectedTerms` keeps it that way in later translation syncs.
+
+## [5.8.1] — 2026-11-18
+
+### Changed
+
+- **Bundles CWM Scripture 1.2.21**, with library 1.1.26. It adds the same PHP safeguard to the scripture plugins.
+
+### Deprecated
+
+- **PHP 8.3 support ends with Proclaim 11.** PHP 8.3 is supported until Proclaim 11 is released. From then on, the CWM extensions, this one included, require PHP 8.4 or later.
+
+### Fixed
+
+- **LivingWord stands down on a PHP older than 8.3, instead of breaking the site.** That can happen when a host moves a site to an older PHP after LivingWord was installed. None of LivingWord's code loads: administrators see a banner explaining why, and opening LivingWord shows that banner instead.
+- **Importing reading plan details from CSV no longer raises a PHP deprecation on PHP 8.4 and 8.5.** The import called `fgetcsv()` without its `$escape` argument, which PHP 8.4 deprecates. It now passes the old default, a backslash, explicitly, so every file is read exactly as before.
 
 ## [5.8.0] — 2026-11-17
 
