@@ -288,16 +288,16 @@
         },
         {
             "name": "cwm/build-tools",
-            "version": "v1.54.1",
+            "version": "v1.54.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Joomla-Bible-Study/cwm-build-tools.git",
-                "reference": "41d6b369f99935c0a05cd8dac8d407e8c1b9bc81"
+                "reference": "bfd0f28a1557c50626be85e5eb334b0fcae953f9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Joomla-Bible-Study/cwm-build-tools/zipball/41d6b369f99935c0a05cd8dac8d407e8c1b9bc81",
-                "reference": "41d6b369f99935c0a05cd8dac8d407e8c1b9bc81",
+                "url": "https://api.github.com/repos/Joomla-Bible-Study/cwm-build-tools/zipball/bfd0f28a1557c50626be85e5eb334b0fcae953f9",
+                "reference": "bfd0f28a1557c50626be85e5eb334b0fcae953f9",
                 "shasum": ""
             },
             "require": {
@@ -410,10 +410,10 @@
                 "release"
             ],
             "support": {
-                "source": "https://github.com/Joomla-Bible-Study/cwm-build-tools/tree/v1.54.1",
+                "source": "https://github.com/Joomla-Bible-Study/cwm-build-tools/tree/v1.54.2",
                 "issues": "https://github.com/Joomla-Bible-Study/cwm-build-tools/issues"
             },
-            "time": "2026-12-12T02:33:55+00:00"
+            "time": "2026-12-12T03:28:38+00:00"
         },
         {
             "name": "ergebnis/agent-detector",
