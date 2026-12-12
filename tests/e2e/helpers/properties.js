@@ -79,6 +79,9 @@ function installIds(props) {
  * it needs two readers who chose each other — one account cannot pair with
  * itself.
  *
+ * A site that cwm-build-tools' site-create recorded keeps its Super User login
+ * as `admin_user` and `admin_pass`, so those are read too.
+ *
  * @param {object} props
  * @param {string} id
  * @returns {{id: string, role: string, url: string, path: string, username: string, password: string,
@@ -90,8 +93,10 @@ function installById(props, id) {
         role: props[`builder.${id}.role`] || '',
         url: props[`builder.${id}.url`] || '',
         path: props[`builder.${id}.path`] || pathFromJoomlaPaths(props, id),
-        username: props[`builder.${id}.username`] || props['builder.joomla_username'] || '',
-        password: props[`builder.${id}.password`] || props['builder.joomla_password'] || '',
+        username: props[`builder.${id}.username`] || props[`builder.${id}.admin_user`]
+            || props['builder.joomla_username'] || '',
+        password: props[`builder.${id}.password`] || props[`builder.${id}.admin_pass`]
+            || props['builder.joomla_password'] || '',
         memberUsername: props[`builder.${id}.member_username`] || 'lw-e2e-member',
         memberPassword: props[`builder.${id}.member_password`] || 'lw-e2e-member-pw-9134',
         memberEmail: props[`builder.${id}.member_email`] || 'lw-e2e-member@example.com',
