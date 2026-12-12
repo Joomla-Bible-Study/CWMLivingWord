@@ -511,6 +511,9 @@ function seedPassword(string $username): string
  * in configuration.php resolves; see JoomlaCli. `ddev exec` finds its project
  * from the working directory, hence the cd.
  *
+ * Always `-n`: the output is captured, so no prompt can be answered, and
+ * Joomla takes its default instead. For user:delete that default is "no".
+ *
  * @param   string              $sitePath  Absolute path of the Joomla site.
  * @param   array<int, string>  $args      Arguments for cli/joomla.php.
  *
@@ -518,7 +521,7 @@ function seedPassword(string $username): string
  */
 function shellJoomla(string $sitePath, array $args): string
 {
-    $esc = implode(' ', array_map('escapeshellarg', (new JoomlaCli($sitePath))->command($args)));
+    $esc = implode(' ', array_map('escapeshellarg', (new JoomlaCli($sitePath))->command(array_merge($args, ['-n']))));
 
     return (string) shell_exec('cd ' . escapeshellarg($sitePath) . ' && ' . $esc . ' 2>&1');
 }
