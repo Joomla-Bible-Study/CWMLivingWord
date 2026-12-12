@@ -295,8 +295,10 @@ foreach ($installs as $install) {
     // them declares a class named JConfig, and classes are process-global, so
     // requiring a second install's config used to be a fatal redeclare — which
     // is why this went through a shell_exec child process to read it.
+    // fromInstall(), not fromPath(): a DDEV site's configuration.php names a
+    // database host only its container resolves, so the recorded db_host is used.
     try {
-        $site = TestSite::fromPath($install->path);
+        $site = TestSite::fromInstall($install);
         $db   = $site->db();
     } catch (\RuntimeException $e) {
         fwrite(STDERR, '  ' . $e->getMessage() . "\n");

@@ -26,6 +26,7 @@
  */
 
 use CWM\BuildTools\Dev\InstallConfig;
+use CWM\BuildTools\Dev\JoomlaCli;
 use CWM\BuildTools\Dev\PropertiesReader;
 use CWM\BuildTools\Dev\TestSite;
 
@@ -460,7 +461,7 @@ function ensureAccounts(\PDO $pdo, string $prefix, InstallConfig $install): arra
             continue;
         }
 
-        $out = shellJoomla($cli, [
+        $out = shellJoomla($install->path, [
             'user:add',
             '--username=' . $reader['username'],
             '--name=' . $reader['name'],
@@ -504,14 +505,25 @@ function seedPassword(string $username): string
 }
 
 /**
- * @param   array<int, string>  $args
+ * Runs the site's own cli/joomla.php and returns everything it printed.
+ *
+ * For a DDEV site the CLI runs inside the container, where the database host
+ * in configuration.php resolves; see JoomlaCli. `ddev exec` finds its project
+ * from the working directory, hence the cd.
+ *
+ * Always `-n`: the output is captured, so no prompt can be answered, and
+ * Joomla takes its default instead. For user:delete that default is "no".
+ *
+ * @param   string              $sitePath  Absolute path of the Joomla site.
+ * @param   array<int, string>  $args      Arguments for cli/joomla.php.
+ *
+ * @return  string
  */
-function shellJoomla(string $cli, array $args): string
+function shellJoomla(string $sitePath, array $args): string
 {
-    $cmd = array_merge(['php', $cli], $args);
-    $esc = implode(' ', array_map('escapeshellarg', $cmd));
+    $esc = implode(' ', array_map('escapeshellarg', (new JoomlaCli($sitePath))->command(array_merge($args, ['-n']))));
 
-    return (string) shell_exec($esc . ' 2>&1');
+    return (string) shell_exec('cd ' . escapeshellarg($sitePath) . ' && ' . $esc . ' 2>&1');
 }
 
 /**
@@ -943,7 +955,7 @@ function resetSeed(\PDO $pdo, string $prefix, InstallConfig $install): void
 
     foreach ($found as $id => $username) {
         if (is_file($cli)) {
-            shellJoomla($cli, ['user:delete', '--username=' . $username]);
+            shellJoomla($install->path, ['user:delete', '--username=' . $username]);
         }
 
         printf("  - %s (id %d)\n", $username, $id);
