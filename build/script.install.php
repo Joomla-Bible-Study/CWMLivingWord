@@ -65,9 +65,12 @@ return new class () implements InstallerScriptInterface {
      * registration when that file is not on disk yet. Installing later would
      * leave LivingWord unregistered.
      *
-     * Skips when an equal or newer pkg_cwmscripture is already installed, so a
-     * site carrying a current one — from Proclaim or standalone — is never
-     * downgraded.
+     * Skips when an equal or newer pkg_cwmscripture is already installed and
+     * complete, so a site carrying a current one — from Proclaim or standalone —
+     * is never downgraded. An equal version with members missing is installed
+     * again, which restores them: removing LivingWord 5.7.0 or earlier took the
+     * library and two plugins but left the package row. A newer version with
+     * members missing is left alone, with a warning.
      *
      * @param   InstallerAdapter  $adapter  The installer adapter
      *
@@ -98,7 +101,24 @@ return new class () implements InstallerScriptInterface {
             $bundled   = $this->manifestVersionInZip($zip);
             $installed = $this->installedVersion('pkg_cwmscripture', 'package');
 
-            if ($installed !== null && $bundled !== null && version_compare($installed, $bundled, '>=')) {
+            $missing = $this->missingStackMembers();
+
+            if ($installed !== null && $bundled !== null && version_compare($installed, $bundled, '>')
+                && $missing !== []) {
+                // Installing the older bundled copy would downgrade what other
+                // consumers were updated to, so ask for the newer one instead.
+                Factory::getApplication()->enqueueMessage(
+                    "pkg_cwmscripture {$installed} is installed, but these parts of it are missing: "
+                    . implode(', ', $missing) . ". Reinstall pkg_cwmscripture {$installed}; LivingWord's "
+                    . "scripture features will not work until then.",
+                    'warning'
+                );
+
+                return true;
+            }
+
+            if ($installed !== null && $bundled !== null && version_compare($installed, $bundled, '>=')
+                && $missing === []) {
                 Log::add(
                     "pkg_livingword: pkg_cwmscripture {$installed} already installed (bundled {$bundled}).",
                     Log::INFO,
@@ -202,6 +222,64 @@ return new class () implements InstallerScriptInterface {
                 'com_livingword'
             );
         }
+    }
+
+    /**
+     * The members of the scripture stack that are not installed.
+     *
+     * The library counts as missing when its row or its files are gone; the
+     * plugins when their row is.
+     *
+     * @return  string[]  A label for each missing member, empty when none is
+     *
+     * @since   __DEPLOY_VERSION__
+     */
+    private function missingStackMembers(): array
+    {
+        $members = array_merge(
+            self::SCRIPTURE_EXTENSIONS,
+            [['type' => 'plugin', 'element' => 'cwmscripture', 'folder' => 'system']]
+        );
+        $missing = [];
+
+        try {
+            $db = Factory::getContainer()->get(DatabaseInterface::class);
+
+            foreach ($members as $member) {
+                $query = $db->createQuery()
+                    ->select('COUNT(*)')
+                    ->from($db->quoteName('#__extensions'))
+                    ->where($db->quoteName('type') . ' = :type')
+                    ->where($db->quoteName('element') . ' = :element')
+                    ->where($db->quoteName('folder') . ' = :folder')
+                    ->bind(':type', $member['type'])
+                    ->bind(':element', $member['element'])
+                    ->bind(':folder', $member['folder']);
+
+                $present = (int) $db->setQuery($query)->loadResult() > 0;
+
+                if ($member['type'] === 'library') {
+                    $present = $present && $this->scriptureLibraryPresent();
+                }
+
+                if (!$present) {
+                    $missing[] = $member['folder'] === ''
+                        ? $member['type'] . ' ' . $member['element']
+                        : $member['type'] . ' ' . $member['folder'] . '/' . $member['element'];
+                }
+            }
+        } catch (\Throwable $e) {
+            // Unknown is treated as complete: the old behaviour, never worse.
+            Log::add(
+                'pkg_livingword: could not check the scripture stack (' . $e->getMessage() . ').',
+                Log::WARNING,
+                'com_livingword'
+            );
+
+            return [];
+        }
+
+        return $missing;
     }
 
     /**
