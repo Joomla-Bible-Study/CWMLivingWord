@@ -232,7 +232,7 @@ return new class () implements InstallerScriptInterface {
      *
      * @return  string[]  A label for each missing member, empty when none is
      *
-     * @since   __DEPLOY_VERSION__
+     * @since   5.9.1
      */
     private function missingStackMembers(): array
     {
