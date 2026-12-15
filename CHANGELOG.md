@@ -31,6 +31,14 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Weekly progress digest email
 - CSV bulk import for reading plan details
 
+## [5.9.1] — 2026-12-15
+
+### Fixed
+
+- **Installing or updating LivingWord restores a scripture library that is only partly there.** Removing LivingWord 5.7.0 or earlier also removed `lib_cwmscripture`, `plg_content_scripturelinks` and `plg_task_cwmscripture`, which Proclaim and ScriptureLinks share, but left `pkg_cwmscripture` recorded as installed. The package script skipped the bundled stack whenever an equal or newer `pkg_cwmscripture` was recorded, so the missing parts never came back. It now checks the library (its row and its files) and the three plugins:
+  - **Same version, parts missing:** the bundled package is installed again, which restores them.
+  - **Newer version, parts missing:** left alone, so the site is never downgraded, with a warning naming what is missing.
+
 ## [5.9.0] — 2026-12-10
 
 ### Added
