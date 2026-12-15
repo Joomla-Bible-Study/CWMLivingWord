@@ -125,6 +125,7 @@
     "test:e2e": "npm run test:e2e",
     "test:upgrade": "bash build/test-upgrade.sh",
     "test:release": "bash build/test-release.sh",
+    "test:uninstall": "bash build/test-uninstall.sh",
     "setup": "cwm-setup",
     "joomla-install": "cwm-joomla-install",
     "joomla-latest": "cwm-joomla-latest",
