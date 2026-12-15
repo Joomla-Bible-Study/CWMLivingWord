@@ -36,6 +36,22 @@
 <changelogs>
 
     <!-- ============================================================ -->
+    <!-- 5.9.1                                                    -->
+    <!-- ============================================================ -->
+    <changelog>
+        <element>pkg_livingword</element>
+        <type>package</type>
+        <version>5.9.1</version>
+        <date>2026-12-15</date>
+        <fix>
+            <item>Installing or updating LivingWord restores a scripture library that an earlier LivingWord removal left only partly installed. A newer scripture package is left alone, with a warning naming what is missing.</item>
+        </fix>
+        <note>
+            <item>PHP 8.3 is supported until CWM Proclaim 11 is released. From then on, LivingWord and the other CWM extensions require PHP 8.4 or later.</item>
+        </note>
+    </changelog>
+
+    <!-- ============================================================ -->
     <!-- 5.9.0                                                    -->
     <!-- ============================================================ -->
     <changelog>
