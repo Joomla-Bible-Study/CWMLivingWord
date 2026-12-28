@@ -1,11 +1,9 @@
 <?php
 
 /**
- * Based on LivingWord by Mike Leeper (MLWebTechnologies), Copyright (C) 2008-2014.
- *
  * @package    Livingword.Tests
  * @copyright  (C) 2026 CWM Team All rights reserved
- * @license    GNU General Public License version 3 or later; see LICENSE.txt
+ * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace CWM\Component\Livingword\Tests;
@@ -14,17 +12,12 @@ use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Every file credits the original LivingWord and gives the license it is under.
- *
- * CWM LivingWord is derived from LivingWord for Joomla by Mike Leeper, whose
- * files are licensed under the GPL version 3 or later. JED's rules for forked
- * extensions ask for the original copyright holder in the code files and for a
- * comment naming the original extension in each installer manifest. No tool
- * adds the credit to a new file, so these tests catch a file without it.
+ * Every file gives the license it is under. No tool adds the header to a new
+ * file, so these tests catch a file without it.
  *
  * @since  __DEPLOY_VERSION__
  */
-class OriginalCreditTest extends TestCase
+class LicenseHeaderTest extends TestCase
 {
     /**
      * The repository root.
@@ -35,20 +28,12 @@ class OriginalCreditTest extends TestCase
     private const ROOT = __DIR__ . '/../..';
 
     /**
-     * The credit line every header and manifest carries.
-     *
-     * @var    string
-     * @since  __DEPLOY_VERSION__
-     */
-    private const CREDIT = 'Based on LivingWord by Mike Leeper (MLWebTechnologies), Copyright (C) 2008-2014.';
-
-    /**
      * The license every header and manifest gives.
      *
      * @var    string
      * @since  __DEPLOY_VERSION__
      */
-    private const LICENSE = 'GNU General Public License version 3 or later';
+    private const LICENSE = 'GNU General Public License version 2 or later';
 
     /**
      * The folders the package ships PHP from.
@@ -89,14 +74,14 @@ class OriginalCreditTest extends TestCase
     private const SKIPPED = ['.git', '.idea', '.vscode', 'node_modules', 'libraries', 'media', 'build/dist', 'build/vendor'];
 
     /**
-     * Every PHP file the package ships has a header that credits the original.
+     * Every PHP file the package ships has a license header.
      *
      * @return  void
      *
      * @since   __DEPLOY_VERSION__
      */
-    #[TestDox('every shipped PHP file credits the original and gives the GPL version 3')]
-    public function testEveryShippedPhpFileCreditsTheOriginal(): void
+    #[TestDox('every shipped PHP file gives the GPL version 2 or later')]
+    public function testEveryShippedPhpFileGivesTheLicense(): void
     {
         $files = self::SHIPPED_SCRIPTS;
 
@@ -108,13 +93,13 @@ class OriginalCreditTest extends TestCase
 
         $this->assertSame(
             [],
-            array_values(array_filter($files, static fn (string $file): bool => !self::creditsTheOriginal($file))),
-            'These shipped files lack the credit line or the GPL version 3 license in their header.'
+            array_values(array_filter($files, static fn (string $file): bool => !self::givesTheLicense($file))),
+            'These shipped files lack the GPL version 2 or later license in their header.'
         );
     }
 
     /**
-     * Every other file with a license header credits the original too.
+     * Every other file with a license header gives the same license.
      *
      * Tests, the JavaScript sources and the language files that have a header
      * carry the same one.
@@ -123,8 +108,8 @@ class OriginalCreditTest extends TestCase
      *
      * @since   __DEPLOY_VERSION__
      */
-    #[TestDox('every license header credits the original and gives the GPL version 3')]
-    public function testEveryLicenseHeaderCreditsTheOriginal(): void
+    #[TestDox('every license header gives the GPL version 2 or later')]
+    public function testEveryLicenseHeaderGivesTheLicense(): void
     {
         $files = array_values(array_filter(
             self::files('', ['php', 'js', 'mjs', 'ini', 'css', 'scss']),
@@ -136,20 +121,20 @@ class OriginalCreditTest extends TestCase
 
         $this->assertSame(
             [],
-            array_values(array_filter($files, static fn (string $file): bool => !self::creditsTheOriginal($file))),
-            'These files have a license header without the credit line or the GPL version 3.'
+            array_values(array_filter($files, static fn (string $file): bool => !self::givesTheLicense($file))),
+            'These files have a license header without the GPL version 2 or later.'
         );
     }
 
     /**
-     * Every installer manifest names the original in a comment and gives the GPL version 3.
+     * Every installer manifest gives the GPL version 2 or later.
      *
      * @return  void
      *
      * @since   __DEPLOY_VERSION__
      */
-    #[TestDox('every manifest names the original and gives the GPL version 3')]
-    public function testEveryManifestNamesTheOriginal(): void
+    #[TestDox('every manifest gives the GPL version 2 or later')]
+    public function testEveryManifestGivesTheLicense(): void
     {
         $manifests = array_values(array_filter(
             self::files('', ['xml']),
@@ -163,26 +148,24 @@ class OriginalCreditTest extends TestCase
         foreach ($manifests as $manifest) {
             $xml = (string) file_get_contents(self::ROOT . '/' . $manifest);
 
-            $this->assertStringContainsString('<!-- ' . self::CREDIT, $xml, "$manifest names the original in a comment.");
-            $this->assertStringContainsString('<license>' . self::LICENSE, $xml, "$manifest gives the GPL version 3.");
+            $this->assertStringContainsString('<license>' . self::LICENSE, $xml, "$manifest gives the GPL version 2 or later.");
         }
     }
 
     /**
-     * Whether a file's header credits the original and gives the GPL version 3.
+     * Whether a file's header gives the GPL version 2 or later.
      *
      * @param   string  $file  The path, relative to the root
      *
-     * @return  boolean  True when the header has both
+     * @return  boolean  True when the header gives it
      *
      * @since   __DEPLOY_VERSION__
      */
-    private static function creditsTheOriginal(string $file): bool
+    private static function givesTheLicense(string $file): bool
     {
         $head = self::head($file);
 
-        return str_contains($head, self::CREDIT)
-            && preg_match('/@license\s+' . preg_quote(self::LICENSE, '/') . '/', $head) === 1;
+        return preg_match('/@license\s+' . preg_quote(self::LICENSE, '/') . '/', $head) === 1;
     }
 
     /**

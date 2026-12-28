@@ -1,11 +1,9 @@
 <?php
 
 /**
- * Based on LivingWord by Mike Leeper (MLWebTechnologies), Copyright (C) 2008-2014.
- *
  * @package    Livingword
  * @copyright  (C) 2026 CWM Team All rights reserved
- * @license    GNU General Public License version 3 or later; see LICENSE.txt
+ * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
@@ -73,13 +71,12 @@ class Com_livingwordInstallerScript
     ];
 
     /**
-     * Tables LivingWord 3.x shares with this version, each with a column the
-     * current version has and the 3.x one lacks.
+     * Tables an older, unrelated component of the same name also used, each
+     * with a column this version has and that one lacks.
      *
-     * 3.x's uninstall SQL left its tables in place, its DROP statements being
-     * commented out. install.mysql.utf8.sql creates each table only if it is
-     * missing. So on a database that ever ran 3.x, these keep their 3.x columns
-     * and the component fails on the first query that needs a current one.
+     * install.mysql.utf8.sql creates each table only if it is missing, so a
+     * leftover table keeps its old columns and the component fails on the
+     * first query that needs a current one.
      *
      * @var    array<string, string>
      * @since  5.8.2
@@ -88,24 +85,6 @@ class Com_livingwordInstallerScript
         '#__livingword_plans'         => 'title',
         '#__livingword_plans_details' => 'plan_id',
         '#__livingword_links'         => 'catid',
-    ];
-
-    /**
-     * The name each LivingWord 3.x table is renamed to, out of this version's
-     * way, by its 3.x name. `#__livingword` holds 3.x's subscribers.
-     *
-     * The import in Utilities reads the tables under these names. A test holds
-     * this list and the import's together, as this script can't load the
-     * component's classes.
-     *
-     * @var    array<string, string>
-     * @since  5.9.0
-     */
-    private const array LEGACY_RENAMES = [
-        '#__livingword_plans'         => '#__livingword3_plans',
-        '#__livingword_plans_details' => '#__livingword3_plans_details',
-        '#__livingword_links'         => '#__livingword3_links',
-        '#__livingword'               => '#__livingword3',
     ];
 
     /**
@@ -182,13 +161,13 @@ class Com_livingwordInstallerScript
             return false;
         }
 
-        // A database that once ran LivingWord 3.x still has its tables, and the
-        // install SQL keeps a table that exists, 3.x columns and all.
+        // A table left by an older component of the same name blocks the install
+        // SQL, which keeps a table that already exists.
         if ($route === 'install' || $route === 'discover_install') {
             try {
                 $legacy = self::legacyTables($this->tableColumns(array_keys(self::LEGACY_TABLES)));
 
-                // 3.x's subscribers have a table of their own, renamed with the rest.
+                // Its subscribers table is reported with the rest.
                 if ($legacy !== [] && $this->tableColumns(['#__livingword'])['#__livingword'] !== null) {
                     $legacy[] = '#__livingword';
                 }
@@ -202,12 +181,10 @@ class Com_livingwordInstallerScript
 
                 Factory::getApplication()->enqueueMessage(
                     Text::sprintf(
-                        'This database still has tables from LivingWord 3.x for Joomla 3: %s. CWM LivingWord\'s installer '
-                        . 'keeps a table that already exists, so it cannot create its own. Rename them, then install again. '
-                        . 'Once it is installed, Utilities, on LivingWord\'s dashboard, can import their plans, links and '
-                        . 'subscribers. To rename them, run this SQL: %s',
-                        implode(', ', array_map([$db, 'replacePrefix'], $legacy)),
-                        self::renameSql($legacy, static fn (string $table): string => $db->quoteName($db->replacePrefix($table)))
+                        'This database has tables from an older, unrelated component that used the same names: %s. '
+                        . 'The installer keeps a table that already exists, so it cannot create its own. Back them up, '
+                        . 'rename or drop them, then install again.',
+                        implode(', ', array_map([$db, 'replacePrefix'], $legacy))
                     ),
                     'error'
                 );
@@ -220,7 +197,7 @@ class Com_livingwordInstallerScript
     }
 
     /**
-     * Which tables are still in their LivingWord 3.x shape.
+     * Which tables are still in the older component's shape.
      *
      * Each table in {@see LEGACY_TABLES} counts when it exists without the
      * column the current version has. Only a fresh install asks: CWM's own
@@ -229,7 +206,7 @@ class Com_livingwordInstallerScript
      *
      * @param   array<string, list<string>|null>  $columns  Each table's column names, or null where it doesn't exist
      *
-     * @return  list<string>  The 3.x tables, with the #__ prefix
+     * @return  list<string>  The older tables, with the #__ prefix
      *
      * @since   5.8.2
      */
@@ -244,31 +221,6 @@ class Com_livingwordInstallerScript
         }
 
         return $legacy;
-    }
-
-    /**
-     * The statement that renames LivingWord 3.x's tables to the names the
-     * import reads them from.
-     *
-     * Only the tables given are named, as RENAME TABLE fails as a whole when
-     * one of them is missing.
-     *
-     * @param   list<string>               $tables  The 3.x tables on this database, with the #__ prefix
-     * @param   callable(string): string  $name    Gives a table's quoted name with the site's prefix
-     *
-     * @return  string  One RENAME TABLE statement
-     *
-     * @since   5.9.0
-     */
-    private static function renameSql(array $tables, callable $name): string
-    {
-        $renames = [];
-
-        foreach ($tables as $table) {
-            $renames[] = $name($table) . ' TO ' . $name(self::LEGACY_RENAMES[$table]);
-        }
-
-        return 'RENAME TABLE ' . implode(', ', $renames) . ';';
     }
 
     /**

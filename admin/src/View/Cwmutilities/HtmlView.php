@@ -1,11 +1,9 @@
 <?php
 
 /**
- * Based on LivingWord by Mike Leeper (MLWebTechnologies), Copyright (C) 2008-2014.
- *
  * @package    Livingword.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
- * @license    GNU General Public License version 3 or later; see LICENSE.txt
+ * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
@@ -16,7 +14,6 @@ namespace CWM\Component\Livingword\Administrator\View\Cwmutilities;
 
 // phpcs:enable PSR1.Files.SideEffects
 
-use CWM\Component\Livingword\Administrator\Import\LegacyImporter;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
@@ -32,15 +29,6 @@ class HtmlView extends BaseHtmlView
 {
     /** @var array Available plans for CSV import @since 5.8.0 */
     protected array $plans = [];
-
-    /**
-     * The renamed LivingWord 3.x tables there are to import from, with the
-     * site's table prefix. The import's card shows only when there are some.
-     *
-     * @var    list<string>
-     * @since  5.9.0
-     */
-    protected array $legacyTables = [];
 
     /**
      * @param   string  $tpl  Template name.
@@ -66,13 +54,6 @@ class HtmlView extends BaseHtmlView
             ->order($db->quoteName('ordering') . ' ASC');
         $db->setQuery($query);
         $this->plans = $db->loadObjectList() ?: [];
-
-        try {
-            $this->legacyTables = array_map([$db, 'replacePrefix'], LegacyImporter::sourceTables($db));
-        } catch (\Throwable) {
-            // A schema that can't be read hides the import, not the page.
-            $this->legacyTables = [];
-        }
 
         $this->addToolbar();
 

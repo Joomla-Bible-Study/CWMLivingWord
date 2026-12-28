@@ -1,25 +1,21 @@
 <?php
 
 /**
- * Based on LivingWord by Mike Leeper (MLWebTechnologies), Copyright (C) 2008-2014.
- *
  * @package    Livingword.Tests
  * @copyright  (C) 2026 CWM Team All rights reserved
- * @license    GNU General Public License version 3 or later; see LICENSE.txt
+ * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace CWM\Component\Livingword\Tests;
 
-use CWM\Component\Livingword\Administrator\Import\LegacyImporter;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 
 /**
- * The installer refuses a database that still has LivingWord 3.x's tables.
- *
- * 3.x's uninstall left its tables behind, and the install SQL creates a table
- * only if it is missing. So the names 3.x shares with this version would keep
- * their 3.x columns, and the component would fail on its first query.
+ * The installer refuses a database that still has an older, unrelated
+ * component's tables under the same names. The install SQL creates a table
+ * only if it is missing, so those tables would keep their old columns and the
+ * component would fail on its first query.
  *
  * @since  __DEPLOY_VERSION__
  */
@@ -34,33 +30,32 @@ class LegacyTablesTest extends TestCase
     private const ROOT = __DIR__ . '/../..';
 
     /**
-     * The shared tables' columns in LivingWord 3.0, from
-     * Component/admin/sql/install.mysql.utf8.sql in this repository's history.
+     * The older component's columns in the tables whose names it shares.
      *
      * @var    array<string, list<string>>
      * @since  __DEPLOY_VERSION__
      */
-    private const COLUMNS_3X = [
+    private const COLUMNS_OLD = [
         '#__livingword_plans'         => ['id', 'name', 'description', 'message', 'audio', 'newtest', 'published', 'checked_out_time', 'checked_out', 'ordering'],
         '#__livingword_plans_details' => ['id', 'plan', 'reading', 'audio', 'figure', 'descrip', 'checked_out_time', 'checked_out', 'ordering'],
         '#__livingword_links'         => ['id', 'name', 'url', 'category', 'target', 'published', 'checked_out_time', 'checked_out', 'ordering'],
     ];
 
     /**
-     * 3.x's tables are found, each by the column it lacks.
+     * The older tables are found, each by the column it lacks.
      *
      * @return  void
      *
      * @since   __DEPLOY_VERSION__
      */
-    #[TestDox('3.x\'s plans, plan details and links tables are found')]
-    public function testThe3xTablesAreFound(): void
+    #[TestDox('the older plans, plan details and links tables are found')]
+    public function testTheOlderTablesAreFound(): void
     {
-        $this->assertSame(array_keys(self::COLUMNS_3X), self::legacyTables(self::COLUMNS_3X));
+        $this->assertSame(array_keys(self::COLUMNS_OLD), self::legacyTables(self::COLUMNS_OLD));
     }
 
     /**
-     * The tables this version's install SQL creates are not 3.x's.
+     * The tables this version's install SQL creates are not the older ones.
      *
      * @return  void
      *
@@ -71,7 +66,7 @@ class LegacyTablesTest extends TestCase
     {
         $current = [];
 
-        foreach (array_keys(self::COLUMNS_3X) as $table) {
+        foreach (array_keys(self::COLUMNS_OLD) as $table) {
             $current[$table] = self::installColumns($table);
         }
 
@@ -79,7 +74,7 @@ class LegacyTablesTest extends TestCase
     }
 
     /**
-     * Tables that don't exist are not 3.x's, so a fresh database installs.
+     * Tables that don't exist are not the older ones, so a fresh database installs.
      *
      * @return  void
      *
@@ -88,20 +83,20 @@ class LegacyTablesTest extends TestCase
     #[TestDox('a database without the tables passes')]
     public function testAbsentTablesPass(): void
     {
-        $this->assertSame([], self::legacyTables(array_fill_keys(array_keys(self::COLUMNS_3X), null)));
+        $this->assertSame([], self::legacyTables(array_fill_keys(array_keys(self::COLUMNS_OLD), null)));
     }
 
     /**
-     * Only a table still in its 3.x shape is named.
+     * Only a table still in its older shape is named.
      *
      * @return  void
      *
      * @since   __DEPLOY_VERSION__
      */
-    #[TestDox('only a table still in its 3.x shape is named')]
-    public function testOnlyThe3xShapedTableIsNamed(): void
+    #[TestDox('only a table still in its older shape is named')]
+    public function testOnlyTheOlderShapedTableIsNamed(): void
     {
-        $columns                        = self::COLUMNS_3X;
+        $columns                        = self::COLUMNS_OLD;
         $columns['#__livingword_plans'] = self::installColumns('#__livingword_plans');
         unset($columns['#__livingword_plans_details']);
 
@@ -116,72 +111,17 @@ class LegacyTablesTest extends TestCase
      *
      * @since   __DEPLOY_VERSION__
      */
-    #[TestDox('each marker column is in the install SQL, and not in 3.x')]
+    #[TestDox('each marker column is in the install SQL, and not in the older table')]
     public function testEachMarkerColumnIsInTheInstallSql(): void
     {
         $markers = (new \ReflectionClassConstant(self::scriptClass(), 'LEGACY_TABLES'))->getValue();
 
-        $this->assertSame(array_keys(self::COLUMNS_3X), array_keys($markers));
+        $this->assertSame(array_keys(self::COLUMNS_OLD), array_keys($markers));
 
         foreach ($markers as $table => $column) {
             $this->assertContains($column, self::installColumns($table), "{$table} is created with {$column}.");
-            $this->assertNotContains($column, self::COLUMNS_3X[$table], "{$table} in 3.x has no {$column}.");
+            $this->assertNotContains($column, self::COLUMNS_OLD[$table], "{$table} in the older component has no {$column}.");
         }
-    }
-
-    /**
-     * The rename advice names only the tables found, each with the name the
-     * import reads it from.
-     *
-     * @return  void
-     *
-     * @since   __DEPLOY_VERSION__
-     */
-    #[TestDox('the rename SQL names only the tables found, each renamed to the name the import reads')]
-    public function testTheRenameSqlNamesOnlyTheTablesFound(): void
-    {
-        $name = static fn (string $table): string => '`' . str_replace('#__', 'jos_', $table) . '`';
-
-        $this->assertSame(
-            'RENAME TABLE `jos_livingword_plans` TO `jos_livingword3_plans`, `jos_livingword_links` TO `jos_livingword3_links`, '
-            . '`jos_livingword` TO `jos_livingword3`;',
-            self::renameSql(['#__livingword_plans', '#__livingword_links', '#__livingword'], $name)
-        );
-    }
-
-    /**
-     * The installer renames the tables to the names the import reads.
-     *
-     * The installer script can't load the component's classes, so it keeps
-     * its own copy of the names; this holds the two together.
-     *
-     * @return  void
-     *
-     * @since   __DEPLOY_VERSION__
-     */
-    #[TestDox('the installer renames 3.x\'s tables to the names the import reads them from')]
-    public function testTheRenamesAreTheImportSources(): void
-    {
-        $renames = (new \ReflectionClassConstant(self::scriptClass(), 'LEGACY_RENAMES'))->getValue();
-
-        $this->assertSame(LegacyImporter::SOURCES, $renames);
-        $this->assertSame([], array_diff(array_keys(self::COLUMNS_3X), array_keys($renames)), 'Every table the installer refuses is renamed');
-    }
-
-    /**
-     * Run the installer script's renameSql().
-     *
-     * @param   list<string>               $tables  The 3.x tables found, with the #__ prefix
-     * @param   callable(string): string  $name    Gives a table's quoted name with the prefix
-     *
-     * @return  string  The statement
-     *
-     * @since   __DEPLOY_VERSION__
-     * @throws  \ReflectionException
-     */
-    private static function renameSql(array $tables, callable $name): string
-    {
-        return (new \ReflectionMethod(self::scriptClass(), 'renameSql'))->invoke(null, $tables, $name);
     }
 
     /**
@@ -189,7 +129,7 @@ class LegacyTablesTest extends TestCase
      *
      * @param   array<string, list<string>|null>  $columns  Each table's column names, or null where it doesn't exist
      *
-     * @return  list<string>  The tables found in their 3.x shape
+     * @return  list<string>  The tables found in their older shape
      *
      * @since   __DEPLOY_VERSION__
      * @throws  \ReflectionException

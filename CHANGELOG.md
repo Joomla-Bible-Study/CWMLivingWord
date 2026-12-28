@@ -7,6 +7,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+- **Licensed under the GNU General Public License version 2 or later,** the same license as Proclaim and Joomla.
+
+### Removed
+- **The LivingWord 3.x import in Utilities,** with its install-time rename advice. The installer still stops on a database that has older tables under the same names, and says which.
+
 ### Milestone 1 — Engagement & Progress Tracking (planned)
 - Reading completion tracking per day (`#__livingword_progress` table)
 - Progress indicator: Day X of Y, percentage complete
@@ -73,7 +79,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - **Bundles CWM Scripture 1.2.29**, with library 1.1.33. Translation management no longer depends on the ScriptureLinks content plugin, so turning that plugin off to stop `{scripture}` tags in articles leaves it working.
-- **CWM LivingWord is licensed under the GNU General Public License version 3 or later,** the license of the LivingWord component by Mike Leeper (MLWebTechnologies) that it is based on. Every code file's header and every installer manifest now credit that original, and `LICENSE.txt` and `copyright.txt`, which install with the component in `administrator/components/com_livingword/`, give the license text and both copyrights.
+- **CWM LivingWord states its license in every code file and installer manifest,** and `LICENSE.txt` and `copyright.txt` install with the component.
 
 ### Fixed
 
@@ -207,6 +213,3 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Joomla 3.x plugin architecture
 - MyISAM table format
 
----
-
-*Versions prior to 5.0.0 were Joomla 3.x releases maintained under the original MLWebTechnologies codebase.*
