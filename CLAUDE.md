@@ -12,9 +12,9 @@ LivingWord is a **Joomla 5/6 component** (`com_livingword`) that provides Bible 
 - a web services plugin (`plg_webservices_livingword`) that registers the `v1/livingword/*` API routes
 - the bundled CWM Scripture package (`pkg_cwmscripture`), which supplies scripture text and audio — see [Scripture Integration](#scripture-integration)
 
-**License:** GPL-3.0-or-later | **Maintained by:** CWM Team (Christian Web Ministries) | **Current version:** see `build/versions.json` (single source of truth)
+**License:** GPL-2.0-or-later | **Maintained by:** CWM Team (Christian Web Ministries) | **Current version:** see `build/versions.json` (single source of truth)
 
-Originally created by Mike Leeper (MLWebTechnologies) as a Joomla 3.x component, migrated to Joomla 5 architecture with namespaced MVC, PSR-4 autoloading, and modern PHP 8.3+ patterns.
+Built for Joomla 5+ with namespaced MVC, PSR-4 autoloading, and modern PHP 8.3+ patterns.
 
 ## Architecture
 

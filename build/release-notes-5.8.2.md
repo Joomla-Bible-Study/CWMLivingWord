@@ -12,7 +12,7 @@
 ## Changes
 
 - **Bundles CWM Scripture 1.2.29**, with library 1.1.33. Translation management no longer depends on the ScriptureLinks content plugin, so turning that plugin off to stop `{scripture}` tags in articles leaves it working.
-- **LivingWord is licensed under the GNU GPL version 3 or later,** the license of the original LivingWord by Mike Leeper (MLWebTechnologies) that it is based on. The license text now installs with the component.
+- The license text now installs with the component.
 
 ## PHP
 
