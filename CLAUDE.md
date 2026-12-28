@@ -128,7 +128,7 @@ Enabling the plugin is the API's on/off switch. Its install script enables it, b
 Scripture text, audio and translations come from the **CWM Scripture** stack, which lives in sibling repos and is versioned there:
 
 - `lib_cwmscripture`: [Joomla-Bible-Study/lib_cwmscripture](https://github.com/Joomla-Bible-Study/lib_cwmscripture). Its README is the integration contract.
-- `plg_content_scripturelinks`, `plg_task_cwmscripture` and `plg_system_cwmscripture`: [Joomla-Bible-Study/CWMScriptureLinks](https://github.com/Joomla-Bible-Study/CWMScriptureLinks).
+- `plg_content_cwmscripture`, `plg_task_cwmscripture` and `plg_system_cwmscripture`: [Joomla-Bible-Study/CWMScriptureLinks](https://github.com/Joomla-Bible-Study/CWMScriptureLinks).
 
 Rules that matter here:
 
@@ -140,7 +140,7 @@ Rules that matter here:
   - Audio uses the same parts (`audioChapters()`).
 - **No external Bible sites.** LivingWord does not link to BibleGateway or any other external reader. When no scripture text can be shown (library missing, display mode "reference only", or no provider answered), the reading renders as its plain reference via `CwmscriptureHelper::buildReadingReference()`. `buildReadingLink()` is a deprecated alias kept for template overrides.
 - **Display mode** is the component option `config_scripture_display`: `inline`, `toggle`, or `link` ("Reference only"). The stored value `link` is kept so saved configs still validate.
-- **Provider settings** (GetBible, API.Bible, BibleBrain audio, GDPR mode, default version) live in `plg_content_scripturelinks`'s params. Read them through `ScriptureParamsHelper::getParams()`, not this component's options.
+- **Provider settings** (GetBible, API.Bible, BibleBrain audio, GDPR mode, default version) live in `plg_content_cwmscripture`'s params. Read them through `ScriptureParamsHelper::getParams()`, not this component's options.
 - **Shipping.** `pkg_cwmscripture.zip` (library + content, task and system plugins) rides inside `pkg_livingword` as an *undeclared* extra. `build/script.install.php` installs it in `preflight`, skipping it when an equal or newer copy is already installed. It is deliberately absent from `build/pkg_livingword.xml`'s `<files>`, so uninstalling LivingWord cannot remove a stack Proclaim may share.
 - **Consumer registration.** `script.php` registers `com_livingword` with the library's consumer registry through the library's `src/consumer.php` entry point. Use `(require $file)->register(...)` behind an `is_file()` guard. Use `require`, not `require_once`, and don't call `ConsumerRegistry` directly from an install script. This stops an administrator from uninstalling the library, or dropping the shared `#__bsms_*` tables, while LivingWord still needs them. Never drop those tables from this repo.
 - **`plg_system_cwmscripture`** exists for stacks like this one, which carry the library without Proclaim. It disarms the library's legacy uninstall SQL before an update can run it and wipe downloaded Bibles. `build/fetch_dependencies.php` refuses a scripture package that lacks it.
@@ -212,7 +212,7 @@ composer verify
 
 1. Runs the `preBuild` hook: `rm -rf build/dist build/vendor && npm install --no-audit --no-fund && npm run build && php build/fetch_dependencies.php`
    - npm bundles JS (rollup) and minifies CSS (csso) into `media/com_livingword/{js,css}/` — these dirs are **gitignored**; only the sources in `build/media_source/` are tracked.
-   - `fetch_dependencies.php` downloads the latest `pkg_cwmscripture` release from GitHub, checks that it carries all four scripture extensions (`lib_cwmscripture`, `plg_content_scripturelinks`, `plg_task_cwmscripture`, `plg_system_cwmscripture`), and stages the package zip **whole** as `build/vendor/pkg_cwmscripture.zip` (also gitignored).
+   - `fetch_dependencies.php` downloads the latest `pkg_cwmscripture` release from GitHub, checks that it carries all four scripture extensions (`lib_cwmscripture`, `plg_content_cwmscripture`, `plg_task_cwmscripture`, `plg_system_cwmscripture`), and stages the package zip **whole** as `build/vendor/pkg_cwmscripture.zip` (also gitignored).
 2. Builds the **self** include (`com_livingword.zip`) from `admin/`, `site/`, `api/`, `media/`, plus the root manifest/script files.
 3. Builds the **inline** includes — `mod_livingword.zip`, `plg_task_livingword.zip` and `plg_webservices_livingword.zip` — in-process from their source directories (no per-extension build script).
 4. Picks up the **prebuilt** `pkg_cwmscripture.zip` from `build/vendor/`.

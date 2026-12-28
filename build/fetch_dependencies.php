@@ -15,7 +15,8 @@ const SCRIPTURE_REPO         = 'Joomla-Bible-Study/CWMScriptureLinks';
 const SCRIPTURE_PACKAGE_NAME = 'pkg_cwmscripture';
 const SCRIPTURE_INNER_ZIPS   = [
     'lib_cwmscripture.zip',
-    'plg_content_scripturelinks.zip',
+    // Since pkg_cwmscripture 1.3.0; earlier releases named it plg_content_scripturelinks.zip.
+    'plg_content_cwmscripture.zip',
     'plg_task_cwmscripture.zip',
     // Since pkg_cwmscripture 1.2.0. Disarms the library's legacy uninstall SQL
     // before an update can run it; it exists for stacks like this one, which
