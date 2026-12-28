@@ -10,7 +10,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 - **Licensed under the GNU General Public License version 2 or later,** the same license as Proclaim and Joomla.
 
+- **New stock reading plans on new installs.** All eight are written afresh by `build/stock-plans/generate.php` from the books and chapters each plan covers, with each day balanced by verse count. The New Testament and New Testament & Psalms plans run a chapter a day for 260 days. Sites that already have plans keep them as they are.
+
 ### Removed
+- **The 5.8.2 day fix,** which only applied to the earlier stock plans. `5.8.2.sql` is now empty.
 - **The LivingWord 3.x import in Utilities,** with its install-time rename advice. The installer still stops on a database that has older tables under the same names, and says which.
 
 ### Milestone 1 — Engagement & Progress Tracking (planned)
