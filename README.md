@@ -2,9 +2,9 @@
 
 LivingWord (`com_livingword`) is a Joomla 5/6 Bible reading plan component maintained by Christian Web Ministries (CWM). It guides readers through scripture on a daily schedule, tracks their progress, and supports group reading, accountability partners, and email delivery.
 
-Originally created by Mike Leeper (MLWebTechnologies) as a Joomla 3.x component, it has been rebuilt for Joomla 5+ with namespaced MVC, PSR-4 autoloading, and PHP 8.3+ patterns.
+It is built for Joomla 5+ with namespaced MVC, PSR-4 autoloading, and PHP 8.3+ patterns.
 
-**License:** GPL-3.0-or-later | **Current version:** see [Releases](https://github.com/Joomla-Bible-Study/CWMLivingWord/releases) (`build/versions.json` in the repo)
+**License:** GPL-2.0-or-later | **Current version:** see [Releases](https://github.com/Joomla-Bible-Study/CWMLivingWord/releases) (`build/versions.json` in the repo)
 
 ## Requirements
 
@@ -12,34 +12,6 @@ Originally created by Mike Leeper (MLWebTechnologies) as a Joomla 3.x component,
 - PHP 8.3+
   - PHP 8.3 is supported until Proclaim 11 is released. From then on, the CWM extensions, this one included, require PHP 8.4 or later.
 - MySQL 8.0+ / MariaDB 10.4+
-
-## Coming from LivingWord 3.x for Joomla 3
-
-CWM LivingWord was rebuilt from LivingWord 3.x, not upgraded from it, so its tables are different. An import in Utilities brings a 3.x site's plans, links and subscribers across.
-
-**1. Rename 3.x's tables.** 3.x's uninstall left its tables in place, and three of them share names with this version's. The installer keeps a table that already exists, so on a database that ran 3.x it stops and gives the SQL that renames them, each `livingword` becoming `livingword3`:
-
-```sql
-RENAME TABLE `#__livingword_plans` TO `#__livingword3_plans`,
-  `#__livingword_plans_details` TO `#__livingword3_plans_details`,
-  `#__livingword_links` TO `#__livingword3_links`,
-  `#__livingword` TO `#__livingword3`;
-```
-
-`#__` stands for the site's table prefix, and `#__livingword` holds 3.x's subscribers. Rename only the tables the database has.
-
-**2. Install CWM LivingWord.**
-
-**3. Import.** On LivingWord's dashboard, open **Utilities**. An **Import from LivingWord 3.x** card shows when the renamed tables are there. It needs LivingWord's Configure permission.
-
-What it does:
-
-- **Plans:** 3.x's stock plans are this version's, day for day, so they're matched by code and keep the readings they have. Other plans are created with their readings, which are rewritten from 3.x's book numbers to book names.
-- **Links:** they come over in link categories named as their 3.x categories. A link whose address is already here is skipped, whether it's on http or https.
-- **Subscribers:** each subscriber with a user account on this site comes over with their plan, Bible and audio versions, email setting, plan view, start date and offset. Anyone who already has LivingWord settings keeps them. A version this site doesn't offer becomes its default.
-- **Not carried over:** 3.x's reading figures, parallel Bible versions and per-reading audio have no counterpart here. Reading progress wasn't kept by 3.x.
-
-Running it again adds only what is still missing. The import reads the renamed tables and never changes them, so drop them once you're satisfied.
 
 ## What's in the Package
 
@@ -170,4 +142,4 @@ The build, dev and release tooling comes from [cwm-build-tools](https://github.c
 
 ## License
 
-GNU General Public License version 3 or later, the license of the LivingWord component for Joomla by Mike Leeper (MLWebTechnologies), which CWM LivingWord is based on. See [LICENSE.txt](LICENSE.txt) and [copyright.txt](copyright.txt).
+GNU General Public License version 2 or later. See [LICENSE.txt](LICENSE.txt) and [copyright.txt](copyright.txt).

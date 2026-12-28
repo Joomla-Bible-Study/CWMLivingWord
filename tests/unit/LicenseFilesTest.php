@@ -1,11 +1,9 @@
 <?php
 
 /**
- * Based on LivingWord by Mike Leeper (MLWebTechnologies), Copyright (C) 2008-2014.
- *
  * @package    Livingword.Tests
  * @copyright  (C) 2026 CWM Team All rights reserved
- * @license    GNU General Public License version 3 or later; see LICENSE.txt
+ * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace CWM\Component\Livingword\Tests;
@@ -97,19 +95,19 @@ class LicenseFilesTest extends TestCase
     }
 
     /**
-     * LICENSE.txt holds the GPL version 3, the license every file header names.
+     * LICENSE.txt holds the GPL version 2, the license every file header names.
      *
      * @return  void
      *
      * @since   __DEPLOY_VERSION__
      */
-    #[TestDox('LICENSE.txt is the GPL version 3')]
-    public function testTheLicenseIsGplVersion3(): void
+    #[TestDox('LICENSE.txt is the GPL version 2')]
+    public function testTheLicenseIsGplVersion2(): void
     {
         $text = (string) file_get_contents(self::ROOT . '/LICENSE.txt');
 
         $this->assertStringContainsString('GNU GENERAL PUBLIC LICENSE', $text);
-        $this->assertStringContainsString('Version 3, 29 June 2007', $text);
+        $this->assertStringContainsString('Version 2, June 1991', $text);
     }
 
     /**

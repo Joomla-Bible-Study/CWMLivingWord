@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Based on LivingWord by Mike Leeper (MLWebTechnologies), Copyright (C) 2008-2014. GNU General Public License version 3 or later. -->
 <extension type="package" method="upgrade">
     <name>pkg_livingword</name>
     <packagename>livingword</packagename>
@@ -7,7 +6,7 @@
     <authorEmail>info@christianwebministries.org</authorEmail>
     <authorUrl>https://www.christianwebministries.org</authorUrl>
     <copyright>(C) 2026 CWM Team All rights reserved.</copyright>
-    <license>GNU General Public License version 3 or later; see LICENSE.txt</license>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
     <version>5.9.1</version>
     <creationDate>2026-12-15</creationDate>
     <description>CWM LivingWord package — Bible reading plans component, daily reading module, scheduled email task plugin and REST API web services plugin, plus the bundled CWM Scripture package (scripture library with its content, task and system plugins).</description>

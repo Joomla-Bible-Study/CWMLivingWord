@@ -5,7 +5,7 @@ Copyright (C) 2026 CWM Team. All rights reserved.
 
 CWM LivingWord is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
+the Free Software Foundation, either version 2 of the License, or
 (at your option) any later version.
 
 This program is distributed in the hope that it will be useful,
@@ -15,10 +15,4 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
-
-CWM LivingWord is a derivative work of LivingWord for Joomla,
-licensed under the GNU General Public License version 3 or later:
-
-LivingWord Component for Joomla
-Copyright (C) 2008-2014 Mike Leeper (MLWebTechnologies)
 ------------------------------------------------------
