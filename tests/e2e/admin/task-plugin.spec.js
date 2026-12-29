@@ -42,7 +42,7 @@ test.describe('Task plugin registration @admin', () => {
         // filtering for enabled plugins" is the same claim, and it does not
         // depend on how Joomla renders that column this version.
         await page.goto(
-            `${PLUGINS}&filter%5Bsearch%5D=cwmreadingplans&filter%5Bfolder%5D=task&filter%5Benabled%5D=1`
+            `${PLUGINS}&filter%5Bsearch%5D=Reading%20Plans&filter%5Bfolder%5D=task&filter%5Benabled%5D=1`
         );
 
         await expect(

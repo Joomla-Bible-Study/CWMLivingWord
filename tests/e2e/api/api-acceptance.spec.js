@@ -45,7 +45,7 @@ function auth() {
 test.describe.serial('Web Services API acceptance (package install) @api', () => {
     test('the webservices plugin is installed and enabled', async ({ page }) => {
         await page.goto(
-            '/administrator/index.php?option=com_plugins&filter[search]=cwmreadingplans&filter[folder]=webservices',
+            '/administrator/index.php?option=com_plugins&filter[search]=Reading%20Plans&filter[folder]=webservices',
             // domcontentloaded, not networkidle: the Joomla admin keeps
             // background requests going, so networkidle can never settle and
             // the wait becomes a 30s timeout on a page that rendered instantly.
