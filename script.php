@@ -13,11 +13,9 @@
 // phpcs:enable PSR1.Files.SideEffects
 
 use Joomla\CMS\Factory;
-use Joomla\CMS\Filter\OutputFilter;
 use Joomla\CMS\Installer\InstallerAdapter;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Table\Table;
-use Joomla\Component\Categories\Administrator\Table\CategoryTable;
 use Joomla\Database\DatabaseInterface;
 
 /**
@@ -42,50 +40,6 @@ class Com_cwmreadingplansInstallerScript
      * @since 5.0.0
      */
     protected string $minimumJoomla = '5.0.0';
-
-    /**
-     * Norwegian files that releases before 5.8.2 installed under no-NO.
-     *
-     * Joomla's Norwegian (Bokmål) pack uses nb-NO, so they were never read. The
-     * component's language entries placed them in Joomla's own language folders,
-     * wherever a no-NO folder existed. Paths are relative to the site root.
-     *
-     * @var    string[]
-     * @since  5.8.2
-     */
-    private const array OBSOLETE_NORWEGIAN_FILES = [
-        'administrator/language/no-NO/com_cwmreadingplans.ini',
-        'administrator/language/no-NO/com_cwmreadingplans.sys.ini',
-        'language/no-NO/com_cwmreadingplans.ini',
-    ];
-
-    /**
-     * Norwegian folders that the module and the task plugin copied under no-NO.
-     *
-     * @var    string[]
-     * @since  5.8.2
-     */
-    private const array OBSOLETE_NORWEGIAN_FOLDERS = [
-        'modules/mod_cwmreadingplans/language/no-NO',
-        'plugins/task/cwmreadingplans/language/no-NO',
-    ];
-
-    /**
-     * Tables an older, unrelated component of the same name also used, each
-     * with a column this version has and that one lacks.
-     *
-     * install.mysql.utf8.sql creates each table only if it is missing, so a
-     * leftover table keeps its old columns and the component fails on the
-     * first query that needs a current one.
-     *
-     * @var    array<string, string>
-     * @since  5.8.2
-     */
-    private const array LEGACY_TABLES = [
-        '#__cwmreadingplans_plans'         => 'title',
-        '#__cwmreadingplans_plans_details' => 'plan_id',
-        '#__cwmreadingplans_links'         => 'catid',
-    ];
 
     /**
      * Method to install the extension.
@@ -145,7 +99,7 @@ class Com_cwmreadingplansInstallerScript
     {
         if (version_compare(PHP_VERSION, $this->minimumPhp, '<')) {
             Factory::getApplication()->enqueueMessage(
-                Text::sprintf('COM_CWMREADINGPLANS requires PHP %s or later. You are running PHP %s.', $this->minimumPhp, PHP_VERSION),
+                Text::sprintf('CWM Reading Plans requires PHP %s or later. You are running PHP %s.', $this->minimumPhp, PHP_VERSION),
                 'error'
             );
 
@@ -154,98 +108,14 @@ class Com_cwmreadingplansInstallerScript
 
         if (version_compare(JVERSION, $this->minimumJoomla, '<')) {
             Factory::getApplication()->enqueueMessage(
-                Text::sprintf('COM_CWMREADINGPLANS requires Joomla %s or later.', $this->minimumJoomla),
+                Text::sprintf('CWM Reading Plans requires Joomla %s or later.', $this->minimumJoomla),
                 'error'
             );
 
             return false;
         }
 
-        // A table left by an older component of the same name blocks the install
-        // SQL, which keeps a table that already exists.
-        if ($route === 'install' || $route === 'discover_install') {
-            try {
-                $legacy = self::legacyTables($this->tableColumns(array_keys(self::LEGACY_TABLES)));
-
-                // Its subscribers table is reported with the rest.
-                if ($legacy !== [] && $this->tableColumns(['#__cwmreadingplans'])['#__cwmreadingplans'] !== null) {
-                    $legacy[] = '#__cwmreadingplans';
-                }
-            } catch (\Throwable) {
-                // A check that can't read the schema doesn't stop the install.
-                $legacy = [];
-            }
-
-            if ($legacy !== []) {
-                $db = Factory::getContainer()->get(DatabaseInterface::class);
-
-                Factory::getApplication()->enqueueMessage(
-                    Text::sprintf(
-                        'This database has tables from an older, unrelated component that used the same names: %s. '
-                        . 'The installer keeps a table that already exists, so it cannot create its own. Back them up, '
-                        . 'rename or drop them, then install again.',
-                        implode(', ', array_map([$db, 'replacePrefix'], $legacy))
-                    ),
-                    'error'
-                );
-
-                return false;
-            }
-        }
-
         return true;
-    }
-
-    /**
-     * Which tables are still in the older component's shape.
-     *
-     * Each table in {@see LEGACY_TABLES} counts when it exists without the
-     * column the current version has. Only a fresh install asks: CWM's own
-     * uninstall drops these three tables, and an update brings older CWM
-     * tables up to date itself, as 5.6.0 did when it gave links their catid.
-     *
-     * @param   array<string, list<string>|null>  $columns  Each table's column names, or null where it doesn't exist
-     *
-     * @return  list<string>  The older tables, with the #__ prefix
-     *
-     * @since   5.8.2
-     */
-    private static function legacyTables(array $columns): array
-    {
-        $legacy = [];
-
-        foreach (self::LEGACY_TABLES as $table => $column) {
-            if (($columns[$table] ?? null) !== null && !\in_array($column, $columns[$table], true)) {
-                $legacy[] = $table;
-            }
-        }
-
-        return $legacy;
-    }
-
-    /**
-     * The column names of each table, or null for a table that doesn't exist.
-     *
-     * @param   string[]  $tables  Table names with the #__ prefix
-     *
-     * @return  array<string, list<string>|null>  Keyed by the names given
-     *
-     * @since   5.8.2
-     */
-    private function tableColumns(array $tables): array
-    {
-        $db       = Factory::getContainer()->get(DatabaseInterface::class);
-        $existing = array_map('strtolower', $db->getTableList());
-        $columns  = [];
-
-        foreach ($tables as $table) {
-            $name            = $db->replacePrefix($table);
-            $columns[$table] = \in_array(strtolower($name), $existing, true)
-                ? array_keys($db->getTableColumns($name))
-                : null;
-        }
-
-        return $columns;
     }
 
     /**
@@ -291,10 +161,6 @@ class Com_cwmreadingplansInstallerScript
             // so older installs that add it by hand get it retroactively.
             $this->seedMenu();
 
-            // Migrate legacy free-text link categories into #__categories.
-            // Safe no-op once the legacy column is gone (5.6.0+).
-            $this->migrateLinkCategories();
-
             // Re-seed content types on every update so newly added entities
             // (or field-mapping tweaks) reach existing installs.
             $this->registerContentTypes();
@@ -307,8 +173,6 @@ class Com_cwmreadingplansInstallerScript
             // the library child had not been stored yet at our postflight.
             $this->registerScriptureConsumer();
 
-            self::removeObsoleteNorwegianFiles(JPATH_ROOT);
-
             Factory::getApplication()->enqueueMessage(
                 sprintf('CWM Reading Plans has been updated to version %s.', $version),
                 'message'
@@ -316,50 +180,6 @@ class Com_cwmreadingplansInstallerScript
         }
 
         return true;
-    }
-
-    /**
-     * Remove the Norwegian copies that releases before 5.8.2 left under no-NO.
-     *
-     * Only CWM Reading Plans's own files and folders go. Joomla's no-NO language
-     * folders stay, since another extension may still use them. A file that
-     * can't be removed is left alone: the update must not fail over it.
-     *
-     * @param   string  $root  The site root
-     *
-     * @return  int  How many files and folders were removed
-     *
-     * @since   5.8.2
-     */
-    private static function removeObsoleteNorwegianFiles(string $root): int
-    {
-        $removed = 0;
-
-        foreach (self::OBSOLETE_NORWEGIAN_FILES as $file) {
-            if (is_file($root . '/' . $file) && @unlink($root . '/' . $file)) {
-                $removed++;
-            }
-        }
-
-        foreach (self::OBSOLETE_NORWEGIAN_FOLDERS as $folder) {
-            $path = $root . '/' . $folder;
-
-            if (!is_dir($path)) {
-                continue;
-            }
-
-            foreach (glob($path . '/*') ?: [] as $file) {
-                if (is_file($file)) {
-                    @unlink($file);
-                }
-            }
-
-            if (@rmdir($path)) {
-                $removed++;
-            }
-        }
-
-        return $removed;
     }
 
     /**
@@ -822,122 +642,6 @@ class Com_cwmreadingplansInstallerScript
         } catch (\Throwable $e) {
             Factory::getApplication()->enqueueMessage(
                 'CWM Reading Plans: could not seed starter menu — ' . $e->getMessage(),
-                'warning'
-            );
-        }
-    }
-
-    /**
-     * Migrate legacy free-text `category` values on #__cwmreadingplans_links into
-     * proper #__categories rows under the `com_cwmreadingplans.link` extension
-     * namespace, populating the new `catid` FK. Idempotent — safe to re-run.
-     *
-     * Bails silently once the legacy column has been dropped (5.6.0+).
-     *
-     * @return  void
-     *
-     * @since   5.5.0
-     */
-    private function migrateLinkCategories(): void
-    {
-        try {
-            $db = Factory::getContainer()->get(DatabaseInterface::class);
-
-            // Bail if the legacy column is already gone (post-5.6.0 reinstall).
-            $columns = $db->setQuery("SHOW COLUMNS FROM `#__cwmreadingplans_links` LIKE 'category'")->loadObjectList();
-
-            if ($columns === []) {
-                return;
-            }
-
-            // Collect distinct non-empty text categories, deduped case-insensitively
-            // and trimmed. First-seen casing wins as the canonical title.
-            $rows = $db->setQuery(
-                "SELECT TRIM(`category`) AS raw
-                 FROM `#__cwmreadingplans_links`
-                 WHERE TRIM(`category`) <> ''
-                 GROUP BY LOWER(TRIM(`category`))
-                 ORDER BY MIN(`id`)"
-            )->loadColumn();
-
-            if ($rows === []) {
-                return;
-            }
-
-            $categoryTable = new CategoryTable($db);
-            $createdCount  = 0;
-            $linkedCount   = 0;
-
-            foreach ($rows as $title) {
-                $title = (string) $title;
-
-                if ($title === '') {
-                    continue;
-                }
-
-                // Reuse if already migrated.
-                $existingId = (int) $db->setQuery(
-                    $db->getQuery(true)
-                        ->select('id')
-                        ->from($db->quoteName('#__categories'))
-                        ->where($db->quoteName('extension') . ' = ' . $db->quote('com_cwmreadingplans.link'))
-                        ->where('LOWER(' . $db->quoteName('title') . ') = ' . $db->quote(strtolower($title)))
-                )->loadResult();
-
-                if ($existingId === 0) {
-                    $categoryTable->reset();
-                    $categoryTable->id        = 0;
-                    $categoryTable->extension = 'com_cwmreadingplans.link';
-                    $categoryTable->title     = $title;
-                    $categoryTable->alias     = OutputFilter::stringURLSafe($title);
-                    $categoryTable->parent_id = 1;
-                    $categoryTable->path      = $categoryTable->alias;
-                    $categoryTable->published = 1;
-                    $categoryTable->access    = 1;
-                    $categoryTable->language  = '*';
-                    $categoryTable->params    = '{}';
-                    $categoryTable->metadata  = '{}';
-                    $categoryTable->setLocation(1, 'last-child');
-
-                    if (!$categoryTable->check() || !$categoryTable->store()) {
-                        Factory::getApplication()->enqueueMessage(
-                            'CWM Reading Plans: failed to create category "' . $title . '" — ' . $categoryTable->getError(),
-                            'warning'
-                        );
-                        continue;
-                    }
-
-                    $existingId = (int) $categoryTable->id;
-                    $createdCount++;
-                }
-
-                $update = $db->getQuery(true)
-                    ->update($db->quoteName('#__cwmreadingplans_links'))
-                    ->set($db->quoteName('catid') . ' = ' . (int) $existingId)
-                    ->where('LOWER(TRIM(' . $db->quoteName('category') . ')) = ' . $db->quote(strtolower($title)))
-                    ->where($db->quoteName('catid') . ' = 0');
-                $db->setQuery($update);
-                $db->execute();
-                $linkedCount += (int) $db->getAffectedRows();
-            }
-
-            // Rebuild the nested set in one pass so lft/rgt/level/path stay coherent
-            // even if any per-row store() left the tree slightly skewed.
-            (new CategoryTable($db))->rebuild();
-
-            if ($createdCount > 0 || $linkedCount > 0) {
-                Factory::getApplication()->enqueueMessage(
-                    sprintf(
-                        'CWM Reading Plans: migrated %d link(s) into %d category(ies). Review them at System → Categories → com_cwmreadingplans.link. The legacy "category" text column is preserved and will be dropped in 5.6.0.',
-                        $linkedCount,
-                        $createdCount
-                    ),
-                    'message'
-                );
-            }
-        } catch (\Throwable $e) {
-            Factory::getApplication()->enqueueMessage(
-                'CWM Reading Plans: link category migration failed — ' . $e->getMessage(),
                 'warning'
             );
         }

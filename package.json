@@ -1,6 +1,6 @@
 {
   "name": "com_cwmreadingplans",
-  "version": "5.9.1",
+  "version": "1.0.0",
   "description": "CWM Reading Plans - frontend asset build pipeline (rollup JS, CSS minification, ESLint) and Playwright e2e/a11y/API tests",
   "license": "GPL-2.0-or-later",
   "private": true,

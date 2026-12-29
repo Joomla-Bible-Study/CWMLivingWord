@@ -1,1 +1,0 @@
--- CWM Reading Plans 5.0.0 — Fresh install, all tables defined in install.mysql.utf8.sql

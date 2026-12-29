@@ -32,9 +32,6 @@ class BibleVersionField extends ListField
      * Common Bible translation codes, as the scripture library and BibleBrain
      * audio know them.
      *
-     * The import from CWM Reading Plans 3.x keeps a subscriber's version only when
-     * it is one of these.
-     *
      * @var array<string, string>
      * @since 5.8.0
      */

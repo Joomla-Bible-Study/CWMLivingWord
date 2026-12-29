@@ -66,8 +66,8 @@ return new class () implements InstallerScriptInterface {
      * Skips when an equal or newer pkg_cwmscripture is already installed and
      * complete, so a site carrying a current one — from Proclaim or standalone —
      * is never downgraded. An equal version with members missing is installed
-     * again, which restores them: removing CWM Reading Plans 5.7.0 or earlier took the
-     * library and two plugins but left the package row. A newer version with
+     * again, which restores them: an uninstall elsewhere can take the library
+     * and two plugins but leave the package row. A newer version with
      * members missing is left alone, with a warning.
      *
      * @param   InstallerAdapter  $adapter  The installer adapter
