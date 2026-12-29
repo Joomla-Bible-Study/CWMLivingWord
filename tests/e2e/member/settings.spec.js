@@ -15,13 +15,13 @@
  * values back out of a fresh render. Asserting on the success message alone
  * would pass against a controller that redirects without writing anything.
  *
- * @package  Livingword.Tests
+ * @package  Cwmreadingplans.Tests
  * @since    __DEPLOY_VERSION__
  */
 
 const { test, expect } = require('@playwright/test');
 
-const SETTINGS = 'index.php?option=com_livingword&view=cwmsettings';
+const SETTINGS = 'index.php?option=com_cwmreadingplans&view=cwmsettings';
 
 /**
  * The value of an option that is not currently selected, so a save has
@@ -45,7 +45,7 @@ async function anotherOption(select) {
  *
  * It does not, for a member without a plan: cwmsettings, cwmplanview and
  * cwmgroups all fall back to cwmhome's onboarding picker, so the URL answers
- * 200 with LivingWord markup that contains no form at all. Global setup
+ * 200 with CWM Reading Plans markup that contains no form at all. Global setup
  * subscribes the member for exactly this reason, and this guard covers the
  * case where that did not take — skipping with the reason beats failing as
  * though the preferences code were broken.
@@ -83,7 +83,7 @@ test.describe('Front-end preferences @member', () => {
             page.locator('#settingsForm button[type="submit"]:not([name="action"])').click(),
         ]).then(([r]) => r);
 
-        // The bug this suite was written for: com_livingword answered every
+        // The bug this suite was written for: com_cwmreadingplans answered every
         // save with 404 "Invalid controller class: cwmsettings".
         expect(response.status(), 'POST to cwmsettings.save must not 404').not.toBe(404);
         await expect(page.locator('body')).not.toContainText('Invalid controller class');
@@ -140,9 +140,9 @@ test.describe('Front-end preferences @member', () => {
         await page.waitForLoadState('domcontentloaded');
 
         for (const view of ['cwmhome', 'cwmplanview']) {
-            await page.goto(`index.php?option=com_livingword&view=${view}`);
+            await page.goto(`index.php?option=com_cwmreadingplans&view=${view}`);
             await expect(
-                page.locator('.com-livingword-onboarding'),
+                page.locator('.com-cwmreadingplans-onboarding'),
                 `${view} fell back to onboarding after saving preferences`
             ).toHaveCount(0);
         }

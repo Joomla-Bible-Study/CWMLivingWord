@@ -1,21 +1,21 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Site\Controller;
+namespace CWM\Component\Cwmreadingplans\Site\Controller;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
 
 // phpcs:enable PSR1.Files.SideEffects
 
-use CWM\Component\Livingword\Site\Helper\CwmprogressHelper;
-use CWM\Component\Livingword\Site\Helper\CwmreadingHelper;
-use CWM\Component\Livingword\Site\Helper\CwmuserHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmprogressHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmreadingHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmuserHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Router\Route;
@@ -32,7 +32,7 @@ class CwmcompleteController extends BaseController
     /**
      * Mark today's reading as complete using an action token.
      *
-     * URL: index.php?option=com_livingword&task=cwmcomplete.complete&token=XXX
+     * URL: index.php?option=com_cwmreadingplans&task=cwmcomplete.complete&token=XXX
      *
      * @return  void
      *
@@ -47,8 +47,8 @@ class CwmcompleteController extends BaseController
         $userData = CwmuserHelper::getUserByActionToken($db, $token);
 
         if (!$userData) {
-            $app->setUserState('com_livingword.complete.success', false);
-            $this->setRedirect(Route::_('index.php?option=com_livingword&view=cwmcomplete', false));
+            $app->setUserState('com_cwmreadingplans.complete.success', false);
+            $this->setRedirect(Route::_('index.php?option=com_cwmreadingplans&view=cwmcomplete', false));
 
             return;
         }
@@ -71,8 +71,8 @@ class CwmcompleteController extends BaseController
         $reading = CwmreadingHelper::getReadingForDay($db, $planId, $currentDay);
 
         if (!$reading) {
-            $app->setUserState('com_livingword.complete.success', false);
-            $this->setRedirect(Route::_('index.php?option=com_livingword&view=cwmcomplete', false));
+            $app->setUserState('com_cwmreadingplans.complete.success', false);
+            $this->setRedirect(Route::_('index.php?option=com_cwmreadingplans&view=cwmcomplete', false));
 
             return;
         }
@@ -92,8 +92,8 @@ class CwmcompleteController extends BaseController
             // whole job is to be trustworthy about that.
             CwmprogressHelper::logFailure($e);
 
-            $app->setUserState('com_livingword.complete.success', false);
-            $this->setRedirect(Route::_('index.php?option=com_livingword&view=cwmcomplete', false));
+            $app->setUserState('com_cwmreadingplans.complete.success', false);
+            $this->setRedirect(Route::_('index.php?option=com_cwmreadingplans&view=cwmcomplete', false));
 
             return;
         }
@@ -101,10 +101,10 @@ class CwmcompleteController extends BaseController
         // Update streak
         CwmprogressHelper::updateStreak($db, $userId);
 
-        $app->setUserState('com_livingword.complete.success', true);
-        $app->setUserState('com_livingword.complete.day', $currentDay);
-        $app->setUserState('com_livingword.complete.reading', $reading->reading);
+        $app->setUserState('com_cwmreadingplans.complete.success', true);
+        $app->setUserState('com_cwmreadingplans.complete.day', $currentDay);
+        $app->setUserState('com_cwmreadingplans.complete.reading', $reading->reading);
 
-        $this->setRedirect(Route::_('index.php?option=com_livingword&view=cwmcomplete', false));
+        $this->setRedirect(Route::_('index.php?option=com_cwmreadingplans&view=cwmcomplete', false));
     }
 }

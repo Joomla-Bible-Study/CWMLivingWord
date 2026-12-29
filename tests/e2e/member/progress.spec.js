@@ -14,17 +14,17 @@
  * Each test restores the state it found, so the suite is re-runnable against a
  * long-lived dev site rather than only a freshly reset one.
  *
- * @package  Livingword.Tests
+ * @package  Cwmreadingplans.Tests
  * @since    __DEPLOY_VERSION__
  */
 
 const { test, expect } = require('@playwright/test');
 
-const HOME = 'index.php?option=com_livingword&view=cwmhome';
+const HOME = 'index.php?option=com_cwmreadingplans&view=cwmhome';
 
-const DAY_CONTAINER = '[data-livingword-progress]';
-const DAY_BUTTON    = '[data-livingword-progress] .livingword-mark-read-btn';
-const PASSAGE       = '[data-livingword-passage-toggle]';
+const DAY_CONTAINER = '[data-cwmreadingplans-progress]';
+const DAY_BUTTON    = '[data-cwmreadingplans-progress] .cwmreadingplans-mark-read-btn';
+const PASSAGE       = '[data-cwmreadingplans-passage-toggle]';
 
 /**
  * Click a progress control and wait for the server to answer.
@@ -170,7 +170,7 @@ test.describe('Reading progress @member', () => {
             const url = new URL(window.location.origin);
 
             url.pathname = '/index.php';
-            url.search = 'option=com_livingword&task=cwmprogress.toggle&format=json&plan_id=1&day=1&passage_count=1';
+            url.search = 'option=com_cwmreadingplans&task=cwmprogress.toggle&format=json&plan_id=1&day=1&passage_count=1';
 
             const res = await fetch(url.toString(), { credentials: 'same-origin' });
 

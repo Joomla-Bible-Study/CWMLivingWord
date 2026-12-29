@@ -17,7 +17,7 @@
  *   brew install mailpit && brew services start mailpit
  *   point the site's SMTP at 127.0.0.1:1025, auth off, encryption none
  *
- * @package  Livingword.Tests
+ * @package  Cwmreadingplans.Tests
  * @since    __DEPLOY_VERSION__
  */
 
@@ -25,10 +25,10 @@ const { test, expect } = require('@playwright/test');
 const { catcherAvailable, clearInbox, waitForMail, messageBody } = require('../helpers/mailpit');
 const { ensureTask, runTask } = require('../helpers/scheduler');
 
-const ROUTINE = 'livingword.email_notifications';
+const ROUTINE = 'cwmreadingplans.email_notifications';
 const TITLE   = 'E2E Daily Reading Emails';
 
-const SETTINGS = 'index.php?option=com_livingword&view=cwmsettings';
+const SETTINGS = 'index.php?option=com_cwmreadingplans&view=cwmsettings';
 
 test.describe('Daily reading email @admin', () => {
     test.describe.configure({ mode: 'serial' });
@@ -99,7 +99,7 @@ test.describe('Daily reading email @admin', () => {
 
         const subjects = messages.map((m) => m.Subject).join(' | ');
 
-        expect(subjects, `subjects seen: ${subjects}`).toMatch(/reading|livingword/i);
+        expect(subjects, `subjects seen: ${subjects}`).toMatch(/reading|cwmreadingplans/i);
     });
 
     test('the delivered email carries working one-click links', async ({ request, browser, baseURL }) => {
@@ -136,7 +136,7 @@ test.describe('Daily reading email @admin', () => {
             // point — and must not answer with an error page.
             await expect(guestPage.locator('body')).not.toContainText(/fatal|exception|stack trace/i);
             await expect(
-                guestPage.locator('.com-livingword-complete, .alert, #system-message-container'),
+                guestPage.locator('.com-cwmreadingplans-complete, .alert, #system-message-container'),
                 'the completion landing says something to the reader'
             ).not.toHaveCount(0);
 

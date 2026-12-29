@@ -18,13 +18,13 @@
 const { test, expect } = require('@playwright/test');
 const { expectNoViolations } = require('../helpers/axe');
 
-const LIVINGWORD_CONTENT = 'section#content';
+const CWMREADINGPLANS_CONTENT = 'section#content';
 
 /**
  * Widgets rendered by third-party code we neither author nor can patch.
  *
  * Excluded by selector rather than by disabling rules, so `target-size` and
- * `aria-input-field-name` still apply to LivingWord's own markup on the same
+ * `aria-input-field-name` still apply to CWM Reading Plans's own markup on the same
  * page.
  *
  *   .choices  Joomla's Choices.js — the remove button is under the 24x24
@@ -82,15 +82,15 @@ const FORMS = [
 test.describe('Admin accessibility (WCAG 2.2 AA) @a11y', () => {
     for (const [label, view] of SCREENS) {
         test(`${label} meets WCAG 2.2 AA`, async ({ page }) => {
-            await page.goto(`administrator/index.php?option=com_livingword&view=${view}`);
+            await page.goto(`administrator/index.php?option=com_cwmreadingplans&view=${view}`);
 
             await expect(
-                page.locator(LIVINGWORD_CONTENT),
+                page.locator(CWMREADINGPLANS_CONTENT),
                 `${label} did not render a content region`
             ).toBeVisible();
 
             await expectNoViolations(page, expect, {
-                include: LIVINGWORD_CONTENT,
+                include: CWMREADINGPLANS_CONTENT,
                 exclude: THIRD_PARTY,
             });
         });
@@ -99,16 +99,16 @@ test.describe('Admin accessibility (WCAG 2.2 AA) @a11y', () => {
     for (const [label, view] of FORMS) {
         test(`${label} form meets WCAG 2.2 AA`, async ({ page }) => {
             await page.goto(
-                `administrator/index.php?option=com_livingword&view=${view}&layout=edit`
+                `administrator/index.php?option=com_cwmreadingplans&view=${view}&layout=edit`
             );
 
             await expect(
-                page.locator(`${LIVINGWORD_CONTENT} form`),
+                page.locator(`${CWMREADINGPLANS_CONTENT} form`),
                 `${label} form did not render`
             ).toBeVisible();
 
             await expectNoViolations(page, expect, {
-                include: LIVINGWORD_CONTENT,
+                include: CWMREADINGPLANS_CONTENT,
                 exclude: THIRD_PARTY,
             });
         });

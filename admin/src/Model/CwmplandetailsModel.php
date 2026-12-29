@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Administrator\Model;
+namespace CWM\Component\Cwmreadingplans\Administrator\Model;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -91,7 +91,7 @@ class CwmplandetailsModel extends ListModel
         $db    = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true);
 
-        // Columns are those #__livingword_plans_details actually has. The list
+        // Columns are those #__cwmreadingplans_plans_details actually has. The list
         // previously selected a.plan, a.figure, a.checked_out and
         // a.checked_out_time — none of which exist on the table — so every
         // request to this view ended in "Unknown column 'a.plan' in 'field
@@ -105,7 +105,7 @@ class CwmplandetailsModel extends ListModel
                 ]))
             )
         );
-        $query->from($db->quoteName('#__livingword_plans_details', 'a'));
+        $query->from($db->quoteName('#__cwmreadingplans_plans_details', 'a'));
 
         // The list shows the plan a day belongs to, and the table stores only
         // its id. Aliased to `plan` because that is what the template renders,
@@ -113,7 +113,7 @@ class CwmplandetailsModel extends ListModel
         $query->select($db->quoteName('p.title', 'plan'))
             ->join(
                 'LEFT',
-                $db->quoteName('#__livingword_plans', 'p')
+                $db->quoteName('#__cwmreadingplans_plans', 'p')
                 . ' ON ' . $db->quoteName('p.id') . ' = ' . $db->quoteName('a.plan_id')
             );
 

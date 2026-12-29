@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Administrator\Table;
+namespace CWM\Component\Cwmreadingplans\Administrator\Table;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -18,7 +18,7 @@ use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseInterface;
 
 /**
- * User settings table class for #__livingword_users
+ * User settings table class for #__cwmreadingplans_users
  *
  * @since  5.0.0
  */
@@ -176,7 +176,7 @@ class CwmuserTable extends Table
      */
     public function __construct(&$db)
     {
-        parent::__construct('#__livingword_users', 'id', $db);
+        parent::__construct('#__cwmreadingplans_users', 'id', $db);
     }
 
     /**

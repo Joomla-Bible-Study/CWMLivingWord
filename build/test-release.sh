@@ -10,7 +10,7 @@
 #
 # Run via: composer test:release
 #
-# @package  Livingword.Build
+# @package  Cwmreadingplans.Build
 # @since    __DEPLOY_VERSION__
 
 set -uo pipefail
@@ -67,7 +67,7 @@ echo "# 4/5  API ACCEPTANCE"
 echo "########################################################################"
 run_phase "api acceptance" npm run --silent test:api
 
-# Last: it removes LivingWord from the test site.
+# Last: it removes CWM Reading Plans from the test site.
 echo
 echo "########################################################################"
 echo "# 5/5  UNINSTALL LEAVES THE SCRIPTURE STACK"

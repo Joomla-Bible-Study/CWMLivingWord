@@ -1,22 +1,22 @@
 <?php
 
 /**
- * @package    Livingword.Tests
+ * @package    Cwmreadingplans.Tests
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Tests;
+namespace CWM\Component\Cwmreadingplans\Tests;
 
 use PHPUnit\Framework\TestCase;
 
 /**
- * What pkg_livingword.xml may and may not claim ownership of.
+ * What pkg_cwmreadingplans.xml may and may not claim ownership of.
  *
  * PackageAdapter::removeExtensionFiles() reads the installed manifest and
  * uninstalls every <file> in it by element — package_id has no say. Up to 5.7.0
  * that list named lib_cwmscripture, plg_content_scripturelinks and
- * plg_task_cwmscripture, so removing LivingWord took a scripture stack Proclaim
+ * plg_task_cwmscripture, so removing CWM Reading Plans took a scripture stack Proclaim
  * was still using, and every downloaded translation with it.
  *
  * The fix is a package that ships pkg_cwmscripture.zip as an undeclared extra
@@ -29,7 +29,7 @@ class PackageManifestTest extends TestCase
 {
     private const ROOT = __DIR__ . '/../..';
 
-    private const MANIFEST = 'build/pkg_livingword.xml';
+    private const MANIFEST = 'build/pkg_cwmreadingplans.xml';
 
     /**
      * Elements that belong to the shared scripture stack, as <file id> spells them.
@@ -49,7 +49,7 @@ class PackageManifestTest extends TestCase
                 $id,
                 self::SCRIPTURE_IDS,
                 self::MANIFEST . ' declares ' . $file . '. PackageAdapter uninstalls it by element when'
-                . ' LivingWord is removed, taking a stack shared with Proclaim.'
+                . ' CWM Reading Plans is removed, taking a stack shared with Proclaim.'
             );
         }
     }

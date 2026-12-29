@@ -14,7 +14,7 @@
  *
  * Requires a mail catcher; skips cleanly without one.
  *
- * @package  Livingword.Tests
+ * @package  Cwmreadingplans.Tests
  * @since    __DEPLOY_VERSION__
  */
 
@@ -22,10 +22,10 @@ const { test, expect } = require('@playwright/test');
 const { catcherAvailable, clearInbox, waitForMail, messageBody } = require('../helpers/mailpit');
 const { ensureTask, runTask } = require('../helpers/scheduler');
 
-const ROUTINE = 'livingword.weekly_digest';
+const ROUTINE = 'cwmreadingplans.weekly_digest';
 const TITLE   = 'E2E Weekly Progress Digest';
 
-const SETTINGS = 'index.php?option=com_livingword&view=cwmsettings';
+const SETTINGS = 'index.php?option=com_cwmreadingplans&view=cwmsettings';
 
 test.describe('Weekly progress digest @admin', () => {
     test.describe.configure({ mode: 'serial' });

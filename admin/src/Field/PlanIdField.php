@@ -1,12 +1,12 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Administrator\Field;
+namespace CWM\Component\Cwmreadingplans\Administrator\Field;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -49,7 +49,7 @@ class PlanIdField extends ListField
             $db    = Factory::getContainer()->get(DatabaseInterface::class);
             $query = $db->getQuery(true)
                 ->select([$db->quoteName('id', 'value'), $db->quoteName('title', 'text')])
-                ->from($db->quoteName('#__livingword_plans'))
+                ->from($db->quoteName('#__cwmreadingplans_plans'))
                 ->where($db->quoteName('published') . ' = 1')
                 ->order($db->quoteName('ordering') . ' ASC');
             $db->setQuery($query);

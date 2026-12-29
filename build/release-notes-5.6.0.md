@@ -1,4 +1,4 @@
-This release adds tagging and a working group-invitation flow — and, more importantly, it is the first LivingWord package that actually installs.
+This release adds tagging and a working group-invitation flow — and, more importantly, it is the first CWM Reading Plans package that actually installs.
 
 Every release before 5.6.0-beta2 shipped a package Joomla refused to install: the inner extensions were assembled into a `packages/` folder the manifest never pointed at, so the installer aborted with "Unable to install extension" and nothing more. If a previous install failed for you, that is why. 5.6.0 installs and updates cleanly, and both paths are now verified against Joomla 5.4, 6.1 and 6.2 before each release rather than after.
 

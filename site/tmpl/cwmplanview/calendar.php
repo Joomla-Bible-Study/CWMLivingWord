@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
@@ -11,10 +11,10 @@
 
 // phpcs:enable PSR1.Files.SideEffects
 
-use CWM\Component\Livingword\Site\Helper\CwmprogressHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmprogressHelper;
 use Joomla\CMS\Language\Text;
 
-/** @var \CWM\Component\Livingword\Site\View\Cwmplanview\HtmlView $this */
+/** @var \CWM\Component\Cwmreadingplans\Site\View\Cwmplanview\HtmlView $this */
 
 $data                   = $this->planData;
 $readings               = $data->readings;
@@ -26,7 +26,7 @@ $completedPassageCounts = $data->completedPassageCounts ?? [];
 
 /** @var \Joomla\CMS\Document\HtmlDocument $doc */
 $wa = $this->getDocument()->getWebAssetManager();
-$wa->registerAndUseStyle('com_livingword.main', 'media/com_livingword/css/livingword.css');
+$wa->registerAndUseStyle('com_cwmreadingplans.main', 'media/com_cwmreadingplans/css/cwmreadingplans.css');
 
 // Build month data: key = Y-m, value = array of weeks
 $months    = [];
@@ -76,22 +76,22 @@ if (empty($currentMonthKey)) {
     $currentMonthKey = $monthKeys[0] ?? '';
 }
 ?>
-<div class="com-livingword-planview-calendar">
+<div class="com-cwmreadingplans-planview-calendar">
     <?php echo $this->menu; ?>
 
     <?php if ($plan) : ?>
-        <div class="livingword-plan-header">
+        <div class="cwmreadingplans-plan-header">
             <h2><?php echo $this->escape($plan->description); ?></h2>
         </div>
     <?php endif; ?>
 
     <?php if ($data->totalDays > 0 && ($data->completedCount ?? 0) > 0) : ?>
-        <div class="livingword-progress-info mb-4">
+        <div class="cwmreadingplans-progress-info mb-4">
             <div class="d-flex justify-content-between align-items-center mb-1">
-                <span class="livingword-day-indicator">
-                    <?php echo Text::sprintf('COM_LIVINGWORD_PROGRESS_DAYS', $data->completedCount, $data->totalDays); ?>
+                <span class="cwmreadingplans-day-indicator">
+                    <?php echo Text::sprintf('COM_CWMREADINGPLANS_PROGRESS_DAYS', $data->completedCount, $data->totalDays); ?>
                 </span>
-                <span class="badge bg-primary rounded-pill"><?php echo Text::sprintf('COM_LIVINGWORD_PROGRESS_PERCENT', $data->progressPercent); ?></span>
+                <span class="badge bg-primary rounded-pill"><?php echo Text::sprintf('COM_CWMREADINGPLANS_PROGRESS_PERCENT', $data->progressPercent); ?></span>
             </div>
             <div class="progress" style="height: 6px;">
                 <div class="progress-bar bg-success" style="width: <?php echo $data->progressPercent; ?>%"></div>
@@ -100,23 +100,23 @@ if (empty($currentMonthKey)) {
     <?php endif; ?>
 
     <?php if (empty($readings)) : ?>
-        <div class="alert alert-info"><?php echo Text::_('COM_LIVINGWORD_NO_READINGS'); ?></div>
+        <div class="alert alert-info"><?php echo Text::_('COM_CWMREADINGPLANS_NO_READINGS'); ?></div>
     <?php else : ?>
 
         <?php // ── Month Navigation + Calendar ── ?>
         <?php foreach ($months as $monthKey => $month) : ?>
-            <div class="livingword-calendar-month" data-month="<?php echo $monthKey; ?>"
+            <div class="cwmreadingplans-calendar-month" data-month="<?php echo $monthKey; ?>"
                  style="<?php echo $monthKey !== $currentMonthKey ? 'display:none;' : ''; ?>">
 
                 <?php // Month header with prev/next ?>
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <button type="button" class="btn btn-sm btn-outline-secondary livingword-cal-prev"
+                    <button type="button" class="btn btn-sm btn-outline-secondary cwmreadingplans-cal-prev"
                             data-month="<?php echo $monthKey; ?>"
                             aria-label="<?php echo Text::_('JPREVIOUS'); ?>">
                         <span class="icon-chevron-left" aria-hidden="true"></span>
                     </button>
                     <h3 class="mb-0"><?php echo $month['label']; ?></h3>
-                    <button type="button" class="btn btn-sm btn-outline-secondary livingword-cal-next"
+                    <button type="button" class="btn btn-sm btn-outline-secondary cwmreadingplans-cal-next"
                             data-month="<?php echo $monthKey; ?>"
                             aria-label="<?php echo Text::_('JNEXT'); ?>">
                         <span class="icon-chevron-right" aria-hidden="true"></span>
@@ -124,14 +124,14 @@ if (empty($currentMonthKey)) {
                 </div>
 
                 <?php // Day-of-week headers ?>
-                <div class="livingword-cal-grid">
+                <div class="cwmreadingplans-cal-grid">
                     <?php foreach ($dayNames as $dn) : ?>
-                        <div class="livingword-cal-header"><?php echo $dn; ?></div>
+                        <div class="cwmreadingplans-cal-header"><?php echo $dn; ?></div>
                     <?php endforeach; ?>
 
                     <?php // Blank cells before first day ?>
                     <?php for ($blank = 0; $blank < $month['firstDow']; $blank++) : ?>
-                        <div class="livingword-cal-cell livingword-cal-empty"></div>
+                        <div class="cwmreadingplans-cal-cell cwmreadingplans-cal-empty"></div>
                     <?php endfor; ?>
 
                     <?php // Reading days ?>
@@ -143,19 +143,19 @@ if (empty($currentMonthKey)) {
                         $isFullComplete = $isDayStarted && $completedPC >= $passageCount;
                         $isPartial      = $isDayStarted && $completedPC > 0 && $completedPC < $passageCount;
 
-                        $cellClass = 'livingword-cal-cell';
+                        $cellClass = 'cwmreadingplans-cal-cell';
 
                         if ($entry['current']) {
-                            $cellClass .= ' livingword-cal-today';
+                            $cellClass .= ' cwmreadingplans-cal-today';
                         } elseif ($isFullComplete) {
-                            $cellClass .= ' livingword-cal-complete';
+                            $cellClass .= ' cwmreadingplans-cal-complete';
                         } elseif ($isPartial) {
-                            $cellClass .= ' livingword-cal-partial';
+                            $cellClass .= ' cwmreadingplans-cal-partial';
                         }
                         ?>
                         <div class="<?php echo $cellClass; ?>" data-progress-day="<?php echo $entry['day']; ?>"
-                             title="<?php echo Text::sprintf('COM_LIVINGWORD_DAY_OF', $entry['day'], $data->totalDays) . ': ' . $this->escape($entry['reading']->reading); ?>">
-                            <div class="livingword-cal-date">
+                             title="<?php echo Text::sprintf('COM_CWMREADINGPLANS_DAY_OF', $entry['day'], $data->totalDays) . ': ' . $this->escape($entry['reading']->reading); ?>">
+                            <div class="cwmreadingplans-cal-date">
                                 <?php echo $entry['date']; ?>
                                 <?php if ($isFullComplete) : ?>
                                     <span class="icon-checkmark text-success" aria-hidden="true"></span>
@@ -163,7 +163,7 @@ if (empty($currentMonthKey)) {
                                     <span class="text-warning-emphasis" style="font-size: 0.6em;"><?php echo $completedPC; ?>/<?php echo $passageCount; ?></span>
                                 <?php endif; ?>
                             </div>
-                            <div class="livingword-cal-reading">
+                            <div class="cwmreadingplans-cal-reading">
                                 <?php echo htmlspecialchars($entry['reading']->reading, ENT_QUOTES, 'UTF-8'); ?>
                             </div>
                         </div>
@@ -182,21 +182,21 @@ document.addEventListener('DOMContentLoaded', function() {
     var currentIdx = months.indexOf('<?php echo $currentMonthKey; ?>');
 
     function showMonth(idx) {
-        document.querySelectorAll('.livingword-calendar-month').forEach(function(el) {
+        document.querySelectorAll('.cwmreadingplans-calendar-month').forEach(function(el) {
             el.style.display = 'none';
         });
         var target = document.querySelector('[data-month="' + months[idx] + '"]');
         if (target) target.style.display = '';
     }
 
-    document.querySelectorAll('.livingword-cal-prev').forEach(function(btn) {
+    document.querySelectorAll('.cwmreadingplans-cal-prev').forEach(function(btn) {
         btn.addEventListener('click', function() {
             var idx = months.indexOf(this.dataset.month);
             if (idx > 0) { currentIdx = idx - 1; showMonth(currentIdx); }
         });
     });
 
-    document.querySelectorAll('.livingword-cal-next').forEach(function(btn) {
+    document.querySelectorAll('.cwmreadingplans-cal-next').forEach(function(btn) {
         btn.addEventListener('click', function() {
             var idx = months.indexOf(this.dataset.month);
             if (idx < months.length - 1) { currentIdx = idx + 1; showMonth(currentIdx); }

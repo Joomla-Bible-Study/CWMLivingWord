@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `#__livingword_notes` (
+CREATE TABLE IF NOT EXISTS `#__cwmreadingplans_notes` (
   `id` int UNSIGNED NOT NULL AUTO_INCREMENT,
   `user_id` int NOT NULL COMMENT 'FK to #__users.id',
   `plan_id` int UNSIGNED NOT NULL COMMENT 'FK to plans.id',

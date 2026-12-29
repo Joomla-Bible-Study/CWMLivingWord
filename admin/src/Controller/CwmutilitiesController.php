@@ -1,21 +1,21 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Administrator\Controller;
+namespace CWM\Component\Cwmreadingplans\Administrator\Controller;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
 
 // phpcs:enable PSR1.Files.SideEffects
 
-use CWM\Component\Livingword\Administrator\Helper\CwmbackupHelper;
-use CWM\Component\Livingword\Administrator\Helper\CwmcsvimportHelper;
+use CWM\Component\Cwmreadingplans\Administrator\Helper\CwmbackupHelper;
+use CWM\Component\Cwmreadingplans\Administrator\Helper\CwmcsvimportHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\BaseController;
@@ -31,41 +31,41 @@ use Joomla\Database\DatabaseInterface;
 class CwmutilitiesController extends BaseController
 {
     /**
-     * LivingWord table names.
+     * CWM Reading Plans table names.
      *
      * @var string[]
      * @since 5.0.0
      */
     private const TABLES = [
-        '#__livingword_users',
-        '#__livingword_links',
-        '#__livingword_plans',
-        '#__livingword_plans_details',
-        '#__livingword_progress',
-        '#__livingword_groups',
-        '#__livingword_group_members',
+        '#__cwmreadingplans_users',
+        '#__cwmreadingplans_links',
+        '#__cwmreadingplans_plans',
+        '#__cwmreadingplans_plans_details',
+        '#__cwmreadingplans_progress',
+        '#__cwmreadingplans_groups',
+        '#__cwmreadingplans_group_members',
     ];
 
     /**
-     * Run a Utilities task, for a user with LivingWord's Configure permission
+     * Run a Utilities task, for a user with CWM Reading Plans's Configure permission
      * and a form token.
      *
      * Each task acts on every subscriber at once: Backup hands over their rows,
-     * and the others change LivingWord's tables. So they need `core.admin` on
+     * and the others change CWM Reading Plans's tables. So they need `core.admin` on
      * the component, not just access to it, and a POST carrying the form token.
      *
      * @param   string  $task  The task to run
      *
      * @return  mixed  What the task returns
      *
-     * @throws  \RuntimeException  403 when the user may not configure LivingWord
+     * @throws  \RuntimeException  403 when the user may not configure CWM Reading Plans
      *
      * @since   5.8.2
      */
     #[\Override]
     public function execute($task): mixed
     {
-        if (!$this->app->getIdentity()?->authorise('core.admin', 'com_livingword')) {
+        if (!$this->app->getIdentity()?->authorise('core.admin', 'com_cwmreadingplans')) {
             throw new \RuntimeException(Text::_('JLIB_APPLICATION_ERROR_ACCESS_FORBIDDEN'), 403);
         }
 
@@ -75,7 +75,7 @@ class CwmutilitiesController extends BaseController
     }
 
     /**
-     * Optimize all LivingWord database tables.
+     * Optimize all CWM Reading Plans database tables.
      *
      * @return  void
      *
@@ -83,11 +83,11 @@ class CwmutilitiesController extends BaseController
      */
     public function optimize(): void
     {
-        $this->runTableCommand('OPTIMIZE TABLE', 'COM_LIVINGWORD_TABLES_OPTIMIZED');
+        $this->runTableCommand('OPTIMIZE TABLE', 'COM_CWMREADINGPLANS_TABLES_OPTIMIZED');
     }
 
     /**
-     * Check all LivingWord database tables.
+     * Check all CWM Reading Plans database tables.
      *
      * @return  void
      *
@@ -95,11 +95,11 @@ class CwmutilitiesController extends BaseController
      */
     public function check(): void
     {
-        $this->runTableCommand('CHECK TABLE', 'COM_LIVINGWORD_TABLES_CHECKED');
+        $this->runTableCommand('CHECK TABLE', 'COM_CWMREADINGPLANS_TABLES_CHECKED');
     }
 
     /**
-     * Repair all LivingWord database tables.
+     * Repair all CWM Reading Plans database tables.
      *
      * @return  void
      *
@@ -107,11 +107,11 @@ class CwmutilitiesController extends BaseController
      */
     public function repair(): void
     {
-        $this->runTableCommand('REPAIR TABLE', 'COM_LIVINGWORD_TABLES_REPAIRED');
+        $this->runTableCommand('REPAIR TABLE', 'COM_CWMREADINGPLANS_TABLES_REPAIRED');
     }
 
     /**
-     * Backup all LivingWord tables to SQL file download.
+     * Backup all CWM Reading Plans tables to SQL file download.
      *
      * @return  void
      *
@@ -123,7 +123,7 @@ class CwmutilitiesController extends BaseController
         $app = $this->app;
         $db  = Factory::getContainer()->get(DatabaseInterface::class);
 
-        $output   = "-- LivingWord Database Backup\n";
+        $output   = "-- CWM Reading Plans Database Backup\n";
         $output .= "-- Date: " . date('Y-m-d H:i:s') . "\n\n";
 
         foreach (self::TABLES as $table) {
@@ -151,7 +151,7 @@ class CwmutilitiesController extends BaseController
             $output .= "\n";
         }
 
-        $filename = 'livingword_backup_' . date('Y-m-d_His') . '.sql';
+        $filename = 'cwmreadingplans_backup_' . date('Y-m-d_His') . '.sql';
 
         $app->setHeader('Content-Type', 'application/sql');
         $app->setHeader('Content-Disposition', 'attachment; filename="' . $filename . '"');
@@ -183,8 +183,8 @@ class CwmutilitiesController extends BaseController
         $mode   = $this->input->getCmd('import_mode', 'append');
 
         if ($planId <= 0) {
-            $app->enqueueMessage(Text::_('COM_LIVINGWORD_CSV_NO_PLAN'), 'error');
-            $this->setRedirect(Route::_('index.php?option=com_livingword&view=cwmutilities', false));
+            $app->enqueueMessage(Text::_('COM_CWMREADINGPLANS_CSV_NO_PLAN'), 'error');
+            $this->setRedirect(Route::_('index.php?option=com_cwmreadingplans&view=cwmutilities', false));
 
             return;
         }
@@ -192,8 +192,8 @@ class CwmutilitiesController extends BaseController
         $file = $this->input->files->get('csv_file');
 
         if (empty($file) || empty($file['tmp_name']) || $file['error'] !== UPLOAD_ERR_OK) {
-            $app->enqueueMessage(Text::_('COM_LIVINGWORD_CSV_NO_FILE'), 'error');
-            $this->setRedirect(Route::_('index.php?option=com_livingword&view=cwmutilities', false));
+            $app->enqueueMessage(Text::_('COM_CWMREADINGPLANS_CSV_NO_FILE'), 'error');
+            $this->setRedirect(Route::_('index.php?option=com_cwmreadingplans&view=cwmutilities', false));
 
             return;
         }
@@ -201,8 +201,8 @@ class CwmutilitiesController extends BaseController
         $handle = fopen($file['tmp_name'], 'r');
 
         if (!$handle) {
-            $app->enqueueMessage(Text::_('COM_LIVINGWORD_CSV_READ_ERROR'), 'error');
-            $this->setRedirect(Route::_('index.php?option=com_livingword&view=cwmutilities', false));
+            $app->enqueueMessage(Text::_('COM_CWMREADINGPLANS_CSV_READ_ERROR'), 'error');
+            $this->setRedirect(Route::_('index.php?option=com_cwmreadingplans&view=cwmutilities', false));
 
             return;
         }
@@ -210,7 +210,7 @@ class CwmutilitiesController extends BaseController
         // If replace mode, delete existing readings
         if ($mode === 'replace') {
             $query = $db->getQuery(true)
-                ->delete($db->quoteName('#__livingword_plans_details'))
+                ->delete($db->quoteName('#__cwmreadingplans_plans_details'))
                 ->where($db->quoteName('plan_id') . ' = ' . $planId);
             $db->setQuery($query);
             $db->execute();
@@ -220,7 +220,7 @@ class CwmutilitiesController extends BaseController
             // Append: start after the last existing ordering
             $query = $db->getQuery(true)
                 ->select('MAX(' . $db->quoteName('ordering') . ')')
-                ->from($db->quoteName('#__livingword_plans_details'))
+                ->from($db->quoteName('#__cwmreadingplans_plans_details'))
                 ->where($db->quoteName('plan_id') . ' = ' . $planId);
             $db->setQuery($query);
             $ordering = (int) $db->loadResult() + 1;
@@ -261,7 +261,7 @@ class CwmutilitiesController extends BaseController
                     'descrip'  => $descrip,
                 ];
 
-                $db->insertObject('#__livingword_plans_details', $record);
+                $db->insertObject('#__cwmreadingplans_plans_details', $record);
                 $imported++;
                 $ordering++;
             }
@@ -274,8 +274,8 @@ class CwmutilitiesController extends BaseController
 
         fclose($handle);
 
-        $app->enqueueMessage(Text::sprintf('COM_LIVINGWORD_CSV_RESULT', $imported, $errors));
-        $this->setRedirect(Route::_('index.php?option=com_livingword&view=cwmutilities', false));
+        $app->enqueueMessage(Text::sprintf('COM_CWMREADINGPLANS_CSV_RESULT', $imported, $errors));
+        $this->setRedirect(Route::_('index.php?option=com_cwmreadingplans&view=cwmutilities', false));
     }
 
     /**
@@ -303,6 +303,6 @@ class CwmutilitiesController extends BaseController
         $db->getConnection()->query($command . ' ' . implode(', ', $tableList));
 
         $app->enqueueMessage(Text::_($msgKey));
-        $this->setRedirect(Route::_('index.php?option=com_livingword&view=cwmutilities', false));
+        $this->setRedirect(Route::_('index.php?option=com_cwmreadingplans&view=cwmutilities', false));
     }
 }

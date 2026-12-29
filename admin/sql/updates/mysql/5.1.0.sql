@@ -9,7 +9,7 @@
 -- duplicate-column error, which Joomla treats as a failed update and which
 -- would stop them reaching any later migration. CAN FAIL is what makes the
 -- file safe for both.
-ALTER TABLE `#__livingword_groups` ADD COLUMN `join_mode` varchar(20) NOT NULL DEFAULT 'open' COMMENT 'open, request, or private' AFTER `invite_token` /** CAN FAIL **/;
+ALTER TABLE `#__cwmreadingplans_groups` ADD COLUMN `join_mode` varchar(20) NOT NULL DEFAULT 'open' COMMENT 'open, request, or private' AFTER `invite_token` /** CAN FAIL **/;
 
 -- Idempotent on its own -- re-running matches nothing -- so deliberately not marked.
-UPDATE `#__livingword_group_members` SET `role` = 'leader' WHERE `role` = 'group_admin';
+UPDATE `#__cwmreadingplans_group_members` SET `role` = 'leader' WHERE `role` = 'group_admin';

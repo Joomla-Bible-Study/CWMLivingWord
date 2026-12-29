@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Administrator\Table;
+namespace CWM\Component\Cwmreadingplans\Administrator\Table;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -20,7 +20,7 @@ use Joomla\CMS\Tag\TaggableTableTrait;
 use Joomla\Database\DatabaseInterface;
 
 /**
- * Resource links table class for #__livingword_links
+ * Resource links table class for #__cwmreadingplans_links
  *
  * @since  5.0.0
  */
@@ -51,7 +51,7 @@ class CwmlinkTable extends Table implements TaggableTableInterface
     public ?string $url = '';
 
     /**
-     * Joomla category id (FK to #__categories, extension `com_livingword.link`)
+     * Joomla category id (FK to #__categories, extension `com_cwmreadingplans.link`)
      *
      * @var int|null
      * @since 5.5.0
@@ -101,9 +101,9 @@ class CwmlinkTable extends Table implements TaggableTableInterface
      */
     public function __construct(&$db)
     {
-        $this->typeAlias = 'com_livingword.link';
+        $this->typeAlias = 'com_cwmreadingplans.link';
 
-        parent::__construct('#__livingword_links', 'id', $db);
+        parent::__construct('#__cwmreadingplans_links', 'id', $db);
     }
 
     /**
@@ -127,11 +127,11 @@ class CwmlinkTable extends Table implements TaggableTableInterface
     public function check(): bool
     {
         if (trim($this->name ?? '') === '') {
-            throw new \UnexpectedValueException('COM_LIVINGWORD_ERROR_LINK_NAME_REQUIRED');
+            throw new \UnexpectedValueException('COM_CWMREADINGPLANS_ERROR_LINK_NAME_REQUIRED');
         }
 
         if (trim($this->url ?? '') === '') {
-            throw new \UnexpectedValueException('COM_LIVINGWORD_ERROR_LINK_URL_REQUIRED');
+            throw new \UnexpectedValueException('COM_CWMREADINGPLANS_ERROR_LINK_URL_REQUIRED');
         }
 
         if (!empty($this->url) && !preg_match('#^[a-z][a-z0-9+\-.]*://#i', $this->url)) {

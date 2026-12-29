@@ -1,12 +1,12 @@
 <?php
 
 /**
- * @package    Livingword.Tests
+ * @package    Cwmreadingplans.Tests
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Tests;
+namespace CWM\Component\Cwmreadingplans\Tests;
 
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;

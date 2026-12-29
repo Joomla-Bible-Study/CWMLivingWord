@@ -1,5 +1,5 @@
 name: Bug Report
-description: Something isn't working correctly in CWMLivingWord
+description: Something isn't working correctly in CWMReadingPlans
 labels: ["type: bug", "needs: review"]
 body:
   - type: markdown
@@ -23,7 +23,7 @@ body:
   - type: input
     id: component-version
     attributes:
-      label: LivingWord component version
+      label: CWM Reading Plans component version
       placeholder: "e.g. 5.0.0"
     validations:
       required: true

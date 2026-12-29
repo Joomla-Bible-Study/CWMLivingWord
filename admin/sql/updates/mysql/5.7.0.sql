@@ -1,7 +1,7 @@
 -- 5.7.0: reading-progress unique key repair (#143).
 --
 -- No DDL here. Per-passage completion (#7) widened the unique key on
--- #__livingword_progress from (user_id, plan_id, day) to include
+-- #__cwmreadingplans_progress from (user_id, plan_id, day) to include
 -- passage_index, in install.mysql.utf8.sql only — so a site that installed
 -- before #7 and upgraded still holds one passage per day and silently drops
 -- every later tick.

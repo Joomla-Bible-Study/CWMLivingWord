@@ -1,12 +1,12 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Administrator\Model;
+namespace CWM\Component\Cwmreadingplans\Administrator\Model;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -88,7 +88,7 @@ class CwmprogressModel extends ListModel
 
         $query->select(
             $db->quoteName(['a.id', 'a.user_id', 'a.plan_id', 'a.day', 'a.passage_index', 'a.completed_at'])
-        )->from($db->quoteName('#__livingword_progress', 'a'));
+        )->from($db->quoteName('#__cwmreadingplans_progress', 'a'));
 
         // Defaults to 0 — matches no user — so a caller that fails to set the
         // scope reads nothing instead of reading everything.

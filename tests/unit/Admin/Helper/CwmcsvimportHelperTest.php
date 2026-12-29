@@ -1,14 +1,14 @@
 <?php
 
 /**
- * @package    Livingword.Tests
+ * @package    Cwmreadingplans.Tests
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Tests\Admin\Helper;
+namespace CWM\Component\Cwmreadingplans\Tests\Admin\Helper;
 
-use CWM\Component\Livingword\Administrator\Helper\CwmcsvimportHelper;
+use CWM\Component\Cwmreadingplans\Administrator\Helper\CwmcsvimportHelper;
 use PHPUnit\Framework\TestCase;
 
 /**

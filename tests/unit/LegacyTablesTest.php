@@ -1,12 +1,12 @@
 <?php
 
 /**
- * @package    Livingword.Tests
+ * @package    Cwmreadingplans.Tests
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Tests;
+namespace CWM\Component\Cwmreadingplans\Tests;
 
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
@@ -36,9 +36,9 @@ class LegacyTablesTest extends TestCase
      * @since  __DEPLOY_VERSION__
      */
     private const COLUMNS_OLD = [
-        '#__livingword_plans'         => ['id', 'name', 'description', 'message', 'audio', 'newtest', 'published', 'checked_out_time', 'checked_out', 'ordering'],
-        '#__livingword_plans_details' => ['id', 'plan', 'reading', 'audio', 'figure', 'descrip', 'checked_out_time', 'checked_out', 'ordering'],
-        '#__livingword_links'         => ['id', 'name', 'url', 'category', 'target', 'published', 'checked_out_time', 'checked_out', 'ordering'],
+        '#__cwmreadingplans_plans'         => ['id', 'name', 'description', 'message', 'audio', 'newtest', 'published', 'checked_out_time', 'checked_out', 'ordering'],
+        '#__cwmreadingplans_plans_details' => ['id', 'plan', 'reading', 'audio', 'figure', 'descrip', 'checked_out_time', 'checked_out', 'ordering'],
+        '#__cwmreadingplans_links'         => ['id', 'name', 'url', 'category', 'target', 'published', 'checked_out_time', 'checked_out', 'ordering'],
     ];
 
     /**
@@ -97,10 +97,10 @@ class LegacyTablesTest extends TestCase
     public function testOnlyTheOlderShapedTableIsNamed(): void
     {
         $columns                        = self::COLUMNS_OLD;
-        $columns['#__livingword_plans'] = self::installColumns('#__livingword_plans');
-        unset($columns['#__livingword_plans_details']);
+        $columns['#__cwmreadingplans_plans'] = self::installColumns('#__cwmreadingplans_plans');
+        unset($columns['#__cwmreadingplans_plans_details']);
 
-        $this->assertSame(['#__livingword_links'], self::legacyTables($columns));
+        $this->assertSame(['#__cwmreadingplans_links'], self::legacyTables($columns));
     }
 
     /**
@@ -172,6 +172,6 @@ class LegacyTablesTest extends TestCase
     {
         require_once self::ROOT . '/script.php';
 
-        return \Com_livingwordInstallerScript::class;
+        return \Com_cwmreadingplansInstallerScript::class;
     }
 }

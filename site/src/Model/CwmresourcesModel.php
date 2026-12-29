@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Site\Model;
+namespace CWM\Component\Cwmreadingplans\Site\Model;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -37,7 +37,7 @@ class CwmresourcesModel extends BaseDatabaseModel
         $query = $db->getQuery(true)
             ->select($db->quoteName('a') . '.*')
             ->select($db->quoteName('c.title', 'category_title'))
-            ->from($db->quoteName('#__livingword_links', 'a'))
+            ->from($db->quoteName('#__cwmreadingplans_links', 'a'))
             ->join(
                 'LEFT',
                 $db->quoteName('#__categories', 'c')
@@ -51,7 +51,7 @@ class CwmresourcesModel extends BaseDatabaseModel
 
         $tagMap = $this->getTagsForLinks(array_column($rows, 'id'));
 
-        $uncategorized = Text::_('COM_LIVINGWORD_UNCATEGORIZED');
+        $uncategorized = Text::_('COM_CWMREADINGPLANS_UNCATEGORIZED');
         $grouped       = [];
 
         foreach ($rows as $row) {
@@ -96,7 +96,7 @@ class CwmresourcesModel extends BaseDatabaseModel
                 'INNER',
                 $db->quoteName('#__tags', 't') . ' ON ' . $db->quoteName('t.id') . ' = ' . $db->quoteName('m.tag_id')
             )
-            ->where($db->quoteName('m.type_alias') . ' = ' . $db->quote('com_livingword.link'))
+            ->where($db->quoteName('m.type_alias') . ' = ' . $db->quote('com_cwmreadingplans.link'))
             ->where($db->quoteName('m.content_item_id') . ' IN (' . implode(',', $linkIds) . ')')
             ->where($db->quoteName('t.published') . ' = 1')
             ->order($db->quoteName('t.title') . ' ASC');

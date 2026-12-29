@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
@@ -16,12 +16,12 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Router\Route;
 
-/** @var \CWM\Component\Livingword\Administrator\View\Cwmplandetails\HtmlView $this */
+/** @var \CWM\Component\Cwmreadingplans\Administrator\View\Cwmplandetails\HtmlView $this */
 
 $listOrder = $this->escape($this->state->get('list.ordering'));
 $listDirn  = $this->escape($this->state->get('list.direction'));
 ?>
-<form action="<?php echo Route::_('index.php?option=com_livingword&view=cwmplandetails'); ?>" method="post" name="adminForm" id="adminForm">
+<form action="<?php echo Route::_('index.php?option=com_cwmreadingplans&view=cwmplandetails'); ?>" method="post" name="adminForm" id="adminForm">
     <div class="row">
         <div class="col-md-12">
             <div id="j-main-container" class="j-main-container">
@@ -33,7 +33,7 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
                     </div>
                 <?php else : ?>
                     <table class="table itemList" id="plandetailList">
-                        <caption class="visually-hidden"><?php echo Text::_('COM_LIVINGWORD_PLAN_READINGS'); ?></caption>
+                        <caption class="visually-hidden"><?php echo Text::_('COM_CWMREADINGPLANS_PLAN_READINGS'); ?></caption>
                         <thead>
                             <tr>
                                 <td class="w-1 text-center">
@@ -43,10 +43,10 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
                                     <?php echo HTMLHelper::_('searchtools.sort', '', 'a.ordering', $listDirn, $listOrder, null, 'asc', 'JGRID_HEADING_ORDERING', 'icon-sort'); ?>
                                 </th>
                                 <th scope="col">
-                                    <?php echo HTMLHelper::_('searchtools.sort', 'COM_LIVINGWORD_READING', 'a.reading', $listDirn, $listOrder); ?>
+                                    <?php echo HTMLHelper::_('searchtools.sort', 'COM_CWMREADINGPLANS_READING', 'a.reading', $listDirn, $listOrder); ?>
                                 </th>
                                 <th scope="col" class="d-none d-md-table-cell">
-                                    <?php echo Text::_('COM_LIVINGWORD_PLAN'); ?>
+                                    <?php echo Text::_('COM_CWMREADINGPLANS_PLAN'); ?>
                                 </th>
                                 <th scope="col" class="w-5 text-center">
                                     <?php echo HTMLHelper::_('searchtools.sort', 'JGRID_HEADING_ID', 'a.id', $listDirn, $listOrder); ?>
@@ -63,7 +63,7 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
                                         <?php echo (int) $item->ordering; ?>
                                     </td>
                                     <td>
-                                        <a href="<?php echo Route::_('index.php?option=com_livingword&task=cwmplandetail.edit&id=' . (int) $item->id); ?>">
+                                        <a href="<?php echo Route::_('index.php?option=com_cwmreadingplans&task=cwmplandetail.edit&id=' . (int) $item->id); ?>">
                                             <?php echo $this->escape($item->reading); ?>
                                         </a>
                                     </td>

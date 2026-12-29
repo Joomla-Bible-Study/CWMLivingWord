@@ -1,15 +1,15 @@
 <?php
 
 /**
- * @package    Livingword.Tests
+ * @package    Cwmreadingplans.Tests
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Tests\Admin\Controller;
+namespace CWM\Component\Cwmreadingplans\Tests\Admin\Controller;
 
-use CWM\Component\Livingword\Administrator\Controller\CwmutilitiesController;
-use CWM\Component\Livingword\Administrator\Helper\CwmbackupHelper;
+use CWM\Component\Cwmreadingplans\Administrator\Controller\CwmutilitiesController;
+use CWM\Component\Cwmreadingplans\Administrator\Helper\CwmbackupHelper;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
@@ -29,7 +29,7 @@ if (!class_exists(\Joomla\CMS\Language\Text::class)) {
  * Who may run the Utilities tasks.
  *
  * Backup hands over every subscriber's row, email-link tokens once included,
- * and the others change LivingWord's tables. So each task needs LivingWord's
+ * and the others change CWM Reading Plans's tables. So each task needs CWM Reading Plans's
  * Configure permission and a POST carrying the form token, checked before the
  * task runs.
  *
@@ -66,7 +66,7 @@ class CwmutilitiesControllerTest extends TestCase
      * @since   __DEPLOY_VERSION__
      */
     #[DataProvider('tasks')]
-    #[TestDox('A user who may only open LivingWord is refused: $task')]
+    #[TestDox('A user who may only open CWM Reading Plans is refused: $task')]
     public function testUserWithoutConfigurePermissionIsRefused(string $task): void
     {
         [$controller, $identity] = self::controller(false);
@@ -80,7 +80,7 @@ class CwmutilitiesControllerTest extends TestCase
 
         $this->assertSame([], $controller->ran, 'The task must not run');
         $this->assertSame(0, $controller->tokenChecks, 'Permission is checked first');
-        $this->assertSame([['core.admin', 'com_livingword']], $identity->asked);
+        $this->assertSame([['core.admin', 'com_cwmreadingplans']], $identity->asked);
     }
 
     /**
@@ -119,7 +119,7 @@ class CwmutilitiesControllerTest extends TestCase
      * @since   __DEPLOY_VERSION__
      */
     #[DataProvider('tasks')]
-    #[TestDox('A user who may configure LivingWord, with the token, reaches the task: $task')]
+    #[TestDox('A user who may configure CWM Reading Plans, with the token, reaches the task: $task')]
     public function testConfigureUserWithTokenRunsTheTask(string $task): void
     {
         [$controller] = self::controller(true);
@@ -144,19 +144,19 @@ class CwmutilitiesControllerTest extends TestCase
 
         $this->assertSame(
             ["'7'", "'42'", "'1'", 'NULL', 'NULL', 'NULL'],
-            CwmbackupHelper::rowValues('#__livingword_users', $row, $quote)
+            CwmbackupHelper::rowValues('#__cwmreadingplans_users', $row, $quote)
         );
 
         // Another table's columns of the same name are not touched, and a group's
         // invite token stays: restoring two groups with blank ones would break its
         // unique index.
-        $this->assertSame(["'x'", "'O''Brien'"], CwmbackupHelper::rowValues('#__livingword_groups', ['invite_token' => 'x', 'name' => "O'Brien"], $quote));
+        $this->assertSame(["'x'", "'O''Brien'"], CwmbackupHelper::rowValues('#__cwmreadingplans_groups', ['invite_token' => 'x', 'name' => "O'Brien"], $quote));
     }
 
     /**
      * A controller whose application answers authorise() as given.
      *
-     * @param   bool  $mayConfigure  Whether the user has core.admin on LivingWord
+     * @param   bool  $mayConfigure  Whether the user has core.admin on CWM Reading Plans
      *
      * @return  array{0: CwmutilitiesController, 1: object}  The controller and the user it asks
      *

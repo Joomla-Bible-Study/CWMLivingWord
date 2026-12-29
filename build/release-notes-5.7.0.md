@@ -2,8 +2,8 @@
 
 ## New features
 
-- **Web Services API.** Read-only catalog endpoints for reading plans, plan days, study tools, resource links and groups, plus authenticated per-user endpoints for reading progress, journal notes and preferences, under `/v1/livingword/`. Built for a mobile client to work against. Every user-data request is scoped to the requesting account. The webservices plugin is enabled on install, so nothing needs switching on by hand.
-- **Reader scenarios can be seeded into a development site.** For anyone testing LivingWord: `composer seed` fills an install with readers at different points in a plan, groups, partners and journal entries, so the email routines and progress views have realistic data to work against.
+- **Web Services API.** Read-only catalog endpoints for reading plans, plan days, study tools, resource links and groups, plus authenticated per-user endpoints for reading progress, journal notes and preferences, under `/v1/cwmreadingplans/`. Built for a mobile client to work against. Every user-data request is scoped to the requesting account. The webservices plugin is enabled on install, so nothing needs switching on by hand.
+- **Reader scenarios can be seeded into a development site.** For anyone testing CWM Reading Plans: `composer seed` fills an install with readers at different points in a plan, groups, partners and journal entries, so the email routines and progress views have realistic data to work against.
 
 ## Fixes
 
@@ -16,7 +16,7 @@
 - **A fault in the scripture library no longer takes the reading view with it.** Passage text falls back cleanly instead.
 - **Accessibility: WCAG 2.2 AA across every administrator and site view**, now scanned before each release rather than after.
 - **Journal autosave says what it is doing.** Its status messages were never reaching the page.
-- **Scripture book names resolve through the library's public API**, and LivingWord registers itself as a consumer, so the library can no longer be uninstalled out from under it.
+- **Scripture book names resolve through the library's public API**, and CWM Reading Plans registers itself as a consumer, so the library can no longer be uninstalled out from under it.
 
 ## Changes
 

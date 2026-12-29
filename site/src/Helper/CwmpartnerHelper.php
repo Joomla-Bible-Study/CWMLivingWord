@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Site\Helper;
+namespace CWM\Component\Cwmreadingplans\Site\Helper;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -48,7 +48,7 @@ class CwmpartnerHelper
         // Get current user's partner setting
         $query = $db->getQuery(true)
             ->select($db->quoteName(['accountability_partner_id', 'share_progress']))
-            ->from($db->quoteName('#__livingword_users'))
+            ->from($db->quoteName('#__cwmreadingplans_users'))
             ->where($db->quoteName('user_id') . ' = ' . $userId);
 
         $db->setQuery($query);
@@ -60,10 +60,10 @@ class CwmpartnerHelper
 
         $partnerId = (int) $myRow->accountability_partner_id;
 
-        // Get partner's LivingWord data + Joomla user name
+        // Get partner's CWM Reading Plans data + Joomla user name
         $query = $db->getQuery(true)
             ->select('lw.*, u.name AS partner_name')
-            ->from($db->quoteName('#__livingword_users', 'lw'))
+            ->from($db->quoteName('#__cwmreadingplans_users', 'lw'))
             ->join('INNER', $db->quoteName('#__users', 'u') . ' ON ' . $db->quoteName('u.id') . ' = ' . $db->quoteName('lw.user_id'))
             ->where($db->quoteName('lw.user_id') . ' = ' . $partnerId);
 
@@ -131,7 +131,7 @@ class CwmpartnerHelper
     {
         $query = $db->getQuery(true)
             ->select($db->quoteName('accountability_partner_id'))
-            ->from($db->quoteName('#__livingword_users'))
+            ->from($db->quoteName('#__cwmreadingplans_users'))
             ->where($db->quoteName('user_id') . ' = ' . $partnerId);
 
         $db->setQuery($query);
@@ -141,9 +141,9 @@ class CwmpartnerHelper
     }
 
     /**
-     * Get a list of LivingWord users for the partner selection dropdown.
+     * Get a list of CWM Reading Plans users for the partner selection dropdown.
      *
-     * Excludes the current user. Only returns users who have a LivingWord record.
+     * Excludes the current user. Only returns users who have a CWM Reading Plans record.
      *
      * @param   DatabaseInterface  $db      Database instance
      * @param   int                $userId  Current user ID to exclude
@@ -156,7 +156,7 @@ class CwmpartnerHelper
     {
         $query = $db->getQuery(true)
             ->select('u.id, u.name')
-            ->from($db->quoteName('#__livingword_users', 'lw'))
+            ->from($db->quoteName('#__cwmreadingplans_users', 'lw'))
             ->join('INNER', $db->quoteName('#__users', 'u') . ' ON ' . $db->quoteName('u.id') . ' = ' . $db->quoteName('lw.user_id'))
             ->where($db->quoteName('lw.user_id') . ' != ' . $userId)
             ->where($db->quoteName('u.block') . ' = 0')
@@ -185,7 +185,7 @@ class CwmpartnerHelper
             ->select('lw.user_id, lw.accountability_partner_id, lw.plan_id, lw.start_date, lw.date_offset')
             ->select('lw.streak_current, lw.streak_best, lw.share_progress')
             ->select('u.name, u.email AS user_email')
-            ->from($db->quoteName('#__livingword_users', 'lw'))
+            ->from($db->quoteName('#__cwmreadingplans_users', 'lw'))
             ->join('INNER', $db->quoteName('#__users', 'u') . ' ON ' . $db->quoteName('u.id') . ' = ' . $db->quoteName('lw.user_id'))
             ->where($db->quoteName('lw.accountability_partner_id') . ' IS NOT NULL')
             ->where($db->quoteName('lw.email') . ' = 1')

@@ -33,7 +33,7 @@
  * genuinely nothing to verify); 1 = one or more failed, no role=test install,
  * or a version shipped migrations with no expectations describing them.
  *
- * @package  Livingword.Build
+ * @package  Cwmreadingplans.Build
  * @since    __DEPLOY_VERSION__
  */
 
@@ -64,60 +64,60 @@ require $root . '/libraries/vendor/autoload.php';
 const EXPECTATIONS = [
     '5.1.0' => [
         'tables'  => [],
-        'columns' => ['livingword_groups' => ['join_mode']],
+        'columns' => ['cwmreadingplans_groups' => ['join_mode']],
         'indexes' => [],
     ],
     '5.2.0' => [
-        'tables'  => ['livingword_notes'],
-        'columns' => ['livingword_groups' => ['join_mode']],
+        'tables'  => ['cwmreadingplans_notes'],
+        'columns' => ['cwmreadingplans_groups' => ['join_mode']],
         'indexes' => [],
     ],
     '5.3.0' => [
-        'tables'  => ['livingword_notes'],
+        'tables'  => ['cwmreadingplans_notes'],
         'columns' => [
-            'livingword_groups' => ['join_mode'],
-            'livingword_users'  => ['action_token'],
+            'cwmreadingplans_groups' => ['join_mode'],
+            'cwmreadingplans_users'  => ['action_token'],
         ],
-        'indexes' => ['livingword_users' => ['idx_action_token']],
+        'indexes' => ['cwmreadingplans_users' => ['idx_action_token']],
     ],
     '5.4.0' => [
-        'tables'  => ['livingword_notes', 'livingword_tools'],
+        'tables'  => ['cwmreadingplans_notes', 'cwmreadingplans_tools'],
         'columns' => [
-            'livingword_groups' => ['join_mode'],
-            'livingword_users'  => ['action_token'],
+            'cwmreadingplans_groups' => ['join_mode'],
+            'cwmreadingplans_users'  => ['action_token'],
         ],
-        'indexes' => ['livingword_users' => ['idx_action_token']],
+        'indexes' => ['cwmreadingplans_users' => ['idx_action_token']],
     ],
     '5.5.0' => [
-        'tables'  => ['livingword_notes', 'livingword_tools'],
+        'tables'  => ['cwmreadingplans_notes', 'cwmreadingplans_tools'],
         'columns' => [
-            'livingword_groups' => ['join_mode'],
-            'livingword_users'  => ['action_token'],
-            'livingword_links'  => ['catid'],
+            'cwmreadingplans_groups' => ['join_mode'],
+            'cwmreadingplans_users'  => ['action_token'],
+            'cwmreadingplans_links'  => ['catid'],
         ],
         'indexes' => [
-            'livingword_users' => ['idx_action_token'],
-            'livingword_links' => ['idx_catid'],
+            'cwmreadingplans_users' => ['idx_action_token'],
+            'cwmreadingplans_links' => ['idx_catid'],
         ],
     ],
     // 5.6.0 and 5.7.0 ship their schema work in script.php postflight rather
     // than update SQL (see those methods for why), so the entries exist to have
     // the result asserted, not because an update file introduced it.
     '5.7.0' => [
-        'tables'  => ['livingword_notes', 'livingword_tools'],
+        'tables'  => ['cwmreadingplans_notes', 'cwmreadingplans_tools'],
         'columns' => [
-            'livingword_groups'   => ['join_mode'],
-            'livingword_users'    => ['action_token', 'audio_version', 'email_hour', 'timezone'],
-            'livingword_links'    => ['catid'],
-            'livingword_progress' => ['passage_index'],
+            'cwmreadingplans_groups'   => ['join_mode'],
+            'cwmreadingplans_users'    => ['action_token', 'audio_version', 'email_hour', 'timezone'],
+            'cwmreadingplans_links'    => ['catid'],
+            'cwmreadingplans_progress' => ['passage_index'],
         ],
         'indexes' => [
-            'livingword_users'    => ['idx_action_token'],
-            'livingword_links'    => ['idx_catid'],
+            'cwmreadingplans_users'    => ['idx_action_token'],
+            'cwmreadingplans_links'    => ['idx_catid'],
             // #143: the unique key must cover passage_index, and the
             // three-column index must NOT be unique — either one alone still
             // limits the site to a single passage per day.
-            'livingword_progress' => [
+            'cwmreadingplans_progress' => [
                 'idx_user_plan_day_passage' => [
                     'unique'  => true,
                     'columns' => ['user_id', 'plan_id', 'day', 'passage_index'],
@@ -129,24 +129,24 @@ const EXPECTATIONS = [
             ],
         ],
     ],
-    // 5.7.2.sql adds idx_action_token to #__livingword_users. The index is
+    // 5.7.2.sql adds idx_action_token to #__cwmreadingplans_users. The index is
     // already asserted from 5.7.0, because it was always meant to be there —
     // 5.3.0.sql adds it but sits below the #__schemas stamp of every install
     // from 5.0.0 to 5.5.0, so those sites never ran it. This entry describes
     // the release that actually repairs them, and carries the rest forward
     // because the expectations are cumulative.
     '5.7.2' => [
-        'tables'  => ['livingword_notes', 'livingword_tools'],
+        'tables'  => ['cwmreadingplans_notes', 'cwmreadingplans_tools'],
         'columns' => [
-            'livingword_groups'   => ['join_mode'],
-            'livingword_users'    => ['action_token', 'audio_version', 'email_hour', 'timezone'],
-            'livingword_links'    => ['catid'],
-            'livingword_progress' => ['passage_index'],
+            'cwmreadingplans_groups'   => ['join_mode'],
+            'cwmreadingplans_users'    => ['action_token', 'audio_version', 'email_hour', 'timezone'],
+            'cwmreadingplans_links'    => ['catid'],
+            'cwmreadingplans_progress' => ['passage_index'],
         ],
         'indexes' => [
-            'livingword_users'    => ['idx_action_token'],
-            'livingword_links'    => ['idx_catid'],
-            'livingword_progress' => [
+            'cwmreadingplans_users'    => ['idx_action_token'],
+            'cwmreadingplans_links'    => ['idx_catid'],
+            'cwmreadingplans_progress' => [
                 'idx_user_plan_day_passage' => [
                     'unique'  => true,
                     'columns' => ['user_id', 'plan_id', 'day', 'passage_index'],
@@ -163,17 +163,17 @@ const EXPECTATIONS = [
     // entry exists because the gate fails an update file that has none, and it
     // carries 5.7.2's expectations forward because they are cumulative.
     '5.8.2' => [
-        'tables'  => ['livingword_notes', 'livingword_tools'],
+        'tables'  => ['cwmreadingplans_notes', 'cwmreadingplans_tools'],
         'columns' => [
-            'livingword_groups'   => ['join_mode'],
-            'livingword_users'    => ['action_token', 'audio_version', 'email_hour', 'timezone'],
-            'livingword_links'    => ['catid'],
-            'livingword_progress' => ['passage_index'],
+            'cwmreadingplans_groups'   => ['join_mode'],
+            'cwmreadingplans_users'    => ['action_token', 'audio_version', 'email_hour', 'timezone'],
+            'cwmreadingplans_links'    => ['catid'],
+            'cwmreadingplans_progress' => ['passage_index'],
         ],
         'indexes' => [
-            'livingword_users'    => ['idx_action_token'],
-            'livingword_links'    => ['idx_catid'],
-            'livingword_progress' => [
+            'cwmreadingplans_users'    => ['idx_action_token'],
+            'cwmreadingplans_links'    => ['idx_catid'],
+            'cwmreadingplans_progress' => [
                 'idx_user_plan_day_passage' => [
                     'unique'  => true,
                     'columns' => ['user_id', 'plan_id', 'day', 'passage_index'],
@@ -189,15 +189,15 @@ const EXPECTATIONS = [
 
 /** Every table install.sql is expected to create, regardless of version. */
 const BASE_TABLES = [
-    'livingword_plans',
-    'livingword_plans_details',
-    'livingword_users',
-    'livingword_progress',
-    'livingword_links',
-    'livingword_tools',
-    'livingword_groups',
-    'livingword_group_members',
-    'livingword_notes',
+    'cwmreadingplans_plans',
+    'cwmreadingplans_plans_details',
+    'cwmreadingplans_users',
+    'cwmreadingplans_progress',
+    'cwmreadingplans_links',
+    'cwmreadingplans_tools',
+    'cwmreadingplans_groups',
+    'cwmreadingplans_group_members',
+    'cwmreadingplans_notes',
 ];
 
 $version = $argv[1] ?? null;

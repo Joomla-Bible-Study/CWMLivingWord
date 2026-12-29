@@ -1,10 +1,10 @@
-# CWM LivingWord
+# CWM Reading Plans
 
-LivingWord (`com_livingword`) is a Joomla 5/6 Bible reading plan component maintained by Christian Web Ministries (CWM). It guides readers through scripture on a daily schedule, tracks their progress, and supports group reading, accountability partners, and email delivery.
+CWM Reading Plans (`com_cwmreadingplans`) is a Joomla 5/6 Bible reading plan component maintained by Christian Web Ministries (CWM). It guides readers through scripture on a daily schedule, tracks their progress, and supports group reading, accountability partners, and email delivery.
 
 It is built for Joomla 5+ with namespaced MVC, PSR-4 autoloading, and PHP 8.3+ patterns.
 
-**License:** GPL-2.0-or-later | **Current version:** see [Releases](https://github.com/Joomla-Bible-Study/CWMLivingWord/releases) (`build/versions.json` in the repo)
+**License:** GPL-2.0-or-later | **Current version:** see [Releases](https://github.com/Joomla-Bible-Study/CWMReadingPlans/releases) (`build/versions.json` in the repo)
 
 ## Requirements
 
@@ -15,17 +15,17 @@ It is built for Joomla 5+ with namespaced MVC, PSR-4 autoloading, and PHP 8.3+ p
 
 ## What's in the Package
 
-Install `pkg_livingword-{version}.zip` through Joomla's Extension Manager. It contains:
+Install `pkg_cwmreadingplans-{version}.zip` through Joomla's Extension Manager. It contains:
 
 | Extension | Purpose |
 |-----------|---------|
-| `com_livingword` | The component: admin interface, frontend views, and the REST API |
-| `mod_livingword` | Today's reading in any module position |
-| `plg_task_livingword` | Scheduled emails: daily reading, weekly progress digest, accountability-partner digest |
-| `plg_webservices_livingword` | Registers the LivingWord REST API routes |
+| `com_cwmreadingplans` | The component: admin interface, frontend views, and the REST API |
+| `mod_cwmreadingplans` | Today's reading in any module position |
+| `plg_task_cwmreadingplans` | Scheduled emails: daily reading, weekly progress digest, accountability-partner digest |
+| `plg_webservices_cwmreadingplans` | Registers the CWM Reading Plans REST API routes |
 | `pkg_cwmscripture` (bundled) | The CWM Scripture library and its content, task and system plugins, which supply scripture text and audio |
 
-The scripture package is shared with [CWM Proclaim](https://github.com/Joomla-Bible-Study/Proclaim). The LivingWord installer installs it only when no equal or newer copy is present, and uninstalling LivingWord leaves it in place.
+The scripture package is shared with [CWM Proclaim](https://github.com/Joomla-Bible-Study/Proclaim). The CWM Reading Plans installer installs it only when no equal or newer copy is present, and uninstalling CWM Reading Plans leaves it in place.
 
 ## Features
 
@@ -43,28 +43,28 @@ The scripture package is shared with [CWM Proclaim](https://github.com/Joomla-Bi
 
 ## Scripture Text and Audio
 
-Scripture comes from the **CWM Scripture library** (`lib_cwmscripture`), which LivingWord treats as an optional dependency:
+Scripture comes from the **CWM Scripture library** (`lib_cwmscripture`), which CWM Reading Plans treats as an optional dependency:
 
 - **Text** comes from locally downloaded translations, GetBible.net, or API.Bible. **Audio** comes from Bible Brain.
-- Providers, API keys, GDPR mode and the translation manager are configured in the **Content - CWM Scripture** plugin (`plg_content_cwmscripture`), not in LivingWord.
+- Providers, API keys, GDPR mode and the translation manager are configured in the **Content - CWM Scripture** plugin (`plg_content_cwmscripture`), not in CWM Reading Plans.
 - The component option **Scripture Display Mode** chooses how a reading appears: *Inline*, *Toggle* (click to show), or *Reference Only*.
-- LivingWord does not send readers to external Bible websites. When scripture text is unavailable (the library is missing, the mode is Reference Only, or no provider answered), the reading is shown as its plain reference, for example "Genesis 1-3".
+- CWM Reading Plans does not send readers to external Bible websites. When scripture text is unavailable (the library is missing, the mode is Reference Only, or no provider answered), the reading is shown as its plain reference, for example "Genesis 1-3".
 
 ## Scheduled Tasks
 
-`plg_task_livingword` adds three task types to **System → Scheduled Tasks**:
+`plg_task_cwmreadingplans` adds three task types to **System → Scheduled Tasks**:
 
 | Task | What it sends | Suggested schedule |
 |------|---------------|--------------------|
-| LivingWord: Send Daily Reading Emails | Today's reading to every subscriber whose preferred hour has arrived in their timezone | **Every hour.** Each run mails only the readers whose hour it is. |
-| LivingWord: Send Weekly Progress Digest | Readings completed, streak and pace for each subscriber | Weekly |
-| LivingWord: Send Weekly Partner Progress Digest | Each accountability partner's progress | Weekly |
+| CWM Reading Plans: Send Daily Reading Emails | Today's reading to every subscriber whose preferred hour has arrived in their timezone | **Every hour.** Each run mails only the readers whose hour it is. |
+| CWM Reading Plans: Send Weekly Progress Digest | Readings completed, streak and pace for each subscriber | Weekly |
+| CWM Reading Plans: Send Weekly Partner Progress Digest | Each accountability partner's progress | Weekly |
 
 Emails use the branding set in the component's Email options (logo, organization name, brand color, footer).
 
 ## REST API
 
-`plg_webservices_livingword` registers routes under `/api/index.php/v1/livingword/`. Enabling the plugin turns the API on.
+`plg_webservices_cwmreadingplans` registers routes under `/api/index.php/v1/cwmreadingplans/`. Enabling the plugin turns the API on.
 
 | Resource | Methods | Access |
 |----------|---------|--------|
@@ -74,7 +74,7 @@ Emails use the branding set in the component's Email options (logo, organization
 
 ```bash
 curl -H "X-Joomla-Token: <your API token>" \
-     https://example.org/api/index.php/v1/livingword/plans
+     https://example.org/api/index.php/v1/cwmreadingplans/plans
 ```
 
 ## Frontend Views
@@ -92,14 +92,14 @@ Three landing pages are reached from links rather than menus: `cwminvite` (group
 
 ## Configuration
 
-Component options (**System → Global Configuration → LivingWord**):
+Component options (**System → Global Configuration → CWM Reading Plans**):
 
 | Group | Options |
 |-------|---------|
 | General | Global start date, default Bible version, default plan, plan template (list or calendar), enable email, print icon, scripture display mode, audio player, default audio version |
 | Email | Logo URL, organization name, brand color, custom footer message |
-| Menu | Show the LivingWord navigation menu on the frontend |
-| Permissions | Standard Joomla actions, plus frontend access to Home, Settings, Tools and Links, and group administration (`livingword.groups.admin`) |
+| Menu | Show the CWM Reading Plans navigation menu on the frontend |
+| Permissions | Standard Joomla actions, plus frontend access to Home, Settings, Tools and Links, and group administration (`cwmreadingplans.groups.admin`) |
 
 The module has one option, **Show Scripture Text**. When it is on, the module shows the day's scripture according to the component's display mode. When it is off, the module shows only the reading reference.
 
@@ -115,14 +115,14 @@ composer symlink     # symlink the repo into each configured Joomla site
 composer verify      # reconcile extension rows in #__extensions (--fix to repair)
 ```
 
-After the first `composer verify`, install `com_livingword` itself through **System → Install → Discover**.
+After the first `composer verify`, install `com_cwmreadingplans` itself through **System → Install → Discover**.
 
 | Command | Description |
 |---------|-------------|
 | `composer check` | Syntax lint, workflow lint, code style, and PHPUnit |
 | `composer test` | PHPUnit (unit + integration) |
 | `composer test:e2e` | Playwright end-to-end suite (`test:a11y`, `test:api` for subsets) |
-| `composer build` | Build `build/dist/pkg_livingword-{version}.zip` |
+| `composer build` | Build `build/dist/pkg_cwmreadingplans-{version}.zip` |
 | `composer release` | Full release pipeline (bump, build, tag, GitHub release, ARS publish) |
 
 The build, dev and release tooling comes from [cwm-build-tools](https://github.com/Joomla-Bible-Study/cwm-build-tools). See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and conventions, and [CLAUDE.md](CLAUDE.md) for the architecture in depth.
@@ -131,12 +131,12 @@ The build, dev and release tooling comes from [cwm-build-tools](https://github.c
 
 | Path | Contents | Namespace |
 |------|----------|-----------|
-| `admin/` | Administrator component | `CWM\Component\Livingword\Administrator\` |
-| `site/` | Frontend component | `CWM\Component\Livingword\Site\` |
-| `api/` | Web Services API controllers and views | `CWM\Component\Livingword\Api\` |
-| `mod_livingword/` | Daily reading module | `CWM\Module\Livingword\Site\` |
-| `plg_task_livingword/` | Scheduled email task plugin | `CWM\Plugin\Task\Livingword\` |
-| `plg_webservices_livingword/` | API route registration | `CWM\Plugin\WebServices\Livingword\` |
+| `admin/` | Administrator component | `CWM\Component\Cwmreadingplans\Administrator\` |
+| `site/` | Frontend component | `CWM\Component\Cwmreadingplans\Site\` |
+| `api/` | Web Services API controllers and views | `CWM\Component\Cwmreadingplans\Api\` |
+| `mod_cwmreadingplans/` | Daily reading module | `CWM\Module\Cwmreadingplans\Site\` |
+| `plg_task_cwmreadingplans/` | Scheduled email task plugin | `CWM\Plugin\Task\Cwmreadingplans\` |
+| `plg_webservices_cwmreadingplans/` | API route registration | `CWM\Plugin\WebServices\Cwmreadingplans\` |
 | `build/` | Package manifest and installer, build and test scripts, frontend sources (`build/media_source/`) | |
 | `tests/` | PHPUnit (`unit/`, `integration/`) and Playwright (`e2e/`) suites | |
 

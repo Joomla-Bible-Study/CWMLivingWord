@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        This template is specifically for church administrators running LivingWord for their congregation.
+        This template is specifically for church administrators running CWM Reading Plans for their congregation.
         Your real-world experience helps us build the right things.
   - type: textarea
     id: church-context

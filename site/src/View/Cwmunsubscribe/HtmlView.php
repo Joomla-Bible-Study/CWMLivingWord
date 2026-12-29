@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Site\View\Cwmunsubscribe;
+namespace CWM\Component\Cwmreadingplans\Site\View\Cwmunsubscribe;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -39,10 +39,10 @@ class HtmlView extends BaseHtmlView
     public function display($tpl = null): void
     {
         $app           = Factory::getApplication();
-        $this->success = (bool) $app->getUserState('com_livingword.unsubscribe.success', false);
+        $this->success = (bool) $app->getUserState('com_cwmreadingplans.unsubscribe.success', false);
 
         // Clear the state so refreshing doesn't re-show success
-        $app->setUserState('com_livingword.unsubscribe.success', null);
+        $app->setUserState('com_cwmreadingplans.unsubscribe.success', null);
 
         parent::display($tpl);
     }

@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Administrator\Model;
+namespace CWM\Component\Cwmreadingplans\Administrator\Model;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -105,7 +105,7 @@ class CwmtoolsModel extends ListModel
                 ]))
             )
         );
-        $query->from($db->quoteName('#__livingword_tools', 'a'));
+        $query->from($db->quoteName('#__cwmreadingplans_tools', 'a'));
 
         $query->select($db->quoteName('c.title', 'category_title'))
             ->join('LEFT', $db->quoteName('#__categories', 'c') . ' ON ' . $db->quoteName('c.id') . ' = ' . $db->quoteName('a.catid'));

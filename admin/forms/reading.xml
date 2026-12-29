@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<form addfieldprefix="CWM\Component\Livingword\Administrator\Field">
+<form addfieldprefix="CWM\Component\Cwmreadingplans\Administrator\Field">
     <fieldset>
         <field
             name="id"
@@ -9,18 +9,18 @@
         <field
             name="plan_id"
             type="PlanId"
-            label="COM_LIVINGWORD_PLAN"
-            description="COM_LIVINGWORD_READING_PLAN_DESC"
+            label="COM_CWMREADINGPLANS_PLAN"
+            description="COM_CWMREADINGPLANS_READING_PLAN_DESC"
             required="true"
         >
-            <option value="">COM_LIVINGWORD_SELECT_PLAN</option>
+            <option value="">COM_CWMREADINGPLANS_SELECT_PLAN</option>
         </field>
         <field
             name="reading"
             type="text"
-            label="COM_LIVINGWORD_READING"
-            description="COM_LIVINGWORD_READING_DESC"
-            hint="COM_LIVINGWORD_READING_HINT"
+            label="COM_CWMREADINGPLANS_READING"
+            description="COM_CWMREADINGPLANS_READING_DESC"
+            hint="COM_CWMREADINGPLANS_READING_HINT"
             required="true"
             size="80"
             maxlength="255"
@@ -28,17 +28,17 @@
         <field
             name="audio"
             type="url"
-            label="COM_LIVINGWORD_READING_AUDIO"
-            description="COM_LIVINGWORD_READING_AUDIO_OVERRIDE_DESC"
-            hint="COM_LIVINGWORD_READING_AUDIO_HINT"
+            label="COM_CWMREADINGPLANS_READING_AUDIO"
+            description="COM_CWMREADINGPLANS_READING_AUDIO_OVERRIDE_DESC"
+            hint="COM_CWMREADINGPLANS_READING_AUDIO_HINT"
             size="80"
             maxlength="255"
         />
         <field
             name="descrip"
             type="textarea"
-            label="COM_LIVINGWORD_READING_DESCRIPTION"
-            description="COM_LIVINGWORD_READING_DESCRIPTION_DESC"
+            label="COM_CWMREADINGPLANS_READING_DESCRIPTION"
+            description="COM_CWMREADINGPLANS_READING_DESCRIPTION_DESC"
             rows="3"
             cols="60"
         />

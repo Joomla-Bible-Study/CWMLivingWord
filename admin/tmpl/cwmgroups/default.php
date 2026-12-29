@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
@@ -16,18 +16,18 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Router\Route;
 
-/** @var \CWM\Component\Livingword\Administrator\View\Cwmgroups\HtmlView $this */
+/** @var \CWM\Component\Cwmreadingplans\Administrator\View\Cwmgroups\HtmlView $this */
 
 $listOrder  = $this->escape($this->state->get('list.ordering'));
 $listDirn   = $this->escape($this->state->get('list.direction'));
 $saveOrder   = $listOrder === 'a.ordering';
 
 if ($saveOrder && !empty($this->items)) {
-    $saveOrderingUrl = 'index.php?option=com_livingword&task=cwmgroups.saveOrderAjax&tmpl=component&' . \Joomla\CMS\Session\Session::getFormToken() . '=1';
+    $saveOrderingUrl = 'index.php?option=com_cwmreadingplans&task=cwmgroups.saveOrderAjax&tmpl=component&' . \Joomla\CMS\Session\Session::getFormToken() . '=1';
     HTMLHelper::_('draggablelist.draggable');
 }
 ?>
-<form action="<?php echo Route::_('index.php?option=com_livingword&view=cwmgroups'); ?>" method="post" name="adminForm" id="adminForm">
+<form action="<?php echo Route::_('index.php?option=com_cwmreadingplans&view=cwmgroups'); ?>" method="post" name="adminForm" id="adminForm">
     <div class="row">
         <div class="col-md-12">
             <div id="j-main-container" class="j-main-container">
@@ -39,7 +39,7 @@ if ($saveOrder && !empty($this->items)) {
                     </div>
                 <?php else : ?>
                     <table class="table itemList" id="groupList">
-                        <caption class="visually-hidden"><?php echo Text::_('COM_LIVINGWORD_MANAGE_GROUPS'); ?></caption>
+                        <caption class="visually-hidden"><?php echo Text::_('COM_CWMREADINGPLANS_MANAGE_GROUPS'); ?></caption>
                         <thead>
                             <tr>
                                 <td class="w-1 text-center">
@@ -52,16 +52,16 @@ if ($saveOrder && !empty($this->items)) {
                                     <?php echo HTMLHelper::_('searchtools.sort', 'JSTATUS', 'a.published', $listDirn, $listOrder); ?>
                                 </th>
                                 <th scope="col">
-                                    <?php echo HTMLHelper::_('searchtools.sort', 'COM_LIVINGWORD_GROUP_NAME', 'a.name', $listDirn, $listOrder); ?>
+                                    <?php echo HTMLHelper::_('searchtools.sort', 'COM_CWMREADINGPLANS_GROUP_NAME', 'a.name', $listDirn, $listOrder); ?>
                                 </th>
                                 <th scope="col" class="d-none d-md-table-cell">
-                                    <?php echo Text::_('COM_LIVINGWORD_GROUP_PLAN'); ?>
+                                    <?php echo Text::_('COM_CWMREADINGPLANS_GROUP_PLAN'); ?>
                                 </th>
                                 <th scope="col" class="w-5 text-center">
-                                    <?php echo Text::_('COM_LIVINGWORD_GROUP_MEMBERS'); ?>
+                                    <?php echo Text::_('COM_CWMREADINGPLANS_GROUP_MEMBERS'); ?>
                                 </th>
                                 <th scope="col" class="w-10 d-none d-md-table-cell">
-                                    <?php echo Text::_('COM_LIVINGWORD_GROUP_START_DATE'); ?>
+                                    <?php echo Text::_('COM_CWMREADINGPLANS_GROUP_START_DATE'); ?>
                                 </th>
                                 <th scope="col" class="w-5 text-center">
                                     <?php echo HTMLHelper::_('searchtools.sort', 'JGRID_HEADING_ID', 'a.id', $listDirn, $listOrder); ?>
@@ -90,7 +90,7 @@ if ($saveOrder && !empty($this->items)) {
                                         <?php echo HTMLHelper::_('jgrid.published', $item->published, $i, 'cwmgroups.', true, 'cb'); ?>
                                     </td>
                                     <td>
-                                        <a href="<?php echo Route::_('index.php?option=com_livingword&task=cwmgroup.edit&id=' . (int) $item->id); ?>">
+                                        <a href="<?php echo Route::_('index.php?option=com_cwmreadingplans&task=cwmgroup.edit&id=' . (int) $item->id); ?>">
                                             <?php echo $this->escape($item->name); ?>
                                         </a>
                                     </td>

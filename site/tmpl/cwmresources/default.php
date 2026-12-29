@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
@@ -13,20 +13,20 @@
 
 use Joomla\CMS\Language\Text;
 
-/** @var \CWM\Component\Livingword\Site\View\Cwmresources\HtmlView $this */
+/** @var \CWM\Component\Cwmreadingplans\Site\View\Cwmresources\HtmlView $this */
 
 $this->getDocument()->getWebAssetManager()
-    ->registerAndUseStyle('com_livingword.main', 'media/com_livingword/css/livingword.css');
+    ->registerAndUseStyle('com_cwmreadingplans.main', 'media/com_cwmreadingplans/css/cwmreadingplans.css');
 ?>
-<div class="com-livingword-resources">
+<div class="com-cwmreadingplans-resources">
     <?php echo $this->menu; ?>
 
-    <div class="livingword-plan-header">
-        <h2><?php echo Text::_('COM_LIVINGWORD_RESOURCES'); ?></h2>
+    <div class="cwmreadingplans-plan-header">
+        <h2><?php echo Text::_('COM_CWMREADINGPLANS_RESOURCES'); ?></h2>
     </div>
 
     <?php if (empty($this->resources)) : ?>
-        <div class="alert alert-info"><?php echo Text::_('COM_LIVINGWORD_NO_RESOURCES'); ?></div>
+        <div class="alert alert-info"><?php echo Text::_('COM_CWMREADINGPLANS_NO_RESOURCES'); ?></div>
     <?php else : ?>
         <?php foreach ($this->resources as $category => $links) : ?>
             <h3 class="mt-4 mb-3">
@@ -38,14 +38,14 @@ $this->getDocument()->getWebAssetManager()
                     <div class="col">
                         <a href="<?php echo $this->escape($link->url); ?>"
                            <?php echo $link->target == 2 ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>
-                           class="card h-100 text-decoration-none livingword-resource-card">
+                           class="card h-100 text-decoration-none cwmreadingplans-resource-card">
                             <div class="card-body d-flex align-items-center gap-3">
                                 <span class="icon-link fa-lg text-primary flex-shrink-0" aria-hidden="true"></span>
                                 <div>
                                     <h5 class="card-title mb-0"><?php echo $this->escape($link->name); ?></h5>
                                     <small class="text-muted"><?php echo $this->escape(parse_url($link->url, PHP_URL_HOST)); ?></small>
                                     <?php if (!empty($link->tags)) : ?>
-                                        <div class="livingword-resource-tags mt-1">
+                                        <div class="cwmreadingplans-resource-tags mt-1">
                                             <?php foreach ($link->tags as $tag) : ?>
                                                 <span class="badge bg-light text-dark border me-1"><?php echo $this->escape($tag->title); ?></span>
                                             <?php endforeach; ?>

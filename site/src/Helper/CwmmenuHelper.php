@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Site\Helper;
+namespace CWM\Component\Cwmreadingplans\Site\Helper;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -38,7 +38,7 @@ class CwmmenuHelper
      */
     public static function buildMenu(?int $activeItemId = null): string
     {
-        $params   = ComponentHelper::getParams('com_livingword');
+        $params   = ComponentHelper::getParams('com_cwmreadingplans');
         $showMenu = (int) $params->get('config_show_menu', 1);
 
         if (!$showMenu) {
@@ -50,42 +50,42 @@ class CwmmenuHelper
 
         $links = [];
 
-        if ($user->authorise('livingword.home', 'com_livingword')) {
+        if ($user->authorise('cwmreadingplans.home', 'com_cwmreadingplans')) {
             $links[] = [
-                'url'  => Route::_('index.php?option=com_livingword&view=cwmhome&Itemid=' . $itemId),
-                'text' => Text::_('COM_LIVINGWORD_HOME'),
+                'url'  => Route::_('index.php?option=com_cwmreadingplans&view=cwmhome&Itemid=' . $itemId),
+                'text' => Text::_('COM_CWMREADINGPLANS_HOME'),
                 'view' => 'cwmhome',
             ];
         }
 
-        if ($user->authorise('livingword.links', 'com_livingword')) {
+        if ($user->authorise('cwmreadingplans.links', 'com_cwmreadingplans')) {
             $links[] = [
-                'url'  => Route::_('index.php?option=com_livingword&view=cwmresources&Itemid=' . $itemId),
-                'text' => Text::_('COM_LIVINGWORD_RESOURCES'),
+                'url'  => Route::_('index.php?option=com_cwmreadingplans&view=cwmresources&Itemid=' . $itemId),
+                'text' => Text::_('COM_CWMREADINGPLANS_RESOURCES'),
                 'view' => 'cwmresources',
             ];
         }
 
-        if ($user->authorise('livingword.settings', 'com_livingword')) {
+        if ($user->authorise('cwmreadingplans.settings', 'com_cwmreadingplans')) {
             $links[] = [
-                'url'  => Route::_('index.php?option=com_livingword&view=cwmsettings&Itemid=' . $itemId),
-                'text' => Text::_('COM_LIVINGWORD_SETTINGS'),
+                'url'  => Route::_('index.php?option=com_cwmreadingplans&view=cwmsettings&Itemid=' . $itemId),
+                'text' => Text::_('COM_CWMREADINGPLANS_SETTINGS'),
                 'view' => 'cwmsettings',
             ];
         }
 
-        if ($user->authorise('livingword.tools', 'com_livingword')) {
+        if ($user->authorise('cwmreadingplans.tools', 'com_cwmreadingplans')) {
             $links[] = [
-                'url'  => Route::_('index.php?option=com_livingword&view=cwmtools&Itemid=' . $itemId),
-                'text' => Text::_('COM_LIVINGWORD_TOOLS'),
+                'url'  => Route::_('index.php?option=com_cwmreadingplans&view=cwmtools&Itemid=' . $itemId),
+                'text' => Text::_('COM_CWMREADINGPLANS_TOOLS'),
                 'view' => 'cwmtools',
             ];
         }
 
         if ($user->id) {
             $links[] = [
-                'url'  => Route::_('index.php?option=com_livingword&view=cwmgroups&Itemid=' . $itemId),
-                'text' => Text::_('COM_LIVINGWORD_GROUPS'),
+                'url'  => Route::_('index.php?option=com_cwmreadingplans&view=cwmgroups&Itemid=' . $itemId),
+                'text' => Text::_('COM_CWMREADINGPLANS_GROUPS'),
                 'view' => 'cwmgroups',
             ];
         }
@@ -96,7 +96,7 @@ class CwmmenuHelper
 
         $currentView = Factory::getApplication()->getInput()->getCmd('view', 'cwmhome');
 
-        $html = '<nav class="livingword-menu"><ul class="nav nav-pills">';
+        $html = '<nav class="cwmreadingplans-menu"><ul class="nav nav-pills">';
 
         foreach ($links as $link) {
             $isActive = ($link['view'] === $currentView)
@@ -126,12 +126,12 @@ class CwmmenuHelper
         $menu = $app->getMenu();
         $item = $menu->getActive();
 
-        if ($item && $item->component === 'com_livingword') {
+        if ($item && $item->component === 'com_cwmreadingplans') {
             return (int) $item->id;
         }
 
-        // Find any menu item for com_livingword
-        $items = $menu->getItems('component', 'com_livingword');
+        // Find any menu item for com_cwmreadingplans
+        $items = $menu->getItems('component', 'com_cwmreadingplans');
 
         if (!empty($items)) {
             return (int) $items[0]->id;

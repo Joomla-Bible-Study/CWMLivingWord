@@ -30,7 +30,7 @@
 # "UPGRADE TEST PASSED — 5.7.2 -> 5.7.2". After a pre-release it also lags the
 # manifests, because only a stable release moves it.
 #
-# @package  Livingword.Build
+# @package  Cwmreadingplans.Build
 # @since    __DEPLOY_VERSION__
 
 # The variables below are set for the scripts that source this file, and the

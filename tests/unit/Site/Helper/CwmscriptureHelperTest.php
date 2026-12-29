@@ -1,14 +1,14 @@
 <?php
 
 /**
- * @package    Livingword.Tests
+ * @package    Cwmreadingplans.Tests
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Tests\Site\Helper;
+namespace CWM\Component\Cwmreadingplans\Tests\Site\Helper;
 
-use CWM\Component\Livingword\Site\Helper\CwmscriptureHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmscriptureHelper;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -32,11 +32,11 @@ class CwmscriptureHelperTest extends TestCase
 
     public function testBuildReadingReferenceIsNotALink(): void
     {
-        // LivingWord links to no external Bible site: a reference is text,
+        // CWM Reading Plans links to no external Bible site: a reference is text,
         // never a link, whatever the version.
         $html = CwmscriptureHelper::buildReadingReference('Psalm 23', 'niv');
 
-        $this->assertStringStartsWith('<span class="livingword-reading-ref"', $html);
+        $this->assertStringStartsWith('<span class="cwmreadingplans-reading-ref"', $html);
         $this->assertStringNotContainsString('<a ', $html);
         $this->assertStringNotContainsString('href=', $html);
         $this->assertStringNotContainsString('target=', $html);

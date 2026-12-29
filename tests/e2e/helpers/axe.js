@@ -11,7 +11,7 @@
  *     experimental rules; those are worth reading but failing a release on
  *     them would be failing on opinion rather than on the standard.
  *
- *   - Only LivingWord's own markup is scanned where a page selector allows it.
+ *   - Only CWM Reading Plans's own markup is scanned where a page selector allows it.
  *     A Joomla site's template, other extensions and third-party modules share
  *     the page, and we can neither fix nor be judged on their markup.
  *
@@ -30,7 +30,7 @@
  *   3.3.7  Redundant Entry           re-asking for what the user already gave
  *   3.3.8  Accessible Authentication no cognitive-function test to log in
  *
- * One bears directly on LivingWord: the drag-handle ordering on the resource
+ * One bears directly on CWM Reading Plans: the drag-handle ordering on the resource
  * links list engages 2.5.7, and nothing below covers it. Joomla core provides
  * the handle, but the decision to enable ordering is ours, so a keyboard
  * alternative has to exist and be checked by hand.

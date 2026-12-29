@@ -2,7 +2,7 @@
 <?php
 
 /**
- * LivingWord — seed reader scenarios into a development or test install.
+ * CWM Reading Plans — seed reader scenarios into a development or test install.
  *
  * The install SQL seeds the *catalog* — plans, their days, and the resource
  * links. Nothing seeds *state*, so every reader on a fresh install is day 1
@@ -363,7 +363,7 @@ function parseArgs(array $argv): array
 function usage(): void
 {
     echo <<<TXT
-    Seed LivingWord reader scenarios into a development or test install.
+    Seed CWM Reading Plans reader scenarios into a development or test install.
 
       --install=<id>   Install id from build.properties (e.g. j6-dev, j6-test).
                        Defaults to the only install when there is just one.
@@ -531,7 +531,7 @@ function shellJoomla(string $sitePath, array $args): string
  */
 function resolvePlans(\PDO $pdo, string $prefix): array
 {
-    $rows = $pdo->query("SELECT alias, id FROM `{$prefix}livingword_plans`")->fetchAll(\PDO::FETCH_KEY_PAIR);
+    $rows = $pdo->query("SELECT alias, id FROM `{$prefix}cwmreadingplans_plans`")->fetchAll(\PDO::FETCH_KEY_PAIR);
 
     if (!$rows) {
         throw new \RuntimeException('No plans found — the component install SQL has not run on this site.');
@@ -547,7 +547,7 @@ function resolvePlans(\PDO $pdo, string $prefix): array
  */
 function planDays(\PDO $pdo, string $prefix, int $planId): int
 {
-    $stmt = $pdo->prepare("SELECT COUNT(*) FROM `{$prefix}livingword_plans_details` WHERE plan_id = ?");
+    $stmt = $pdo->prepare("SELECT COUNT(*) FROM `{$prefix}cwmreadingplans_plans_details` WHERE plan_id = ?");
     $stmt->execute([$planId]);
 
     return (int) $stmt->fetchColumn();
@@ -587,7 +587,7 @@ function seedReaders(\PDO $pdo, string $prefix, array $userIds, array $planIds):
             ? null
             : (new \DateTimeImmutable('today'))->modify($streak['last'])->format('Y-m-d');
 
-        $sql = "INSERT INTO `{$prefix}livingword_users`
+        $sql = "INSERT INTO `{$prefix}cwmreadingplans_users`
                     (user_id, plan_id, bible_version, audio_version, email,
                      unsubscribe_token, action_token, plan_view, start_date, date_offset,
                      streak_current, streak_best, streak_last_date, email_hour, timezone,
@@ -646,7 +646,7 @@ function seedReaders(\PDO $pdo, string $prefix, array $userIds, array $planIds):
         );
 
         if ($narrowKey) {
-            echo "    This install still has the pre-#7 unique key on livingword_progress\n"
+            echo "    This install still has the pre-#7 unique key on cwmreadingplans_progress\n"
                . "    (user_id, plan_id, day) with no passage_index, so it can hold only one\n"
                . "    passage per day. install.mysql.utf8.sql widened that key when per-passage\n"
                . "    completion landed, but no update SQL was ever written, so upgraded sites\n"
@@ -666,7 +666,7 @@ function seedReaders(\PDO $pdo, string $prefix, array $userIds, array $planIds):
  */
 function seedProgress(\PDO $pdo, string $prefix, int $userId, int $planId, int $through): int
 {
-    $pdo->prepare("DELETE FROM `{$prefix}livingword_progress` WHERE user_id = ? AND plan_id = ?")
+    $pdo->prepare("DELETE FROM `{$prefix}cwmreadingplans_progress` WHERE user_id = ? AND plan_id = ?")
         ->execute([$userId, $planId]);
 
     if ($through < 1) {
@@ -674,7 +674,7 @@ function seedProgress(\PDO $pdo, string $prefix, int $userId, int $planId, int $
     }
 
     $readings = $pdo->prepare(
-        "SELECT reading FROM `{$prefix}livingword_plans_details`
+        "SELECT reading FROM `{$prefix}cwmreadingplans_plans_details`
           WHERE plan_id = ? ORDER BY ordering ASC, id ASC LIMIT ?"
     );
     $readings->bindValue(1, $planId, \PDO::PARAM_INT);
@@ -686,7 +686,7 @@ function seedProgress(\PDO $pdo, string $prefix, int $userId, int $planId, int $
     // passage per day. Dropped rows are counted and reported by the caller —
     // silently degrading is how the application itself hides this drift.
     $insert = $pdo->prepare(
-        "INSERT IGNORE INTO `{$prefix}livingword_progress` (user_id, plan_id, day, passage_index, completed_at)
+        "INSERT IGNORE INTO `{$prefix}cwmreadingplans_progress` (user_id, plan_id, day, passage_index, completed_at)
          VALUES (?, ?, ?, ?, ?)"
     );
 
@@ -729,7 +729,7 @@ function seedProgress(\PDO $pdo, string $prefix, int $userId, int $planId, int $
  */
 function hasNarrowProgressKey(\PDO $pdo, string $prefix): bool
 {
-    $rows = $pdo->query("SHOW INDEX FROM `{$prefix}livingword_progress`")->fetchAll(\PDO::FETCH_ASSOC);
+    $rows = $pdo->query("SHOW INDEX FROM `{$prefix}cwmreadingplans_progress`")->fetchAll(\PDO::FETCH_ASSOC);
 
     $unique = [];
 
@@ -760,7 +760,7 @@ function seedPartners(\PDO $pdo, string $prefix, array $userIds): void
     $dangling = ((int) $pdo->query("SELECT COALESCE(MAX(id), 0) FROM `{$prefix}users`")->fetchColumn()) + 5000;
 
     $set = $pdo->prepare(
-        "UPDATE `{$prefix}livingword_users` SET accountability_partner_id = ?, share_progress = ? WHERE user_id = ?"
+        "UPDATE `{$prefix}cwmreadingplans_users` SET accountability_partner_id = ?, share_progress = ? WHERE user_id = ?"
     );
 
     foreach (PARTNERS as [$fromName, $toName, $kind]) {
@@ -805,7 +805,7 @@ function seedGroups(\PDO $pdo, string $prefix, array $userIds, array $planIds): 
         $startDate = (new \DateTimeImmutable('today'))->modify('-14 days')->format('Y-m-d');
 
         $pdo->prepare(
-            "INSERT INTO `{$prefix}livingword_groups`
+            "INSERT INTO `{$prefix}cwmreadingplans_groups`
                  (name, description, plan_id, start_date, invite_token, join_mode, created_by, published)
              VALUES (?, ?, ?, ?, ?, ?, ?, 1)
              ON DUPLICATE KEY UPDATE
@@ -814,14 +814,14 @@ function seedGroups(\PDO $pdo, string $prefix, array $userIds, array $planIds): 
                  published = 1"
         )->execute([$group['name'], $group['note'], $planId, $startDate, $token, $group['join_mode'], $leader]);
 
-        $idStmt = $pdo->prepare("SELECT id FROM `{$prefix}livingword_groups` WHERE invite_token = ?");
+        $idStmt = $pdo->prepare("SELECT id FROM `{$prefix}cwmreadingplans_groups` WHERE invite_token = ?");
         $idStmt->execute([$token]);
         $groupId = (int) $idStmt->fetchColumn();
 
-        $pdo->prepare("DELETE FROM `{$prefix}livingword_group_members` WHERE group_id = ?")->execute([$groupId]);
+        $pdo->prepare("DELETE FROM `{$prefix}cwmreadingplans_group_members` WHERE group_id = ?")->execute([$groupId]);
 
         $add = $pdo->prepare(
-            "INSERT INTO `{$prefix}livingword_group_members` (group_id, user_id, role, joined_at) VALUES (?, ?, ?, ?)"
+            "INSERT INTO `{$prefix}cwmreadingplans_group_members` (group_id, user_id, role, joined_at) VALUES (?, ?, ?, ?)"
         );
 
         $add->execute([$groupId, $leader, 'leader', $startDate . ' 09:00:00']);
@@ -864,10 +864,10 @@ function seedNotes(\PDO $pdo, string $prefix, array $userIds, array $planIds): v
 
         $planId = $planIds[$reader['plan']];
 
-        $pdo->prepare("DELETE FROM `{$prefix}livingword_notes` WHERE user_id = ?")->execute([$userId]);
+        $pdo->prepare("DELETE FROM `{$prefix}cwmreadingplans_notes` WHERE user_id = ?")->execute([$userId]);
 
         $insert = $pdo->prepare(
-            "INSERT INTO `{$prefix}livingword_notes` (user_id, plan_id, day, note_text) VALUES (?, ?, ?, ?)"
+            "INSERT INTO `{$prefix}cwmreadingplans_notes` (user_id, plan_id, day, note_text) VALUES (?, ?, ?, ?)"
         );
 
         foreach ($days as $day) {
@@ -926,26 +926,26 @@ function resetSeed(\PDO $pdo, string $prefix, InstallConfig $install): void
 
         foreach (['progress', 'notes', 'group_members', 'users'] as $table) {
             $column = $table === 'group_members' || $table === 'users' ? 'user_id' : 'user_id';
-            $pdo->prepare("DELETE FROM `{$prefix}livingword_{$table}` WHERE {$column} IN ({$idIn})")->execute($ids);
+            $pdo->prepare("DELETE FROM `{$prefix}cwmreadingplans_{$table}` WHERE {$column} IN ({$idIn})")->execute($ids);
         }
 
         // Clear any pointer left dangling at a reader that is about to vanish.
         $pdo->prepare(
-            "UPDATE `{$prefix}livingword_users` SET accountability_partner_id = NULL
+            "UPDATE `{$prefix}cwmreadingplans_users` SET accountability_partner_id = NULL
               WHERE accountability_partner_id IN ({$idIn})"
         )->execute($ids);
     }
 
     $tokens  = array_map('groupToken', GROUP_KEYS);
     $tokenIn = implode(',', array_fill(0, \count($tokens), '?'));
-    $groups  = $pdo->prepare("SELECT id FROM `{$prefix}livingword_groups` WHERE invite_token IN ({$tokenIn})");
+    $groups  = $pdo->prepare("SELECT id FROM `{$prefix}cwmreadingplans_groups` WHERE invite_token IN ({$tokenIn})");
     $groups->execute($tokens);
     $groupIds = $groups->fetchAll(\PDO::FETCH_COLUMN);
 
     if ($groupIds) {
         $gIn = implode(',', array_fill(0, \count($groupIds), '?'));
-        $pdo->prepare("DELETE FROM `{$prefix}livingword_group_members` WHERE group_id IN ({$gIn})")->execute($groupIds);
-        $pdo->prepare("DELETE FROM `{$prefix}livingword_groups` WHERE id IN ({$gIn})")->execute($groupIds);
+        $pdo->prepare("DELETE FROM `{$prefix}cwmreadingplans_group_members` WHERE group_id IN ({$gIn})")->execute($groupIds);
+        $pdo->prepare("DELETE FROM `{$prefix}cwmreadingplans_groups` WHERE id IN ({$gIn})")->execute($groupIds);
         printf("  %d group(s) removed\n", \count($groupIds));
     }
 

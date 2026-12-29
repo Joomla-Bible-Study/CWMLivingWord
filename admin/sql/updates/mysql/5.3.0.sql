@@ -13,8 +13,8 @@
 -- reaches them -- this file is below their stamp and never runs. Both exist
 -- because they answer different questions: this one keeps the file safe if it
 -- ever does run, 5.7.2 fixes the sites it cannot reach.
-ALTER TABLE `#__livingword_users`
+ALTER TABLE `#__cwmreadingplans_users`
   ADD COLUMN `action_token` varchar(64) DEFAULT NULL COMMENT 'Token for email-based reading completion' AFTER `unsubscribe_token` /** CAN FAIL **/;
 
-ALTER TABLE `#__livingword_users`
+ALTER TABLE `#__cwmreadingplans_users`
   ADD KEY `idx_action_token` (`action_token`) /** CAN FAIL **/;

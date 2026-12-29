@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package    Livingword
+ * @package    Cwmreadingplans
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
@@ -21,11 +21,11 @@ use Joomla\Component\Categories\Administrator\Table\CategoryTable;
 use Joomla\Database\DatabaseInterface;
 
 /**
- * Script file of com_livingword component
+ * Script file of com_cwmreadingplans component
  *
  * @since  5.0.0
  */
-class Com_livingwordInstallerScript
+class Com_cwmreadingplansInstallerScript
 {
     /**
      * Minimum PHP version required.
@@ -54,9 +54,9 @@ class Com_livingwordInstallerScript
      * @since  5.8.2
      */
     private const array OBSOLETE_NORWEGIAN_FILES = [
-        'administrator/language/no-NO/com_livingword.ini',
-        'administrator/language/no-NO/com_livingword.sys.ini',
-        'language/no-NO/com_livingword.ini',
+        'administrator/language/no-NO/com_cwmreadingplans.ini',
+        'administrator/language/no-NO/com_cwmreadingplans.sys.ini',
+        'language/no-NO/com_cwmreadingplans.ini',
     ];
 
     /**
@@ -66,8 +66,8 @@ class Com_livingwordInstallerScript
      * @since  5.8.2
      */
     private const array OBSOLETE_NORWEGIAN_FOLDERS = [
-        'modules/mod_livingword/language/no-NO',
-        'plugins/task/livingword/language/no-NO',
+        'modules/mod_cwmreadingplans/language/no-NO',
+        'plugins/task/cwmreadingplans/language/no-NO',
     ];
 
     /**
@@ -82,9 +82,9 @@ class Com_livingwordInstallerScript
      * @since  5.8.2
      */
     private const array LEGACY_TABLES = [
-        '#__livingword_plans'         => 'title',
-        '#__livingword_plans_details' => 'plan_id',
-        '#__livingword_links'         => 'catid',
+        '#__cwmreadingplans_plans'         => 'title',
+        '#__cwmreadingplans_plans_details' => 'plan_id',
+        '#__cwmreadingplans_links'         => 'catid',
     ];
 
     /**
@@ -145,7 +145,7 @@ class Com_livingwordInstallerScript
     {
         if (version_compare(PHP_VERSION, $this->minimumPhp, '<')) {
             Factory::getApplication()->enqueueMessage(
-                Text::sprintf('COM_LIVINGWORD requires PHP %s or later. You are running PHP %s.', $this->minimumPhp, PHP_VERSION),
+                Text::sprintf('COM_CWMREADINGPLANS requires PHP %s or later. You are running PHP %s.', $this->minimumPhp, PHP_VERSION),
                 'error'
             );
 
@@ -154,7 +154,7 @@ class Com_livingwordInstallerScript
 
         if (version_compare(JVERSION, $this->minimumJoomla, '<')) {
             Factory::getApplication()->enqueueMessage(
-                Text::sprintf('COM_LIVINGWORD requires Joomla %s or later.', $this->minimumJoomla),
+                Text::sprintf('COM_CWMREADINGPLANS requires Joomla %s or later.', $this->minimumJoomla),
                 'error'
             );
 
@@ -168,8 +168,8 @@ class Com_livingwordInstallerScript
                 $legacy = self::legacyTables($this->tableColumns(array_keys(self::LEGACY_TABLES)));
 
                 // Its subscribers table is reported with the rest.
-                if ($legacy !== [] && $this->tableColumns(['#__livingword'])['#__livingword'] !== null) {
-                    $legacy[] = '#__livingword';
+                if ($legacy !== [] && $this->tableColumns(['#__cwmreadingplans'])['#__cwmreadingplans'] !== null) {
+                    $legacy[] = '#__cwmreadingplans';
                 }
             } catch (\Throwable) {
                 // A check that can't read the schema doesn't stop the install.
@@ -264,7 +264,7 @@ class Com_livingwordInstallerScript
 
         if ($route === 'install') {
             // Seed a menu type + items so users just need to create an
-            // mod_menu module and point it at "livingword-menu" to expose
+            // mod_menu module and point it at "cwmreadingplans-menu" to expose
             // the component to the front end.
             $this->seedMenu();
 
@@ -277,11 +277,11 @@ class Com_livingwordInstallerScript
             $this->ensureProgressPassageKey();
 
             // Tell lib_cwmscripture this component depends on it, so removing
-            // the library is refused while Living Word is installed.
+            // the library is refused while CWM Reading Plans is installed.
             $this->registerScriptureConsumer();
 
             Factory::getApplication()->enqueueMessage(
-                sprintf('CWM LivingWord %s has been installed successfully.', $version),
+                sprintf('CWM Reading Plans %s has been installed successfully.', $version),
                 'message'
             );
         }
@@ -310,7 +310,7 @@ class Com_livingwordInstallerScript
             self::removeObsoleteNorwegianFiles(JPATH_ROOT);
 
             Factory::getApplication()->enqueueMessage(
-                sprintf('CWM LivingWord has been updated to version %s.', $version),
+                sprintf('CWM Reading Plans has been updated to version %s.', $version),
                 'message'
             );
         }
@@ -321,7 +321,7 @@ class Com_livingwordInstallerScript
     /**
      * Remove the Norwegian copies that releases before 5.8.2 left under no-NO.
      *
-     * Only Living Word's own files and folders go. Joomla's no-NO language
+     * Only CWM Reading Plans's own files and folders go. Joomla's no-NO language
      * folders stay, since another extension may still use them. A file that
      * can't be removed is left alone: the update must not fail over it.
      *
@@ -363,13 +363,13 @@ class Com_livingwordInstallerScript
     }
 
     /**
-     * Register com_livingword as a consumer of lib_cwmscripture.
+     * Register com_cwmreadingplans as a consumer of lib_cwmscripture.
      *
      * The library gates two destructive operations on "who still depends on
      * me": its own uninstall, and dropping the shared `#__bsms_*` tables, which
      * hold every locally downloaded translation. Joomla tracks no library
      * dependencies, so the only extensions the library can see are the ones in
-     * its `FIRST_PARTY` list or in this registry. com_livingword is currently in
+     * its `FIRST_PARTY` list or in this registry. com_cwmreadingplans is currently in
      * that hardcoded list; registering means we no longer depend on staying
      * there.
      *
@@ -398,7 +398,7 @@ class Com_livingwordInstallerScript
     private function registerScriptureConsumer(): void
     {
         if (is_file($consumer = JPATH_LIBRARIES . '/cwmscripture/src/consumer.php')) {
-            (require $consumer)->register('com_livingword', 'component', name: 'Living Word (com_livingword)');
+            (require $consumer)->register('com_cwmreadingplans', 'component', name: 'CWM Reading Plans (com_cwmreadingplans)');
         }
     }
 
@@ -417,12 +417,12 @@ class Com_livingwordInstallerScript
     private function unregisterScriptureConsumer(): void
     {
         if (is_file($consumer = JPATH_LIBRARIES . '/cwmscripture/src/consumer.php')) {
-            (require $consumer)->unregister('com_livingword', 'component');
+            (require $consumer)->unregister('com_cwmreadingplans', 'component');
         }
     }
 
     /**
-     * Ensure #__livingword_users carries the three preference columns.
+     * Ensure #__cwmreadingplans_users carries the three preference columns.
      *
      * audio_version, email_hour and timezone are in install.mysql.utf8.sql and
      * in no update file, so a site created before they were added never got
@@ -457,7 +457,7 @@ class Com_livingwordInstallerScript
 
         try {
             $db    = Factory::getContainer()->get(DatabaseInterface::class);
-            $table = $db->replacePrefix('#__livingword_users');
+            $table = $db->replacePrefix('#__cwmreadingplans_users');
 
             foreach ($columns as $column => $definition) {
                 $query = $db->getQuery(true)
@@ -479,7 +479,7 @@ class Com_livingwordInstallerScript
                 )->execute();
 
                 Factory::getApplication()->enqueueMessage(
-                    sprintf('CWM LivingWord: added the missing %s column to #__livingword_users.', $column),
+                    sprintf('CWM Reading Plans: added the missing %s column to #__cwmreadingplans_users.', $column),
                     'message'
                 );
             }
@@ -487,14 +487,14 @@ class Com_livingwordInstallerScript
             // Say so rather than fail the install: a missing column costs three
             // preferences, and aborting the update would cost everything.
             Factory::getApplication()->enqueueMessage(
-                'CWM LivingWord: could not repair the preference columns — ' . $e->getMessage(),
+                'CWM Reading Plans: could not repair the preference columns — ' . $e->getMessage(),
                 'warning'
             );
         }
     }
 
     /**
-     * Ensure #__livingword_progress can hold one row per passage, not per day.
+     * Ensure #__cwmreadingplans_progress can hold one row per passage, not per day.
      *
      * Per-passage completion (#7) added `passage_index` and widened the unique
      * key to cover it — in install.mysql.utf8.sql only. No update file was ever
@@ -530,7 +530,7 @@ class Com_livingwordInstallerScript
 
         try {
             $db    = Factory::getContainer()->get(DatabaseInterface::class);
-            $table = $db->replacePrefix('#__livingword_progress');
+            $table = $db->replacePrefix('#__cwmreadingplans_progress');
 
             $columnExists = $db->setQuery(
                 $db->getQuery(true)
@@ -637,7 +637,7 @@ class Com_livingwordInstallerScript
                 // is whichever the reader ticked first — so the missing rows
                 // cannot be backfilled without inventing progress.
                 Factory::getApplication()->enqueueMessage(
-                    'CWM LivingWord: repaired the reading-progress unique key, which had been limiting'
+                    'CWM Reading Plans: repaired the reading-progress unique key, which had been limiting'
                     . ' this site to one passage per day. Days completed before now may still show as'
                     . ' partially read — re-ticking their passages records them properly.',
                     'message'
@@ -647,14 +647,14 @@ class Com_livingwordInstallerScript
             // Say so rather than fail the update: the site keeps working, and
             // the reader loses per-passage ticks, not the component.
             Factory::getApplication()->enqueueMessage(
-                'CWM LivingWord: could not repair the reading-progress unique key — ' . $e->getMessage(),
+                'CWM Reading Plans: could not repair the reading-progress unique key — ' . $e->getMessage(),
                 'warning'
             );
         }
     }
 
     /**
-     * Ensure #__livingword_users carries the idx_action_token index.
+     * Ensure #__cwmreadingplans_users carries the idx_action_token index.
      *
      * install.mysql.utf8.sql created the action_token column without its index
      * while 5.3.0.sql added both, so any site installed fresh from the shipped
@@ -678,7 +678,7 @@ class Com_livingwordInstallerScript
     {
         try {
             $db    = Factory::getContainer()->get(DatabaseInterface::class);
-            $table = $db->replacePrefix('#__livingword_users');
+            $table = $db->replacePrefix('#__cwmreadingplans_users');
 
             $query = $db->getQuery(true)
                 ->select('COUNT(*)')
@@ -700,14 +700,14 @@ class Com_livingwordInstallerScript
             // A missing index costs performance, never correctness. Failing the
             // install over it would be the worse outcome.
             Factory::getApplication()->enqueueMessage(
-                'CWM LivingWord: could not create idx_action_token — ' . $e->getMessage(),
+                'CWM Reading Plans: could not create idx_action_token — ' . $e->getMessage(),
                 'warning'
             );
         }
     }
 
     /**
-     * Create a pre-wired "livingword-menu" menu type with all site views
+     * Create a pre-wired "cwmreadingplans-menu" menu type with all site views
      * as menu items, if it doesn't already exist.
      *
      * Users publish a mod_menu pointing at this menutype when they're ready
@@ -726,7 +726,7 @@ class Com_livingwordInstallerScript
             $query = $db->getQuery(true)
                 ->select('COUNT(*)')
                 ->from($db->quoteName('#__menu_types'))
-                ->where($db->quoteName('menutype') . ' = ' . $db->quote('livingword-menu'));
+                ->where($db->quoteName('menutype') . ' = ' . $db->quote('cwmreadingplans-menu'));
             $db->setQuery($query);
 
             if ((int) $db->loadResult() > 0) {
@@ -738,7 +738,7 @@ class Com_livingwordInstallerScript
                 ->select($db->quoteName('extension_id'))
                 ->from($db->quoteName('#__extensions'))
                 ->where($db->quoteName('type') . ' = ' . $db->quote('component'))
-                ->where($db->quoteName('element') . ' = ' . $db->quote('com_livingword'));
+                ->where($db->quoteName('element') . ' = ' . $db->quote('com_cwmreadingplans'));
             $db->setQuery($query);
             $componentId = (int) $db->loadResult();
 
@@ -750,9 +750,9 @@ class Com_livingwordInstallerScript
             // creation cleanly.
             $typeTable = Table::getInstance('MenuType');
             $typeTable->save([
-                'menutype'    => 'livingword-menu',
-                'title'       => 'LivingWord Menu',
-                'description' => 'Pre-wired menu items for LivingWord. Create a mod_menu module and point it at this menu type to expose the component to visitors.',
+                'menutype'    => 'cwmreadingplans-menu',
+                'title'       => 'CWM Reading Plans Menu',
+                'description' => 'Pre-wired menu items for CWM Reading Plans. Create a mod_menu module and point it at this menu type to expose the component to visitors.',
                 'client_id'   => 0,
             ]);
 
@@ -762,12 +762,12 @@ class Com_livingwordInstallerScript
             // level=0. Direct INSERTs + a single rebuild() at the end is
             // more predictable.
             $items = [
-                ['cwmhome',      'Home',         'livingword-home'],
-                ['cwmplanview',  'Reading Plan', 'livingword-plan'],
-                ['cwmresources', 'Resources',    'livingword-resources'],
-                ['cwmtools',     'Bible Tools',  'livingword-tools'],
-                ['cwmgroups',    'Groups',       'livingword-groups'],
-                ['cwmsettings',  'My Settings',  'livingword-settings'],
+                ['cwmhome',      'Home',         'cwmreadingplans-home'],
+                ['cwmplanview',  'Reading Plan', 'cwmreadingplans-plan'],
+                ['cwmresources', 'Resources',    'cwmreadingplans-resources'],
+                ['cwmtools',     'Bible Tools',  'cwmreadingplans-tools'],
+                ['cwmgroups',    'Groups',       'cwmreadingplans-groups'],
+                ['cwmsettings',  'My Settings',  'cwmreadingplans-settings'],
             ];
 
             foreach ($items as [$view, $title, $alias]) {
@@ -780,12 +780,12 @@ class Com_livingwordInstallerScript
                 ];
 
                 $values = [
-                    $db->quote('livingword-menu'),
+                    $db->quote('cwmreadingplans-menu'),
                     $db->quote($title),
                     $db->quote($alias),
                     $db->quote(''),
                     $db->quote($alias),
-                    $db->quote('index.php?option=com_livingword&view=' . $view),
+                    $db->quote('index.php?option=com_cwmreadingplans&view=' . $view),
                     $db->quote('component'),
                     1,
                     1,
@@ -821,15 +821,15 @@ class Com_livingwordInstallerScript
             $menuTable->rebuild();
         } catch (\Throwable $e) {
             Factory::getApplication()->enqueueMessage(
-                'LivingWord: could not seed starter menu — ' . $e->getMessage(),
+                'CWM Reading Plans: could not seed starter menu — ' . $e->getMessage(),
                 'warning'
             );
         }
     }
 
     /**
-     * Migrate legacy free-text `category` values on #__livingword_links into
-     * proper #__categories rows under the `com_livingword.link` extension
+     * Migrate legacy free-text `category` values on #__cwmreadingplans_links into
+     * proper #__categories rows under the `com_cwmreadingplans.link` extension
      * namespace, populating the new `catid` FK. Idempotent — safe to re-run.
      *
      * Bails silently once the legacy column has been dropped (5.6.0+).
@@ -844,7 +844,7 @@ class Com_livingwordInstallerScript
             $db = Factory::getContainer()->get(DatabaseInterface::class);
 
             // Bail if the legacy column is already gone (post-5.6.0 reinstall).
-            $columns = $db->setQuery("SHOW COLUMNS FROM `#__livingword_links` LIKE 'category'")->loadObjectList();
+            $columns = $db->setQuery("SHOW COLUMNS FROM `#__cwmreadingplans_links` LIKE 'category'")->loadObjectList();
 
             if ($columns === []) {
                 return;
@@ -854,7 +854,7 @@ class Com_livingwordInstallerScript
             // and trimmed. First-seen casing wins as the canonical title.
             $rows = $db->setQuery(
                 "SELECT TRIM(`category`) AS raw
-                 FROM `#__livingword_links`
+                 FROM `#__cwmreadingplans_links`
                  WHERE TRIM(`category`) <> ''
                  GROUP BY LOWER(TRIM(`category`))
                  ORDER BY MIN(`id`)"
@@ -880,14 +880,14 @@ class Com_livingwordInstallerScript
                     $db->getQuery(true)
                         ->select('id')
                         ->from($db->quoteName('#__categories'))
-                        ->where($db->quoteName('extension') . ' = ' . $db->quote('com_livingword.link'))
+                        ->where($db->quoteName('extension') . ' = ' . $db->quote('com_cwmreadingplans.link'))
                         ->where('LOWER(' . $db->quoteName('title') . ') = ' . $db->quote(strtolower($title)))
                 )->loadResult();
 
                 if ($existingId === 0) {
                     $categoryTable->reset();
                     $categoryTable->id        = 0;
-                    $categoryTable->extension = 'com_livingword.link';
+                    $categoryTable->extension = 'com_cwmreadingplans.link';
                     $categoryTable->title     = $title;
                     $categoryTable->alias     = OutputFilter::stringURLSafe($title);
                     $categoryTable->parent_id = 1;
@@ -901,7 +901,7 @@ class Com_livingwordInstallerScript
 
                     if (!$categoryTable->check() || !$categoryTable->store()) {
                         Factory::getApplication()->enqueueMessage(
-                            'LivingWord: failed to create category "' . $title . '" — ' . $categoryTable->getError(),
+                            'CWM Reading Plans: failed to create category "' . $title . '" — ' . $categoryTable->getError(),
                             'warning'
                         );
                         continue;
@@ -912,7 +912,7 @@ class Com_livingwordInstallerScript
                 }
 
                 $update = $db->getQuery(true)
-                    ->update($db->quoteName('#__livingword_links'))
+                    ->update($db->quoteName('#__cwmreadingplans_links'))
                     ->set($db->quoteName('catid') . ' = ' . (int) $existingId)
                     ->where('LOWER(TRIM(' . $db->quoteName('category') . ')) = ' . $db->quote(strtolower($title)))
                     ->where($db->quoteName('catid') . ' = 0');
@@ -928,7 +928,7 @@ class Com_livingwordInstallerScript
             if ($createdCount > 0 || $linkedCount > 0) {
                 Factory::getApplication()->enqueueMessage(
                     sprintf(
-                        'LivingWord: migrated %d link(s) into %d category(ies). Review them at System → Categories → com_livingword.link. The legacy "category" text column is preserved and will be dropped in 5.6.0.',
+                        'CWM Reading Plans: migrated %d link(s) into %d category(ies). Review them at System → Categories → com_cwmreadingplans.link. The legacy "category" text column is preserved and will be dropped in 5.6.0.',
                         $linkedCount,
                         $createdCount
                     ),
@@ -937,7 +937,7 @@ class Com_livingwordInstallerScript
             }
         } catch (\Throwable $e) {
             Factory::getApplication()->enqueueMessage(
-                'LivingWord: link category migration failed — ' . $e->getMessage(),
+                'CWM Reading Plans: link category migration failed — ' . $e->getMessage(),
                 'warning'
             );
         }
@@ -954,15 +954,15 @@ class Com_livingwordInstallerScript
      */
     private function registerContentTypes(): void
     {
-        $namespace = 'CWM\\\\Component\\\\Livingword\\\\Administrator\\\\Table\\\\';
+        $namespace = 'CWM\\\\Component\\\\Cwmreadingplans\\\\Administrator\\\\Table\\\\';
         $corePrefix = 'Joomla\\\\CMS\\\\Table\\\\';
 
         $entities = [
             [
-                'alias'      => 'com_livingword.plan',
+                'alias'      => 'com_cwmreadingplans.plan',
                 'title'      => 'Plan',
                 'tableClass' => 'CwmplanTable',
-                'dbTable'    => '#__livingword_plans',
+                'dbTable'    => '#__cwmreadingplans_plans',
                 'mappings'   => [
                     'core_content_item_id' => 'id',
                     'core_title'           => 'title',
@@ -988,13 +988,13 @@ class Com_livingwordInstallerScript
                     'core_catid'           => 'null',
                     'asset_id'             => 'null',
                 ],
-                'formFile'   => 'administrator/components/com_livingword/forms/plan.xml',
+                'formFile'   => 'administrator/components/com_cwmreadingplans/forms/plan.xml',
             ],
             [
-                'alias'      => 'com_livingword.link',
+                'alias'      => 'com_cwmreadingplans.link',
                 'title'      => 'Link',
                 'tableClass' => 'CwmlinkTable',
-                'dbTable'    => '#__livingword_links',
+                'dbTable'    => '#__cwmreadingplans_links',
                 'mappings'   => [
                     'core_content_item_id' => 'id',
                     'core_title'           => 'name',
@@ -1020,13 +1020,13 @@ class Com_livingwordInstallerScript
                     'core_catid'           => 'catid',
                     'asset_id'             => 'null',
                 ],
-                'formFile'   => 'administrator/components/com_livingword/forms/link.xml',
+                'formFile'   => 'administrator/components/com_cwmreadingplans/forms/link.xml',
             ],
             [
-                'alias'      => 'com_livingword.group',
+                'alias'      => 'com_cwmreadingplans.group',
                 'title'      => 'Group',
                 'tableClass' => 'CwmgroupTable',
-                'dbTable'    => '#__livingword_groups',
+                'dbTable'    => '#__cwmreadingplans_groups',
                 'mappings'   => [
                     'core_content_item_id' => 'id',
                     'core_title'           => 'name',
@@ -1052,7 +1052,7 @@ class Com_livingwordInstallerScript
                     'core_catid'           => 'null',
                     'asset_id'             => 'null',
                 ],
-                'formFile'   => 'administrator/components/com_livingword/forms/group.xml',
+                'formFile'   => 'administrator/components/com_cwmreadingplans/forms/group.xml',
             ],
         ];
 
@@ -1143,7 +1143,7 @@ class Com_livingwordInstallerScript
             }
         } catch (\Throwable $e) {
             Factory::getApplication()->enqueueMessage(
-                'LivingWord: could not register content types — ' . $e->getMessage(),
+                'CWM Reading Plans: could not register content types — ' . $e->getMessage(),
                 'warning'
             );
         }

@@ -8,10 +8,10 @@
          failOnWarning="true"
          colors="true">
     <testsuites>
-        <testsuite name="LivingWord Unit Tests">
+        <testsuite name="CWM Reading Plans Unit Tests">
             <directory>tests/unit</directory>
         </testsuite>
-        <testsuite name="LivingWord Integration Tests">
+        <testsuite name="CWM Reading Plans Integration Tests">
             <directory>tests/integration</directory>
         </testsuite>
     </testsuites>

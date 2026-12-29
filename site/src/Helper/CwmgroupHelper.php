@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Site\Helper;
+namespace CWM\Component\Cwmreadingplans\Site\Helper;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -56,7 +56,7 @@ class CwmgroupHelper
 
         $query = $db->getQuery(true)
             ->select('*')
-            ->from($db->quoteName('#__livingword_groups'))
+            ->from($db->quoteName('#__cwmreadingplans_groups'))
             ->where($db->quoteName('invite_token') . ' = ' . $db->quote($token))
             ->where($db->quoteName('published') . ' = 1');
 
@@ -88,14 +88,14 @@ class CwmgroupHelper
                 $db->quoteName('g.start_date'),
                 $db->quoteName('p.title', 'plan_title'),
                 $db->quoteName('gm.role'),
-                '(SELECT COUNT(*) FROM ' . $db->quoteName('#__livingword_group_members') . ' AS mc'
+                '(SELECT COUNT(*) FROM ' . $db->quoteName('#__cwmreadingplans_group_members') . ' AS mc'
                     . ' WHERE mc.' . $db->quoteName('group_id') . ' = g.' . $db->quoteName('id')
                     . ') AS ' . $db->quoteName('member_count'),
             ])
-            ->from($db->quoteName('#__livingword_group_members', 'gm'))
-            ->join('INNER', $db->quoteName('#__livingword_groups', 'g')
+            ->from($db->quoteName('#__cwmreadingplans_group_members', 'gm'))
+            ->join('INNER', $db->quoteName('#__cwmreadingplans_groups', 'g')
                 . ' ON g.' . $db->quoteName('id') . ' = gm.' . $db->quoteName('group_id'))
-            ->join('LEFT', $db->quoteName('#__livingword_plans', 'p')
+            ->join('LEFT', $db->quoteName('#__cwmreadingplans_plans', 'p')
                 . ' ON p.' . $db->quoteName('id') . ' = g.' . $db->quoteName('plan_id'))
             ->where($db->quoteName('gm.user_id') . ' = ' . $userId)
             ->where($db->quoteName('g.published') . ' = 1')
@@ -120,7 +120,7 @@ class CwmgroupHelper
     {
         $subQuery = $db->getQuery(true)
             ->select($db->quoteName('group_id'))
-            ->from($db->quoteName('#__livingword_group_members'))
+            ->from($db->quoteName('#__cwmreadingplans_group_members'))
             ->where($db->quoteName('user_id') . ' = ' . $userId);
 
         $query = $db->getQuery(true)
@@ -129,12 +129,12 @@ class CwmgroupHelper
                 $db->quoteName('g.name'),
                 $db->quoteName('g.start_date'),
                 $db->quoteName('p.title', 'plan_title'),
-                '(SELECT COUNT(*) FROM ' . $db->quoteName('#__livingword_group_members') . ' AS mc'
+                '(SELECT COUNT(*) FROM ' . $db->quoteName('#__cwmreadingplans_group_members') . ' AS mc'
                     . ' WHERE mc.' . $db->quoteName('group_id') . ' = g.' . $db->quoteName('id')
                     . ') AS ' . $db->quoteName('member_count'),
             ])
-            ->from($db->quoteName('#__livingword_groups', 'g'))
-            ->join('LEFT', $db->quoteName('#__livingword_plans', 'p')
+            ->from($db->quoteName('#__cwmreadingplans_groups', 'g'))
+            ->join('LEFT', $db->quoteName('#__cwmreadingplans_plans', 'p')
                 . ' ON p.' . $db->quoteName('id') . ' = g.' . $db->quoteName('plan_id'))
             ->where($db->quoteName('g.published') . ' = 1')
             ->where($db->quoteName('g.id') . ' NOT IN (' . $subQuery . ')')
@@ -160,7 +160,7 @@ class CwmgroupHelper
     {
         $query = $db->getQuery(true)
             ->select('COUNT(*)')
-            ->from($db->quoteName('#__livingword_group_members'))
+            ->from($db->quoteName('#__cwmreadingplans_group_members'))
             ->where($db->quoteName('group_id') . ' = ' . $groupId)
             ->where($db->quoteName('user_id') . ' = ' . $userId);
 
@@ -184,7 +184,7 @@ class CwmgroupHelper
     {
         $query = $db->getQuery(true)
             ->select('COUNT(*)')
-            ->from($db->quoteName('#__livingword_group_members'))
+            ->from($db->quoteName('#__cwmreadingplans_group_members'))
             ->where($db->quoteName('group_id') . ' = ' . $groupId)
             ->where($db->quoteName('user_id') . ' = ' . $userId)
             ->where($db->quoteName('role') . ' = ' . $db->quote('group_admin'));
@@ -216,7 +216,7 @@ class CwmgroupHelper
             ->get(\Joomla\CMS\User\UserFactoryInterface::class)
             ->loadUserById($userId);
 
-        if ($user->authorise('livingword.groups.admin', 'com_livingword')) {
+        if ($user->authorise('cwmreadingplans.groups.admin', 'com_cwmreadingplans')) {
             return true;
         }
 
@@ -253,7 +253,7 @@ class CwmgroupHelper
         ];
 
         try {
-            $db->insertObject('#__livingword_group_members', $record);
+            $db->insertObject('#__cwmreadingplans_group_members', $record);
         } catch (\Exception) {
             return false;
         }
@@ -261,7 +261,7 @@ class CwmgroupHelper
         // Sync start date if user is on the same plan
         $query = $db->getQuery(true)
             ->select([$db->quoteName('plan_id'), $db->quoteName('start_date')])
-            ->from($db->quoteName('#__livingword_groups'))
+            ->from($db->quoteName('#__cwmreadingplans_groups'))
             ->where($db->quoteName('id') . ' = ' . $groupId);
 
         $db->setQuery($query);
@@ -288,7 +288,7 @@ class CwmgroupHelper
     public static function leaveGroup(DatabaseInterface $db, int $groupId, int $userId): bool
     {
         $query = $db->getQuery(true)
-            ->delete($db->quoteName('#__livingword_group_members'))
+            ->delete($db->quoteName('#__cwmreadingplans_group_members'))
             ->where($db->quoteName('group_id') . ' = ' . $groupId)
             ->where($db->quoteName('user_id') . ' = ' . $userId);
 
@@ -313,7 +313,7 @@ class CwmgroupHelper
         // Get group info
         $query = $db->getQuery(true)
             ->select([$db->quoteName('plan_id'), $db->quoteName('start_date')])
-            ->from($db->quoteName('#__livingword_groups'))
+            ->from($db->quoteName('#__cwmreadingplans_groups'))
             ->where($db->quoteName('id') . ' = ' . $groupId);
 
         $db->setQuery($query);
@@ -336,10 +336,10 @@ class CwmgroupHelper
                 $db->quoteName('u.name'),
                 $db->quoteName('lu.streak_current'),
             ])
-            ->from($db->quoteName('#__livingword_group_members', 'gm'))
+            ->from($db->quoteName('#__cwmreadingplans_group_members', 'gm'))
             ->join('INNER', $db->quoteName('#__users', 'u')
                 . ' ON u.' . $db->quoteName('id') . ' = gm.' . $db->quoteName('user_id'))
-            ->join('LEFT', $db->quoteName('#__livingword_users', 'lu')
+            ->join('LEFT', $db->quoteName('#__cwmreadingplans_users', 'lu')
                 . ' ON lu.' . $db->quoteName('user_id') . ' = gm.' . $db->quoteName('user_id'))
             ->where($db->quoteName('gm.group_id') . ' = ' . $groupId)
             ->order($db->quoteName('u.name') . ' ASC');
@@ -388,7 +388,7 @@ class CwmgroupHelper
     ): void {
         $query = $db->getQuery(true)
             ->select($db->quoteName('plan_id'))
-            ->from($db->quoteName('#__livingword_users'))
+            ->from($db->quoteName('#__cwmreadingplans_users'))
             ->where($db->quoteName('user_id') . ' = ' . $userId);
 
         $db->setQuery($query);
@@ -399,7 +399,7 @@ class CwmgroupHelper
         }
 
         $query = $db->getQuery(true)
-            ->update($db->quoteName('#__livingword_users'))
+            ->update($db->quoteName('#__cwmreadingplans_users'))
             ->set($db->quoteName('start_date') . ' = ' . $db->quote($groupStartDate))
             ->set($db->quoteName('date_offset') . ' = 0')
             ->where($db->quoteName('user_id') . ' = ' . $userId);

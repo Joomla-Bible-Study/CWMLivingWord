@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Site\Model;
+namespace CWM\Component\Cwmreadingplans\Site\Model;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -55,12 +55,12 @@ class CwminviteModel extends BaseDatabaseModel
                 $db->quoteName('p.title', 'plan_title'),
                 $db->quoteName('p.description', 'plan_description'),
                 $db->quoteName('p.total_days'),
-                '(SELECT COUNT(*) FROM ' . $db->quoteName('#__livingword_group_members') . ' AS mc'
+                '(SELECT COUNT(*) FROM ' . $db->quoteName('#__cwmreadingplans_group_members') . ' AS mc'
                     . ' WHERE mc.' . $db->quoteName('group_id') . ' = g.' . $db->quoteName('id')
                     . ') AS ' . $db->quoteName('member_count'),
             ])
-            ->from($db->quoteName('#__livingword_groups', 'g'))
-            ->join('LEFT', $db->quoteName('#__livingword_plans', 'p')
+            ->from($db->quoteName('#__cwmreadingplans_groups', 'g'))
+            ->join('LEFT', $db->quoteName('#__cwmreadingplans_plans', 'p')
                 . ' ON p.' . $db->quoteName('id') . ' = g.' . $db->quoteName('plan_id'))
             ->where($db->quoteName('g.invite_token') . ' = ' . $db->quote($token))
             ->where($db->quoteName('g.published') . ' = 1');
@@ -92,7 +92,7 @@ class CwminviteModel extends BaseDatabaseModel
 
         $query = $db->getQuery(true)
             ->select($db->quoteName('u.name'))
-            ->from($db->quoteName('#__livingword_group_members', 'gm'))
+            ->from($db->quoteName('#__cwmreadingplans_group_members', 'gm'))
             ->join('INNER', $db->quoteName('#__users', 'u')
                 . ' ON u.' . $db->quoteName('id') . ' = gm.' . $db->quoteName('user_id'))
             ->where($db->quoteName('gm.group_id') . ' = ' . $groupId)

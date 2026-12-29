@@ -1,12 +1,12 @@
 {
-  "name": "com_livingword",
+  "name": "com_cwmreadingplans",
   "version": "5.9.1",
-  "description": "CWM LivingWord - frontend asset build pipeline (rollup JS, CSS minification, ESLint) and Playwright e2e/a11y/API tests",
+  "description": "CWM Reading Plans - frontend asset build pipeline (rollup JS, CSS minification, ESLint) and Playwright e2e/a11y/API tests",
   "license": "GPL-2.0-or-later",
   "private": true,
   "repository": {
     "type": "git",
-    "url": "https://github.com/Joomla-Bible-Study/CWMLivingWord.git"
+    "url": "https://github.com/Joomla-Bible-Study/CWMReadingPlans.git"
   },
   "engines": {
     "node": ">=24.0.0",
@@ -25,9 +25,9 @@
   },
   "scripts": {
     "build": "npm run build:js && npm run build:css",
-    "build:css": "SOURCE_DIR=build/media_source/css OUTPUT_DIR=media/com_livingword/css node libraries/vendor/cwm/build-tools/templates/build-css.js",
-    "build:js": "SOURCE_DIR=build/media_source/js OUTPUT_DIR=media/com_livingword/js rollup -c libraries/vendor/cwm/build-tools/templates/rollup.config.js",
-    "watch": "SOURCE_DIR=build/media_source/js OUTPUT_DIR=media/com_livingword/js rollup -c libraries/vendor/cwm/build-tools/templates/rollup.config.js -w",
+    "build:css": "SOURCE_DIR=build/media_source/css OUTPUT_DIR=media/com_cwmreadingplans/css node libraries/vendor/cwm/build-tools/templates/build-css.js",
+    "build:js": "SOURCE_DIR=build/media_source/js OUTPUT_DIR=media/com_cwmreadingplans/js rollup -c libraries/vendor/cwm/build-tools/templates/rollup.config.js",
+    "watch": "SOURCE_DIR=build/media_source/js OUTPUT_DIR=media/com_cwmreadingplans/js rollup -c libraries/vendor/cwm/build-tools/templates/rollup.config.js -w",
     "lint:js": "eslint --max-warnings=0 .",
     "test:e2e": "playwright test",
     "test:a11y": "playwright test --grep @a11y",

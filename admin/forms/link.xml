@@ -9,8 +9,8 @@
         <field
             name="name"
             type="text"
-            label="COM_LIVINGWORD_LINK_NAME"
-            description="COM_LIVINGWORD_LINK_NAME_DESC"
+            label="COM_CWMREADINGPLANS_LINK_NAME"
+            description="COM_CWMREADINGPLANS_LINK_NAME_DESC"
             required="true"
             size="60"
             maxlength="200"
@@ -18,8 +18,8 @@
         <field
             name="url"
             type="url"
-            label="COM_LIVINGWORD_LINK_URL"
-            description="COM_LIVINGWORD_LINK_URL_DESC"
+            label="COM_CWMREADINGPLANS_LINK_URL"
+            description="COM_CWMREADINGPLANS_LINK_URL_DESC"
             required="true"
             size="60"
             maxlength="200"
@@ -28,20 +28,20 @@
             name="catid"
             type="categoryedit"
             label="JCATEGORY"
-            extension="com_livingword.link"
+            extension="com_cwmreadingplans.link"
             addfieldprefix="Joomla\Component\Categories\Administrator\Field"
             default=""
         />
         <field
             name="target"
             type="list"
-            label="COM_LIVINGWORD_LINK_TARGET"
-            description="COM_LIVINGWORD_LINK_TARGET_DESC"
+            label="COM_CWMREADINGPLANS_LINK_TARGET"
+            description="COM_CWMREADINGPLANS_LINK_TARGET_DESC"
             default="2"
             validate="options"
         >
-            <option value="0">COM_LIVINGWORD_LINK_TARGET_SAME</option>
-            <option value="2">COM_LIVINGWORD_LINK_TARGET_NEW</option>
+            <option value="0">COM_CWMREADINGPLANS_LINK_TARGET_SAME</option>
+            <option value="2">COM_CWMREADINGPLANS_LINK_TARGET_NEW</option>
         </field>
         <field
             name="tags"

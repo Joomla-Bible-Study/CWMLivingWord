@@ -4,8 +4,8 @@
         <field
             name="search"
             type="text"
-            label="COM_LIVINGWORD_FILTER_SEARCH_LABEL"
-            description="COM_LIVINGWORD_FILTER_SEARCH_DESC"
+            label="COM_CWMREADINGPLANS_FILTER_SEARCH_LABEL"
+            description="COM_CWMREADINGPLANS_FILTER_SEARCH_DESC"
             hint="JSEARCH_FILTER"
         />
         <field
@@ -28,8 +28,8 @@
         >
             <option value="a.ordering ASC">JGRID_HEADING_ORDERING_ASC</option>
             <option value="a.ordering DESC">JGRID_HEADING_ORDERING_DESC</option>
-            <option value="a.name ASC">COM_LIVINGWORD_GROUP_NAME_ASC</option>
-            <option value="a.name DESC">COM_LIVINGWORD_GROUP_NAME_DESC</option>
+            <option value="a.name ASC">COM_CWMREADINGPLANS_GROUP_NAME_ASC</option>
+            <option value="a.name DESC">COM_CWMREADINGPLANS_GROUP_NAME_DESC</option>
             <option value="a.id ASC">JGRID_HEADING_ID_ASC</option>
             <option value="a.id DESC">JGRID_HEADING_ID_DESC</option>
         </field>

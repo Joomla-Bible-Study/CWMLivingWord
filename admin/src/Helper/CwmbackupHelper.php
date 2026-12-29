@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Administrator\Helper;
+namespace CWM\Component\Cwmreadingplans\Administrator\Helper;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -25,14 +25,14 @@ final class CwmbackupHelper
      *
      * Each is a credential, not data: an emailed link carrying one unsubscribes
      * the subscriber or marks their readings complete, with no login. A backup
-     * file is easy to hand around, so they stay out of it. LivingWord makes new
+     * file is easy to hand around, so they stay out of it. CWM Reading Plans makes new
      * ones the next time it emails a subscriber who has none.
      *
      * @var    array<string, list<string>>
      * @since  5.8.2
      */
     public const array OMITTED = [
-        '#__livingword_users' => ['unsubscribe_token', 'action_token'],
+        '#__cwmreadingplans_users' => ['unsubscribe_token', 'action_token'],
     ];
 
     /**

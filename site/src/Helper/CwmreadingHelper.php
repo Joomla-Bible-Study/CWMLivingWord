@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Site\Helper;
+namespace CWM\Component\Cwmreadingplans\Site\Helper;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -211,7 +211,7 @@ class CwmreadingHelper
     {
         $query = $db->getQuery(true)
             ->select('COUNT(*)')
-            ->from($db->quoteName('#__livingword_plans_details'))
+            ->from($db->quoteName('#__cwmreadingplans_plans_details'))
             ->where($db->quoteName('plan_id') . ' = ' . $planId);
 
         $db->setQuery($query);
@@ -234,7 +234,7 @@ class CwmreadingHelper
     {
         $query = $db->getQuery(true)
             ->select('*')
-            ->from($db->quoteName('#__livingword_plans_details'))
+            ->from($db->quoteName('#__cwmreadingplans_plans_details'))
             ->where($db->quoteName('plan_id') . ' = ' . $planId)
             ->order($db->quoteName('ordering') . ' ASC');
 
@@ -257,7 +257,7 @@ class CwmreadingHelper
     {
         $query = $db->getQuery(true)
             ->select('*')
-            ->from($db->quoteName('#__livingword_plans_details'))
+            ->from($db->quoteName('#__cwmreadingplans_plans_details'))
             ->where($db->quoteName('plan_id') . ' = ' . $planId)
             ->order($db->quoteName('ordering') . ' ASC');
 
@@ -280,7 +280,7 @@ class CwmreadingHelper
     {
         $query = $db->getQuery(true)
             ->select('*')
-            ->from($db->quoteName('#__livingword_plans'))
+            ->from($db->quoteName('#__cwmreadingplans_plans'))
             ->where($db->quoteName('id') . ' = ' . $planId)
             ->where($db->quoteName('published') . ' = 1');
 

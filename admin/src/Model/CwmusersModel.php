@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Administrator\Model;
+namespace CWM\Component\Cwmreadingplans\Administrator\Model;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -103,7 +103,7 @@ class CwmusersModel extends ListModel
             'a.email', 'a.start_date', 'a.streak_current', 'a.streak_best',
             'a.streak_last_date', 'a.date_offset',
         ]));
-        $query->from($db->quoteName('#__livingword_users', 'a'));
+        $query->from($db->quoteName('#__cwmreadingplans_users', 'a'));
 
         // Join users table for display name and email
         $query->select([
@@ -114,12 +114,12 @@ class CwmusersModel extends ListModel
 
         // Join plans table for plan title
         $query->select($db->quoteName('p.title', 'plan_title'))
-            ->join('LEFT', $db->quoteName('#__livingword_plans', 'p') . ' ON ' . $db->quoteName('p.id') . ' = ' . $db->quoteName('a.plan_id'));
+            ->join('LEFT', $db->quoteName('#__cwmreadingplans_plans', 'p') . ' ON ' . $db->quoteName('p.id') . ' = ' . $db->quoteName('a.plan_id'));
 
         // Subquery: completed reading count
         $progressSub = $db->getQuery(true)
             ->select('COUNT(DISTINCT ' . $db->quoteName('day') . ')')
-            ->from($db->quoteName('#__livingword_progress'))
+            ->from($db->quoteName('#__cwmreadingplans_progress'))
             ->where($db->quoteName('user_id') . ' = ' . $db->quoteName('a.user_id'))
             ->where($db->quoteName('plan_id') . ' = ' . $db->quoteName('a.plan_id'));
         $query->select('(' . $progressSub . ') AS ' . $db->quoteName('completed_count'));
@@ -127,7 +127,7 @@ class CwmusersModel extends ListModel
         // Subquery: total readings in plan
         $totalSub = $db->getQuery(true)
             ->select('COUNT(*)')
-            ->from($db->quoteName('#__livingword_plans_details'))
+            ->from($db->quoteName('#__cwmreadingplans_plans_details'))
             ->where($db->quoteName('plan_id') . ' = ' . $db->quoteName('a.plan_id'));
         $query->select('(' . $totalSub . ') AS ' . $db->quoteName('total_days'));
 

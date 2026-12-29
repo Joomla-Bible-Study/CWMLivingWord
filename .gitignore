@@ -89,8 +89,8 @@ build.properties
 
 # === cwm-build-tools: extension paths (do not edit between markers) ===
 /build/dist/
-/media/com_livingword/js/
-/media/com_livingword/css/
-/admin/livingword.xml
+/media/com_cwmreadingplans/js/
+/media/com_cwmreadingplans/css/
+/admin/cwmreadingplans.xml
 /admin/script.php
 # === cwm-build-tools: end extension paths ===

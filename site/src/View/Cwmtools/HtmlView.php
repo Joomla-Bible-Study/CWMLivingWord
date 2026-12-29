@@ -1,20 +1,20 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Site\View\Cwmtools;
+namespace CWM\Component\Cwmreadingplans\Site\View\Cwmtools;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
 
 // phpcs:enable PSR1.Files.SideEffects
 
-use CWM\Component\Livingword\Site\Helper\CwmmenuHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmmenuHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
@@ -65,7 +65,7 @@ class HtmlView extends BaseHtmlView
         $menus = $app->getMenu();
         $menu  = $menus->getActive();
 
-        $title = $menu ? $menu->title : Text::_('COM_LIVINGWORD_TOOLS');
+        $title = $menu ? $menu->title : Text::_('COM_CWMREADINGPLANS_TOOLS');
 
         if ($app->get('sitename_pagetitles', 0) === 1) {
             $title = Text::sprintf('JPAGETITLE', $app->get('sitename'), $title);

@@ -1,20 +1,20 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Administrator\Controller;
+namespace CWM\Component\Cwmreadingplans\Administrator\Controller;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
 
 // phpcs:enable PSR1.Files.SideEffects
 
-use CWM\Component\Livingword\Site\Helper\CwmemailHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmemailHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\FormController;
@@ -47,19 +47,19 @@ class CwmgroupController extends FormController
         $role     = $input->getCmd('role', 'member');
         $groupId  = $input->getInt('id', 0);
 
-        /** @var \CWM\Component\Livingword\Administrator\Model\CwmgroupModel $model */
+        /** @var \CWM\Component\Cwmreadingplans\Administrator\Model\CwmgroupModel $model */
         $model = $this->getModel();
         $model->updateMemberRole($memberId, $role);
 
         $this->setRedirect(
-            Route::_('index.php?option=com_livingword&view=cwmgroup&layout=edit&id=' . $groupId, false)
+            Route::_('index.php?option=com_cwmreadingplans&view=cwmgroup&layout=edit&id=' . $groupId, false)
         );
     }
 
     /**
      * Send invite emails for a group. Returns JSON.
      *
-     * Requires core.edit permission on com_livingword.
+     * Requires core.edit permission on com_cwmreadingplans.
      *
      * @return  void
      *
@@ -79,7 +79,7 @@ class CwmgroupController extends FormController
         // ACL check — only users who can edit groups may send invites
         $user = $app->getIdentity();
 
-        if (!$user->authorise('core.edit', 'com_livingword')) {
+        if (!$user->authorise('core.edit', 'com_cwmreadingplans')) {
             $app->sendHeaders();
             echo new JsonResponse(null, Text::_('JLIB_APPLICATION_ERROR_ACCESS_FORBIDDEN'), true);
             $app->close();
@@ -90,14 +90,14 @@ class CwmgroupController extends FormController
 
         if ($groupId <= 0 || empty($emailsRaw)) {
             $app->sendHeaders();
-            echo new JsonResponse(null, Text::_('COM_LIVINGWORD_INVITES_INVALID'), true);
+            echo new JsonResponse(null, Text::_('COM_CWMREADINGPLANS_INVITES_INVALID'), true);
             $app->close();
         }
 
         $db    = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true)
             ->select([$db->quoteName('name'), $db->quoteName('invite_token')])
-            ->from($db->quoteName('#__livingword_groups'))
+            ->from($db->quoteName('#__cwmreadingplans_groups'))
             ->where($db->quoteName('id') . ' = ' . $groupId);
 
         $db->setQuery($query);
@@ -105,11 +105,11 @@ class CwmgroupController extends FormController
 
         if (!$group || empty($group->invite_token)) {
             $app->sendHeaders();
-            echo new JsonResponse(null, Text::_('COM_LIVINGWORD_GROUP_NOT_FOUND'), true);
+            echo new JsonResponse(null, Text::_('COM_CWMREADINGPLANS_GROUP_NOT_FOUND'), true);
             $app->close();
         }
 
-        $inviteUrl = Uri::root() . 'index.php?option=com_livingword&view=cwminvite&token=' . urlencode($group->invite_token);
+        $inviteUrl = Uri::root() . 'index.php?option=com_cwmreadingplans&view=cwminvite&token=' . urlencode($group->invite_token);
         $siteName  = $app->get('sitename');
 
         // Parse and validate email addresses
@@ -117,7 +117,7 @@ class CwmgroupController extends FormController
 
         if (empty($emails)) {
             $app->sendHeaders();
-            echo new JsonResponse(null, Text::_('COM_LIVINGWORD_INVITES_NO_VALID_EMAILS'), true);
+            echo new JsonResponse(null, Text::_('COM_CWMREADINGPLANS_INVITES_NO_VALID_EMAILS'), true);
             $app->close();
         }
 
@@ -127,9 +127,9 @@ class CwmgroupController extends FormController
         $sent   = 0;
         $failed = 0;
 
-        $subject = Text::sprintf('COM_LIVINGWORD_INVITE_EMAIL_SUBJECT', $siteName, $group->name);
-        $content = Text::sprintf('COM_LIVINGWORD_INVITE_EMAIL_BODY', htmlspecialchars($group->name, ENT_QUOTES, 'UTF-8'), htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8'))
-                 . CwmemailHelper::button($inviteUrl, Text::_('COM_LIVINGWORD_INVITE_JOIN_BUTTON'));
+        $subject = Text::sprintf('COM_CWMREADINGPLANS_INVITE_EMAIL_SUBJECT', $siteName, $group->name);
+        $content = Text::sprintf('COM_CWMREADINGPLANS_INVITE_EMAIL_BODY', htmlspecialchars($group->name, ENT_QUOTES, 'UTF-8'), htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8'))
+                 . CwmemailHelper::button($inviteUrl, Text::_('COM_CWMREADINGPLANS_INVITE_JOIN_BUTTON'));
 
         $body = CwmemailHelper::wrapLayout($content, $siteName);
 
@@ -142,7 +142,7 @@ class CwmgroupController extends FormController
             }
         }
 
-        $message = Text::sprintf('COM_LIVINGWORD_INVITES_RESULT', $sent, \count($emails));
+        $message = Text::sprintf('COM_CWMREADINGPLANS_INVITES_RESULT', $sent, \count($emails));
 
         $app->sendHeaders();
         echo new JsonResponse(['sent' => $sent, 'failed' => $failed], $message);

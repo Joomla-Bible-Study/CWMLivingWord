@@ -1,24 +1,24 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Site\Model;
+namespace CWM\Component\Cwmreadingplans\Site\Model;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
 
 // phpcs:enable PSR1.Files.SideEffects
 
-use CWM\Component\Livingword\Site\Helper\CwmnotesHelper;
-use CWM\Component\Livingword\Site\Helper\CwmpartnerHelper;
-use CWM\Component\Livingword\Site\Helper\CwmprogressHelper;
-use CWM\Component\Livingword\Site\Helper\CwmreadingHelper;
-use CWM\Component\Livingword\Site\Helper\CwmuserHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmnotesHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmpartnerHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmprogressHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmreadingHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmuserHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\Database\DatabaseInterface;
@@ -47,7 +47,7 @@ class CwmhomeModel extends BaseDatabaseModel
         $isSubscribed  = (bool) ($userData->is_subscribed ?? false);
         $planId        = $isSubscribed ? (int) $userData->plan_id : 0;
 
-        // Users without a real #__livingword_users row (guests and
+        // Users without a real #__cwmreadingplans_users row (guests and
         // logged-in users who've never picked a plan) get the onboarding
         // view — no progress, no today's-reading logic, just the plan
         // picker.  Skip all the per-plan computation for them.
@@ -170,7 +170,7 @@ class CwmhomeModel extends BaseDatabaseModel
                     $db->quoteName('total_days'),
                 ]
             )
-            ->from($db->quoteName('#__livingword_plans'))
+            ->from($db->quoteName('#__cwmreadingplans_plans'))
             ->where($db->quoteName('published') . ' = 1')
             ->order($db->quoteName('ordering') . ' ASC');
         $db->setQuery($query);
@@ -195,7 +195,7 @@ class CwmhomeModel extends BaseDatabaseModel
 
         $query = $db->getQuery(true)
             ->select('COUNT(DISTINCT ' . $db->quoteName('day') . ')')
-            ->from($db->quoteName('#__livingword_progress'))
+            ->from($db->quoteName('#__cwmreadingplans_progress'))
             ->where($db->quoteName('user_id') . ' = ' . $userId)
             ->where($db->quoteName('plan_id') . ' = ' . $planId)
             ->where($db->quoteName('completed_at') . ' >= ' . $db->quote($weekAgo));
@@ -226,7 +226,7 @@ class CwmhomeModel extends BaseDatabaseModel
             if ($gap <= 7) {
                 return (object) [
                     'type'   => 'streak',
-                    'key'    => 'COM_LIVINGWORD_MILESTONE_STREAK',
+                    'key'    => 'COM_CWMREADINGPLANS_MILESTONE_STREAK',
                     'values' => [$gap, $streakBest],
                 ];
             }
@@ -243,7 +243,7 @@ class CwmhomeModel extends BaseDatabaseModel
                 if ($needed > 0 && $needed <= 30) {
                     return (object) [
                         'type'   => 'progress',
-                        'key'    => 'COM_LIVINGWORD_MILESTONE_PROGRESS',
+                        'key'    => 'COM_CWMREADINGPLANS_MILESTONE_PROGRESS',
                         'values' => [$needed, $nextBoundary],
                     ];
                 }

@@ -1,12 +1,12 @@
 <?php
 
 /**
- * @package    Livingword.Tests
+ * @package    Cwmreadingplans.Tests
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Tests;
+namespace CWM\Component\Cwmreadingplans\Tests;
 
 use PHPUnit\Framework\TestCase;
 
@@ -47,7 +47,7 @@ class NorwegianLanguageTagTest extends TestCase
      * @var    string[]
      * @since  __DEPLOY_VERSION__
      */
-    private const array NEVER_NO_NO = ['plugins/webservices/livingword/language/no-NO'];
+    private const array NEVER_NO_NO = ['plugins/webservices/cwmreadingplans/language/no-NO'];
 
     /**
      * The installer script class, loaded on first use.
@@ -60,7 +60,7 @@ class NorwegianLanguageTagTest extends TestCase
     {
         require_once self::ROOT . '/script.php';
 
-        return \Com_livingwordInstallerScript::class;
+        return \Com_cwmreadingplansInstallerScript::class;
     }
 
     /**
@@ -141,7 +141,7 @@ class NorwegianLanguageTagTest extends TestCase
      */
     public function testNoManifestNamesNoNo(): void
     {
-        foreach (array_merge([self::ROOT . '/livingword.xml'], self::extensionManifests()) as $manifest) {
+        foreach (array_merge([self::ROOT . '/cwmreadingplans.xml'], self::extensionManifests()) as $manifest) {
             $this->assertStringNotContainsString('no-NO', (string) file_get_contents($manifest), $manifest . ' names no-NO.');
         }
     }
@@ -161,7 +161,7 @@ class NorwegianLanguageTagTest extends TestCase
     public function testTheCleanupCoversEveryOldLocation(): void
     {
         $files     = [];
-        $component = simplexml_load_file(self::ROOT . '/livingword.xml');
+        $component = simplexml_load_file(self::ROOT . '/cwmreadingplans.xml');
 
         foreach ($component->xpath('/extension/languages | /extension/administration/languages') ?: [] as $languages) {
             $base = str_starts_with((string) $languages['folder'], 'admin') ? 'administrator/language' : 'language';
@@ -205,7 +205,7 @@ class NorwegianLanguageTagTest extends TestCase
     }
 
     /**
-     * An update removes Living Word's no-NO copies and nothing else.
+     * An update removes CWM Reading Plans's no-NO copies and nothing else.
      *
      * Another extension's file in Joomla's no-NO folder stays, and so does the
      * folder; the nb-NO files stay. A second run finds nothing left to remove.
@@ -217,22 +217,22 @@ class NorwegianLanguageTagTest extends TestCase
      */
     public function testTheUpdateRemovesOnlyTheOldNorwegianCopies(): void
     {
-        $root = sys_get_temp_dir() . '/livingword-nbno-' . bin2hex(random_bytes(4));
+        $root = sys_get_temp_dir() . '/cwmreadingplans-nbno-' . bin2hex(random_bytes(4));
 
         $gone = [
-            'administrator/language/no-NO/com_livingword.ini',
-            'administrator/language/no-NO/com_livingword.sys.ini',
-            'language/no-NO/com_livingword.ini',
-            'modules/mod_livingword/language/no-NO/mod_livingword.ini',
-            'modules/mod_livingword/language/no-NO/mod_livingword.sys.ini',
-            'plugins/task/livingword/language/no-NO/plg_task_livingword.ini',
+            'administrator/language/no-NO/com_cwmreadingplans.ini',
+            'administrator/language/no-NO/com_cwmreadingplans.sys.ini',
+            'language/no-NO/com_cwmreadingplans.ini',
+            'modules/mod_cwmreadingplans/language/no-NO/mod_cwmreadingplans.ini',
+            'modules/mod_cwmreadingplans/language/no-NO/mod_cwmreadingplans.sys.ini',
+            'plugins/task/cwmreadingplans/language/no-NO/plg_task_cwmreadingplans.ini',
         ];
         $kept = [
             'administrator/language/no-NO/no-NO.com_proclaim.ini',
-            'administrator/language/nb-NO/com_livingword.ini',
-            'language/nb-NO/com_livingword.ini',
-            'modules/mod_livingword/language/nb-NO/mod_livingword.ini',
-            'plugins/task/livingword/language/nb-NO/plg_task_livingword.ini',
+            'administrator/language/nb-NO/com_cwmreadingplans.ini',
+            'language/nb-NO/com_cwmreadingplans.ini',
+            'modules/mod_cwmreadingplans/language/nb-NO/mod_cwmreadingplans.ini',
+            'plugins/task/cwmreadingplans/language/nb-NO/plg_task_cwmreadingplans.ini',
         ];
 
         foreach (array_merge($gone, $kept) as $file) {
@@ -253,8 +253,8 @@ class NorwegianLanguageTagTest extends TestCase
                 $this->assertFileExists($root . '/' . $file);
             }
 
-            $this->assertDirectoryDoesNotExist($root . '/modules/mod_livingword/language/no-NO');
-            $this->assertDirectoryDoesNotExist($root . '/plugins/task/livingword/language/no-NO');
+            $this->assertDirectoryDoesNotExist($root . '/modules/mod_cwmreadingplans/language/no-NO');
+            $this->assertDirectoryDoesNotExist($root . '/plugins/task/cwmreadingplans/language/no-NO');
             $this->assertDirectoryExists($root . '/administrator/language/no-NO');
             $this->assertSame(0, $remove->invoke(null, $root), 'A second run removes nothing.');
         } finally {

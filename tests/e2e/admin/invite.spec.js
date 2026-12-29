@@ -14,13 +14,13 @@
  * The landing page itself is then opened in a context with no session at all,
  * because a guest is who invitations are sent to.
  *
- * @package  Livingword.Tests
+ * @package  Cwmreadingplans.Tests
  * @since    __DEPLOY_VERSION__
  */
 
 const { test, expect } = require('@playwright/test');
 
-const GROUPS = 'administrator/index.php?option=com_livingword&view=cwmgroups';
+const GROUPS = 'administrator/index.php?option=com_cwmreadingplans&view=cwmgroups';
 
 /**
  * The shareable invite URL for the first group that has one.
@@ -72,7 +72,7 @@ test.describe('Group invitation link @admin', () => {
 
             await guestPage.goto(url);
 
-            const invite = guestPage.locator('.com-livingword-invite');
+            const invite = guestPage.locator('.com-cwmreadingplans-invite');
 
             await expect(invite, 'the invitation renders for a guest').toBeVisible();
 

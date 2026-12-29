@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Administrator\Table;
+namespace CWM\Component\Cwmreadingplans\Administrator\Table;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -18,7 +18,7 @@ use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseInterface;
 
 /**
- * Study tools table class for #__livingword_tools
+ * Study tools table class for #__cwmreadingplans_tools
  *
  * @since  5.4.0
  */
@@ -113,7 +113,7 @@ class CwmtoolTable extends Table
      */
     public function __construct(&$db)
     {
-        parent::__construct('#__livingword_tools', 'id', $db);
+        parent::__construct('#__cwmreadingplans_tools', 'id', $db);
     }
 
     /**
@@ -125,11 +125,11 @@ class CwmtoolTable extends Table
     public function check(): bool
     {
         if (trim($this->name ?? '') === '') {
-            throw new \UnexpectedValueException('COM_LIVINGWORD_ERROR_TOOL_NAME_REQUIRED');
+            throw new \UnexpectedValueException('COM_CWMREADINGPLANS_ERROR_TOOL_NAME_REQUIRED');
         }
 
         if (trim($this->url ?? '') === '') {
-            throw new \UnexpectedValueException('COM_LIVINGWORD_ERROR_TOOL_URL_REQUIRED');
+            throw new \UnexpectedValueException('COM_CWMREADINGPLANS_ERROR_TOOL_URL_REQUIRED');
         }
 
         if (!empty($this->url) && !preg_match('#^[a-z][a-z0-9+\-.]*://#i', $this->url)) {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * LivingWord — fetch external build dependencies.
+ * CWM Reading Plans — fetch external build dependencies.
  *
  * Downloads the latest stable pkg_cwmscripture release from GitHub. The build
  * bundles the package whole, not its four inner zips — see script.install.php.
@@ -26,7 +26,7 @@ const SCRIPTURE_INNER_ZIPS   = [
 
 /**
  * Fetch the latest stable pkg_cwmscripture release into the given vendor
- * directory, verifying it carries the extensions LivingWord depends on.
+ * directory, verifying it carries the extensions CWM Reading Plans depends on.
  *
  * @param   string  $vendorDir  Absolute path where inner zips should land.
  * @param   bool    $verbose    Whether to echo progress.
@@ -73,7 +73,7 @@ function fetchScriptureDependencies(string $vendorDir, bool $verbose = false): a
     ghDownload($assetUrl, $pkgZipPath);
 
     // Kept whole: unpacking here is what made the scripture extensions package
-    // children of LivingWord, so removing LivingWord uninstalled Proclaim's stack.
+    // children of CWM Reading Plans, so removing CWM Reading Plans uninstalled Proclaim's stack.
     $canonical = $vendorDir . '/' . SCRIPTURE_PACKAGE_NAME . '.zip';
 
     try {
@@ -160,7 +160,7 @@ function ghFetchLatestRelease(string $repo): array
     $url = "https://api.github.com/repos/$repo/releases/latest";
 
     $headers = [
-        'User-Agent: CWMLivingWord-Build',
+        'User-Agent: CWMReadingPlans-Build',
         'Accept: application/vnd.github+json',
         'X-GitHub-Api-Version: 2022-11-28',
     ];
@@ -217,7 +217,7 @@ function ghDownload(string $url, string $destination): void
         throw new \RuntimeException("Cannot open $destination for writing");
     }
 
-    $headers = ['User-Agent: CWMLivingWord-Build'];
+    $headers = ['User-Agent: CWMReadingPlans-Build'];
     $token   = ghToken();
 
     if ($token !== '') {

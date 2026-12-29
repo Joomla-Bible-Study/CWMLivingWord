@@ -11,7 +11,7 @@ export default [
         files: ['**/*.js', '**/*.mjs', '**/*.es6.js'],
         languageOptions: {
             globals: {
-                pkg_livingword: 'readonly',
+                pkg_cwmreadingplans: 'readonly',
             },
         },
     },

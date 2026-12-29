@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
@@ -15,14 +15,14 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
-/** @var \CWM\Component\Livingword\Administrator\View\Cwmtool\HtmlView $this */
+/** @var \CWM\Component\Cwmreadingplans\Administrator\View\Cwmtool\HtmlView $this */
 
 $this->getDocument()->getWebAssetManager()->useScript('form.validate');
 
 // The "Test" button beside the URL field is built in JS below.
-Text::script('COM_LIVINGWORD_TOOL_TEST_URL');
+Text::script('COM_CWMREADINGPLANS_TOOL_TEST_URL');
 ?>
-<form action="<?php echo Route::_('index.php?option=com_livingword&layout=edit&id=' . (int) $this->item->id); ?>" method="post" name="adminForm" id="adminForm" class="form-validate">
+<form action="<?php echo Route::_('index.php?option=com_cwmreadingplans&layout=edit&id=' . (int) $this->item->id); ?>" method="post" name="adminForm" id="adminForm" class="form-validate">
     <div class="main-card p-3">
         <div class="row">
             <div class="col-lg-9">
@@ -30,7 +30,7 @@ Text::script('COM_LIVINGWORD_TOOL_TEST_URL');
                 <?php echo $this->form->renderField('description'); ?>
                 <?php echo $this->form->renderField('url'); ?>
                 <fieldset class="border rounded p-3 mb-3">
-                    <legend class="fs-6 fw-semibold w-auto px-2 mb-0"><?php echo Text::_('COM_LIVINGWORD_TOOL_APPEARANCE'); ?></legend>
+                    <legend class="fs-6 fw-semibold w-auto px-2 mb-0"><?php echo Text::_('COM_CWMREADINGPLANS_TOOL_APPEARANCE'); ?></legend>
                     <div class="row">
                         <div class="col-md-4">
                             <?php echo $this->form->renderField('icon'); ?>
@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (icon) {
             preview.innerHTML = '<span class="' + icon + '"' + (hex ? ' style="color:' + hex + '"' : '') + '></span>';
         } else {
-            preview.innerHTML = '<span class="text-body-secondary" style="font-size:1rem;"><?php echo Text::_('COM_LIVINGWORD_TOOL_NO_ICON', true); ?></span>';
+            preview.innerHTML = '<span class="text-body-secondary" style="font-size:1rem;"><?php echo Text::_('COM_CWMREADINGPLANS_TOOL_NO_ICON', true); ?></span>';
         }
     }
 
@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', function() {
         btn.className = 'btn btn-outline-secondary';
         btn.target = '_blank';
         btn.rel = 'noopener noreferrer';
-        btn.textContent = Joomla.Text._('COM_LIVINGWORD_TOOL_TEST_URL', 'Test');
+        btn.textContent = Joomla.Text._('COM_CWMREADINGPLANS_TOOL_TEST_URL', 'Test');
 
         // Bootstrap's .disabled only dims an anchor. On its own it leaves the
         // link in the tab order and announced as an ordinary link, so a

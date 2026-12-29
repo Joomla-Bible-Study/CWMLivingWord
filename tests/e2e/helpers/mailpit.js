@@ -10,7 +10,7 @@
  * Mailpit by default; anything exposing the same REST shape would do.
  * Override the location with MAILPIT_URL.
  *
- * @package  Livingword.Tests
+ * @package  Cwmreadingplans.Tests
  * @since    __DEPLOY_VERSION__
  */
 

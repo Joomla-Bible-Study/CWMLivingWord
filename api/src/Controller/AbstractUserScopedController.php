@@ -1,12 +1,12 @@
 <?php
 
 /**
- * @package    Livingword.Api
+ * @package    Cwmreadingplans.Api
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Api\Controller;
+namespace CWM\Component\Cwmreadingplans\Api\Controller;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -70,7 +70,7 @@ abstract class AbstractUserScopedController extends ApiController
             // means a misconfigured route cannot turn a personal resource into
             // an anonymous one.
             throw new RouteNotFoundException(
-                'LivingWord user data requires an authenticated user.'
+                'CWM Reading Plans user data requires an authenticated user.'
             );
         }
 
@@ -139,7 +139,7 @@ abstract class AbstractUserScopedController extends ApiController
     public function add()
     {
         throw new RouteNotFoundException(
-            \sprintf('Creating LivingWord %s over the API is not supported.', $this->contentType)
+            \sprintf('Creating CWM Reading Plans %s over the API is not supported.', $this->contentType)
         );
     }
 
@@ -153,7 +153,7 @@ abstract class AbstractUserScopedController extends ApiController
     public function edit()
     {
         throw new RouteNotFoundException(
-            \sprintf('Editing LivingWord %s over the API is not supported.', $this->contentType)
+            \sprintf('Editing CWM Reading Plans %s over the API is not supported.', $this->contentType)
         );
     }
 
@@ -169,7 +169,7 @@ abstract class AbstractUserScopedController extends ApiController
     public function delete($id = null)
     {
         throw new RouteNotFoundException(
-            \sprintf('Deleting LivingWord %s over the API is not supported.', $this->contentType)
+            \sprintf('Deleting CWM Reading Plans %s over the API is not supported.', $this->contentType)
         );
     }
 

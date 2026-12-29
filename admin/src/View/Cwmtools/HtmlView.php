@@ -1,20 +1,20 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Administrator\View\Cwmtools;
+namespace CWM\Component\Cwmreadingplans\Administrator\View\Cwmtools;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
 
 // phpcs:enable PSR1.Files.SideEffects
 
-use CWM\Component\Livingword\Administrator\Model\CwmtoolsModel;
+use CWM\Component\Cwmreadingplans\Administrator\Model\CwmtoolsModel;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\GenericDataException;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
@@ -86,7 +86,7 @@ class HtmlView extends BaseHtmlView
         $this->state         = $model->getState();
         $this->filterForm    = $model->getFilterForm();
         $this->activeFilters = $model->getActiveFilters();
-        $this->canDo         = ContentHelper::getActions('com_livingword');
+        $this->canDo         = ContentHelper::getActions('com_cwmreadingplans');
 
         if (\count($errors = $model->getErrors())) {
             throw new GenericDataException(implode("\n", $errors), 500);
@@ -108,7 +108,7 @@ class HtmlView extends BaseHtmlView
     {
         $toolbar = Toolbar::getInstance('toolbar');
 
-        ToolbarHelper::title(Text::_('COM_LIVINGWORD_MANAGE_TOOLS'), 'wrench');
+        ToolbarHelper::title(Text::_('COM_CWMREADINGPLANS_MANAGE_TOOLS'), 'wrench');
 
         if ($this->canDo->get('core.create')) {
             $toolbar->addNew('cwmtool.add');
@@ -143,7 +143,7 @@ class HtmlView extends BaseHtmlView
         }
 
         if ($this->canDo->get('core.admin')) {
-            ToolbarHelper::preferences('com_livingword');
+            ToolbarHelper::preferences('com_cwmreadingplans');
         }
     }
 }

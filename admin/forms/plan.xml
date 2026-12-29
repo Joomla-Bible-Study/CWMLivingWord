@@ -9,8 +9,8 @@
         <field
             name="alias"
             type="text"
-            label="COM_LIVINGWORD_PLAN_ALIAS"
-            description="COM_LIVINGWORD_PLAN_ALIAS_DESC"
+            label="COM_CWMREADINGPLANS_PLAN_ALIAS"
+            description="COM_CWMREADINGPLANS_PLAN_ALIAS_DESC"
             required="true"
             size="50"
             maxlength="50"
@@ -18,8 +18,8 @@
         <field
             name="title"
             type="text"
-            label="COM_LIVINGWORD_PLAN_TITLE"
-            description="COM_LIVINGWORD_PLAN_TITLE_DESC"
+            label="COM_CWMREADINGPLANS_PLAN_TITLE"
+            description="COM_CWMREADINGPLANS_PLAN_TITLE_DESC"
             required="true"
             size="100"
             maxlength="200"
@@ -27,24 +27,24 @@
         <field
             name="description"
             type="editor"
-            label="COM_LIVINGWORD_PLAN_DESCRIPTION"
-            description="COM_LIVINGWORD_PLAN_DESCRIPTION_DESC"
+            label="COM_CWMREADINGPLANS_PLAN_DESCRIPTION"
+            description="COM_CWMREADINGPLANS_PLAN_DESCRIPTION_DESC"
             filter="safehtml"
             buttons="true"
         />
         <field
             name="message"
             type="editor"
-            label="COM_LIVINGWORD_PLAN_MESSAGE"
-            description="COM_LIVINGWORD_PLAN_MESSAGE_DESC"
+            label="COM_CWMREADINGPLANS_PLAN_MESSAGE"
+            description="COM_CWMREADINGPLANS_PLAN_MESSAGE_DESC"
             filter="safehtml"
             buttons="true"
         />
         <field
             name="audio"
             type="radio"
-            label="COM_LIVINGWORD_PLAN_AUDIO"
-            description="COM_LIVINGWORD_PLAN_AUDIO_DESC"
+            label="COM_CWMREADINGPLANS_PLAN_AUDIO"
+            description="COM_CWMREADINGPLANS_PLAN_AUDIO_DESC"
             layout="joomla.form.field.radio.switcher"
             default="0"
         >
@@ -54,11 +54,11 @@
         <field
             name="audio_version"
             type="list"
-            label="COM_LIVINGWORD_PLAN_AUDIO_VERSION"
-            description="COM_LIVINGWORD_PLAN_AUDIO_VERSION_DESC"
+            label="COM_CWMREADINGPLANS_PLAN_AUDIO_VERSION"
+            description="COM_CWMREADINGPLANS_PLAN_AUDIO_VERSION_DESC"
             showon="audio:1"
         >
-            <option value="">COM_LIVINGWORD_PLAN_AUDIO_VERSION_DEFAULT</option>
+            <option value="">COM_CWMREADINGPLANS_PLAN_AUDIO_VERSION_DEFAULT</option>
             <option value="kjv">KJV</option>
             <option value="nkjv">NKJV</option>
             <option value="niv">NIV</option>
@@ -73,32 +73,32 @@
         <field
             name="testament"
             type="list"
-            label="COM_LIVINGWORD_PLAN_TESTAMENT"
-            description="COM_LIVINGWORD_PLAN_TESTAMENT_DESC"
+            label="COM_CWMREADINGPLANS_PLAN_TESTAMENT"
+            description="COM_CWMREADINGPLANS_PLAN_TESTAMENT_DESC"
             default="0"
             validate="options"
         >
-            <option value="0">COM_LIVINGWORD_PLAN_TESTAMENT_FULL</option>
-            <option value="1">COM_LIVINGWORD_PLAN_TESTAMENT_NT</option>
-            <option value="2">COM_LIVINGWORD_PLAN_TESTAMENT_OT</option>
+            <option value="0">COM_CWMREADINGPLANS_PLAN_TESTAMENT_FULL</option>
+            <option value="1">COM_CWMREADINGPLANS_PLAN_TESTAMENT_NT</option>
+            <option value="2">COM_CWMREADINGPLANS_PLAN_TESTAMENT_OT</option>
         </field>
         <field
             name="duration_type"
             type="list"
-            label="COM_LIVINGWORD_PLAN_DURATION_TYPE"
-            description="COM_LIVINGWORD_PLAN_DURATION_TYPE_DESC"
+            label="COM_CWMREADINGPLANS_PLAN_DURATION_TYPE"
+            description="COM_CWMREADINGPLANS_PLAN_DURATION_TYPE_DESC"
             default="annual"
             validate="options"
         >
-            <option value="annual">COM_LIVINGWORD_PLAN_DURATION_ANNUAL</option>
-            <option value="fixed">COM_LIVINGWORD_PLAN_DURATION_FIXED</option>
-            <option value="self_paced">COM_LIVINGWORD_PLAN_DURATION_SELF_PACED</option>
+            <option value="annual">COM_CWMREADINGPLANS_PLAN_DURATION_ANNUAL</option>
+            <option value="fixed">COM_CWMREADINGPLANS_PLAN_DURATION_FIXED</option>
+            <option value="self_paced">COM_CWMREADINGPLANS_PLAN_DURATION_SELF_PACED</option>
         </field>
         <field
             name="total_days"
             type="number"
-            label="COM_LIVINGWORD_PLAN_TOTAL_DAYS"
-            description="COM_LIVINGWORD_PLAN_TOTAL_DAYS_DESC"
+            label="COM_CWMREADINGPLANS_PLAN_TOTAL_DAYS"
+            description="COM_CWMREADINGPLANS_PLAN_TOTAL_DAYS_DESC"
             min="1"
             max="400"
             showon="duration_type!:annual"
@@ -134,18 +134,18 @@
         <field
             name="devotional_editor_content"
             type="editor"
-            label="COM_LIVINGWORD_READING_DEVOTIONAL"
+            label="COM_CWMREADINGPLANS_READING_DEVOTIONAL"
             hiddenLabel="true"
             filter="safehtml"
             buttons="true"
             height="400"
         />
     </fieldset>
-    <fieldset name="readings_fieldset" label="COM_LIVINGWORD_PLAN_READINGS">
+    <fieldset name="readings_fieldset" label="COM_CWMREADINGPLANS_PLAN_READINGS">
         <field
             name="readings"
             type="subform"
-            label="COM_LIVINGWORD_PLAN_READINGS"
+            label="COM_CWMREADINGPLANS_PLAN_READINGS"
             hiddenLabel="true"
             formsource="reading_row"
             multiple="true"

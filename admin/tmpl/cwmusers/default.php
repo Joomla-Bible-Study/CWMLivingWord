@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
@@ -16,12 +16,12 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Router\Route;
 
-/** @var \CWM\Component\Livingword\Administrator\View\Cwmusers\HtmlView $this */
+/** @var \CWM\Component\Cwmreadingplans\Administrator\View\Cwmusers\HtmlView $this */
 
 $listOrder = $this->escape($this->state->get('list.ordering'));
 $listDirn  = $this->escape($this->state->get('list.direction'));
 ?>
-<form action="<?php echo Route::_('index.php?option=com_livingword&view=cwmusers'); ?>" method="post" name="adminForm" id="adminForm">
+<form action="<?php echo Route::_('index.php?option=com_cwmreadingplans&view=cwmusers'); ?>" method="post" name="adminForm" id="adminForm">
     <div class="row">
         <div class="col-md-12">
             <div id="j-main-container" class="j-main-container">
@@ -33,35 +33,35 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
                     </div>
                 <?php else : ?>
                     <table class="table itemList" id="userList">
-                        <caption class="visually-hidden"><?php echo Text::_('COM_LIVINGWORD_MANAGE_SUBSCRIBERS'); ?></caption>
+                        <caption class="visually-hidden"><?php echo Text::_('COM_CWMREADINGPLANS_MANAGE_SUBSCRIBERS'); ?></caption>
                         <thead>
                             <tr>
                                 <td class="w-1 text-center">
                                     <?php echo HTMLHelper::_('grid.checkall'); ?>
                                 </td>
                                 <th scope="col">
-                                    <?php echo HTMLHelper::_('searchtools.sort', 'COM_LIVINGWORD_USER_NAME', 'u.name', $listDirn, $listOrder); ?>
+                                    <?php echo HTMLHelper::_('searchtools.sort', 'COM_CWMREADINGPLANS_USER_NAME', 'u.name', $listDirn, $listOrder); ?>
                                 </th>
                                 <th scope="col">
-                                    <?php echo Text::_('COM_LIVINGWORD_USER_PLAN'); ?>
+                                    <?php echo Text::_('COM_CWMREADINGPLANS_USER_PLAN'); ?>
                                 </th>
                                 <th scope="col" class="w-15 text-center">
-                                    <?php echo Text::_('COM_LIVINGWORD_USER_PROGRESS'); ?>
+                                    <?php echo Text::_('COM_CWMREADINGPLANS_USER_PROGRESS'); ?>
                                 </th>
                                 <th scope="col" class="w-5 text-center">
-                                    <?php echo HTMLHelper::_('searchtools.sort', 'COM_LIVINGWORD_USER_STREAK', 'a.streak_current', $listDirn, $listOrder); ?>
+                                    <?php echo HTMLHelper::_('searchtools.sort', 'COM_CWMREADINGPLANS_USER_STREAK', 'a.streak_current', $listDirn, $listOrder); ?>
                                 </th>
                                 <th scope="col" class="w-5 text-center">
-                                    <?php echo Text::_('COM_LIVINGWORD_USER_EMAIL_SUB'); ?>
+                                    <?php echo Text::_('COM_CWMREADINGPLANS_USER_EMAIL_SUB'); ?>
                                 </th>
                                 <th scope="col" class="w-5 text-center d-none d-md-table-cell">
-                                    <?php echo Text::_('COM_LIVINGWORD_USER_VERSION'); ?>
+                                    <?php echo Text::_('COM_CWMREADINGPLANS_USER_VERSION'); ?>
                                 </th>
                                 <th scope="col" class="w-10 d-none d-md-table-cell">
-                                    <?php echo Text::_('COM_LIVINGWORD_USER_STARTDATE'); ?>
+                                    <?php echo Text::_('COM_CWMREADINGPLANS_USER_STARTDATE'); ?>
                                 </th>
                                 <th scope="col" class="w-5 d-none d-lg-table-cell text-center">
-                                    <?php echo Text::_('COM_LIVINGWORD_USER_LAST_ACTIVE'); ?>
+                                    <?php echo Text::_('COM_CWMREADINGPLANS_USER_LAST_ACTIVE'); ?>
                                 </th>
                                 <th scope="col" class="w-3 text-center">
                                     <?php echo HTMLHelper::_('searchtools.sort', 'JGRID_HEADING_ID', 'a.id', $listDirn, $listOrder); ?>
@@ -81,7 +81,7 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
                                         <?php echo HTMLHelper::_('grid.id', $i, $item->id, false, 'cid', 'cb', $item->username ?? ''); ?>
                                     </td>
                                     <td>
-                                        <strong><?php echo $this->escape($item->username ?? Text::_('COM_LIVINGWORD_USER_UNKNOWN')); ?></strong>
+                                        <strong><?php echo $this->escape($item->username ?? Text::_('COM_CWMREADINGPLANS_USER_UNKNOWN')); ?></strong>
                                         <?php if (!empty($item->user_email)) : ?>
                                             <br><small class="text-body-secondary"><?php echo $this->escape($item->user_email); ?></small>
                                         <?php endif; ?>
@@ -101,7 +101,7 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
                                     </td>
                                     <td class="text-center">
                                         <?php if ($streak > 0) : ?>
-                                            <span class="badge bg-warning text-dark" title="<?php echo Text::sprintf('COM_LIVINGWORD_STREAK_BEST', $streakBest); ?>">
+                                            <span class="badge bg-warning text-dark" title="<?php echo Text::sprintf('COM_CWMREADINGPLANS_STREAK_BEST', $streakBest); ?>">
                                                 <?php echo $streak; ?>
                                             </span>
                                         <?php else : ?>
@@ -111,10 +111,10 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
                                     <td class="text-center">
                                         <?php if ($item->email) : ?>
                                             <span class="icon-publish text-success" aria-hidden="true"></span>
-                                            <span class="visually-hidden"><?php echo Text::_('COM_LIVINGWORD_FILTER_SUBSCRIBED'); ?></span>
+                                            <span class="visually-hidden"><?php echo Text::_('COM_CWMREADINGPLANS_FILTER_SUBSCRIBED'); ?></span>
                                         <?php else : ?>
                                             <span class="icon-unpublish text-body-secondary" aria-hidden="true"></span>
-                                            <span class="visually-hidden"><?php echo Text::_('COM_LIVINGWORD_FILTER_UNSUBSCRIBED'); ?></span>
+                                            <span class="visually-hidden"><?php echo Text::_('COM_CWMREADINGPLANS_FILTER_UNSUBSCRIBED'); ?></span>
                                         <?php endif; ?>
                                     </td>
                                     <td class="text-center d-none d-md-table-cell">

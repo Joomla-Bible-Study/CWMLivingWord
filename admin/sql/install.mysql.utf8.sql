@@ -1,6 +1,6 @@
--- LivingWord v5.2.0 Schema
+-- CWM Reading Plans v5.2.0 Schema
 
-CREATE TABLE IF NOT EXISTS `#__livingword_plans` (
+CREATE TABLE IF NOT EXISTS `#__cwmreadingplans_plans` (
   `id` int UNSIGNED NOT NULL AUTO_INCREMENT,
   `alias` varchar(50) NOT NULL DEFAULT '' COMMENT 'URL-safe slug (e.g. comp, newtest, bio)',
   `title` varchar(200) NOT NULL DEFAULT '' COMMENT 'Display name or language key',
@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS `#__livingword_plans` (
   KEY `idx_published` (`published`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS `#__livingword_plans_details` (
+CREATE TABLE IF NOT EXISTS `#__cwmreadingplans_plans_details` (
   `id` int UNSIGNED NOT NULL AUTO_INCREMENT,
   `plan_id` int UNSIGNED NOT NULL DEFAULT 0 COMMENT 'FK to plans.id',
   `ordering` int NOT NULL DEFAULT 0 COMMENT 'Day number within the plan',
@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS `#__livingword_plans_details` (
   KEY `idx_plan_ordering` (`plan_id`, `ordering`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS `#__livingword_users` (
+CREATE TABLE IF NOT EXISTS `#__cwmreadingplans_users` (
   `id` int UNSIGNED NOT NULL AUTO_INCREMENT,
   `user_id` int NOT NULL DEFAULT 0 COMMENT 'FK to #__users.id',
   `plan_id` int UNSIGNED NOT NULL DEFAULT 0 COMMENT 'FK to plans.id',
@@ -61,7 +61,7 @@ CREATE TABLE IF NOT EXISTS `#__livingword_users` (
   KEY `idx_action_token` (`action_token`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS `#__livingword_progress` (
+CREATE TABLE IF NOT EXISTS `#__cwmreadingplans_progress` (
   `id` int UNSIGNED NOT NULL AUTO_INCREMENT,
   `user_id` int NOT NULL COMMENT 'FK to #__users.id',
   `plan_id` int UNSIGNED NOT NULL COMMENT 'FK to plans.id',
@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS `#__livingword_progress` (
   KEY `idx_user_plan_day` (`user_id`, `plan_id`, `day`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS `#__livingword_links` (
+CREATE TABLE IF NOT EXISTS `#__cwmreadingplans_links` (
   `id` int UNSIGNED NOT NULL AUTO_INCREMENT,
   `name` varchar(200) NOT NULL DEFAULT '',
   `url` varchar(200) NOT NULL DEFAULT '',
@@ -89,7 +89,7 @@ CREATE TABLE IF NOT EXISTS `#__livingword_links` (
   KEY `idx_catid` (`catid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS `#__livingword_tools` (
+CREATE TABLE IF NOT EXISTS `#__cwmreadingplans_tools` (
   `id` int UNSIGNED NOT NULL AUTO_INCREMENT,
   `name` varchar(200) NOT NULL DEFAULT '',
   `description` varchar(500) NOT NULL DEFAULT '',
@@ -106,11 +106,11 @@ CREATE TABLE IF NOT EXISTS `#__livingword_tools` (
   KEY `idx_catid` (`catid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS `#__livingword_groups` (
+CREATE TABLE IF NOT EXISTS `#__cwmreadingplans_groups` (
   `id` int UNSIGNED NOT NULL AUTO_INCREMENT,
   `name` varchar(200) NOT NULL DEFAULT '' COMMENT 'Group display name',
   `description` text NOT NULL COMMENT 'Group description',
-  `plan_id` int UNSIGNED NOT NULL DEFAULT 0 COMMENT 'FK to #__livingword_plans.id',
+  `plan_id` int UNSIGNED NOT NULL DEFAULT 0 COMMENT 'FK to #__cwmreadingplans_plans.id',
   `start_date` date DEFAULT NULL COMMENT 'Group reading plan start date',
   `invite_token` varchar(64) NOT NULL DEFAULT '' COMMENT 'Token for invite link',
   `join_mode` varchar(20) NOT NULL DEFAULT 'open' COMMENT 'open, request, or private',
@@ -128,9 +128,9 @@ CREATE TABLE IF NOT EXISTS `#__livingword_groups` (
   KEY `idx_created_by` (`created_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS `#__livingword_group_members` (
+CREATE TABLE IF NOT EXISTS `#__cwmreadingplans_group_members` (
   `id` int UNSIGNED NOT NULL AUTO_INCREMENT,
-  `group_id` int UNSIGNED NOT NULL COMMENT 'FK to #__livingword_groups.id',
+  `group_id` int UNSIGNED NOT NULL COMMENT 'FK to #__cwmreadingplans_groups.id',
   `user_id` int NOT NULL COMMENT 'FK to #__users.id',
   `role` varchar(20) NOT NULL DEFAULT 'member' COMMENT 'member or leader',
   `joined_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -140,7 +140,7 @@ CREATE TABLE IF NOT EXISTS `#__livingword_group_members` (
   KEY `idx_group_id` (`group_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS `#__livingword_notes` (
+CREATE TABLE IF NOT EXISTS `#__cwmreadingplans_notes` (
   `id` int UNSIGNED NOT NULL AUTO_INCREMENT,
   `user_id` int NOT NULL COMMENT 'FK to #__users.id',
   `plan_id` int UNSIGNED NOT NULL COMMENT 'FK to plans.id',
@@ -153,9 +153,9 @@ CREATE TABLE IF NOT EXISTS `#__livingword_notes` (
   KEY `idx_user_plan` (`user_id`, `plan_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
 
--- LivingWord Seed Data (v5.2.0 schema)
+-- CWM Reading Plans Seed Data (v5.2.0 schema)
 
-INSERT INTO `#__livingword_plans` (`id`, `alias`, `title`, `description`, `message`, `audio`, `testament`, `published`, `ordering`) VALUES
+INSERT INTO `#__cwmreadingplans_plans` (`id`, `alias`, `title`, `description`, `message`, `audio`, `testament`, `published`, `ordering`) VALUES
 (1, 'bio', 'Biographical', 'Follow the lives of key Bible figures from Genesis to Revelation.', '<p>This plan guides you through Scripture by focusing on the people whose stories shaped biblical history.</p>', 0, 0, 1, 1),
 (2, 'chron', 'Chronological', 'Read the Bible in the order events occurred.', '<p>Experience Scripture as an unfolding story, with books and passages arranged by historical timeline.</p>', 0, 0, 1, 2),
 (3, 'comp', 'Comprehensive', 'Read through the entire Bible in one year.', '<p>A complete journey through every book of the Bible, Old and New Testament, in 365 daily readings.</p>', 1, 0, 1, 3),
@@ -165,7 +165,7 @@ INSERT INTO `#__livingword_plans` (`id`, `alias`, `title`, `description`, `messa
 (7, 'surv', 'Survey', 'A survey of the major themes and books of the Bible.', '<p>Sample key chapters from every major section of Scripture for a broad overview of the Bible''s message.</p>', 0, 0, 1, 7),
 (8, 'ttb', 'Thru the Bible', 'Read through the Bible from Genesis to Revelation.', '<p>A straight-through reading from the first verse of Genesis to the last verse of Revelation.</p>', 1, 0, 1, 8);
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (1, 1, 'Genesis 1-3', ''),
 (1, 2, 'Genesis 6-9', ''),
 (1, 3, 'Genesis 12-14', ''),
@@ -267,10 +267,10 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (1, 99, 'Acts 22-23', ''),
 (1, 100, 'Acts 24-26', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (1, 101, 'Acts 27-28', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (2, 1, 'Genesis 1-3', ''),
 (2, 2, 'Genesis 4-6', ''),
 (2, 3, 'Genesis 7-10', ''),
@@ -372,7 +372,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (2, 99, '1 Samuel 3-6', ''),
 (2, 100, '1 Samuel 7-10', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (2, 101, '1 Samuel 11-13', ''),
 (2, 102, '1 Samuel 14-15', ''),
 (2, 103, '1 Samuel 16-17', ''),
@@ -474,7 +474,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (2, 199, '2 Chronicles 32; Isaiah 40', ''),
 (2, 200, 'Isaiah 41-44', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (2, 201, 'Isaiah 45-48', ''),
 (2, 202, 'Isaiah 49-53', ''),
 (2, 203, 'Isaiah 54-58', ''),
@@ -576,7 +576,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (2, 299, 'Luke 11', ''),
 (2, 300, 'Luke 12-13', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (2, 301, 'Luke 14-16', ''),
 (2, 302, 'Luke 17-18', ''),
 (2, 303, 'Luke 19-20', ''),
@@ -643,7 +643,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (2, 364, 'Revelation 14-18', ''),
 (2, 365, 'Revelation 19-22', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (3, 1, 'Genesis 1-2; Matthew 1', ''),
 (3, 2, 'Genesis 3-4; Matthew 2-3', ''),
 (3, 3, 'Genesis 5-6; Matthew 4', ''),
@@ -745,7 +745,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (3, 99, 'Deuteronomy 25-27; Acts 11', ''),
 (3, 100, 'Deuteronomy 28; Acts 12', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (3, 101, 'Deuteronomy 29-30; Acts 13', ''),
 (3, 102, 'Deuteronomy 31; Acts 14', ''),
 (3, 103, 'Deuteronomy 32-33; Acts 15', ''),
@@ -847,7 +847,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (3, 199, '2 Chronicles 2-5; 2 Timothy 4', ''),
 (3, 200, '2 Chronicles 6; Titus 1', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (3, 201, '2 Chronicles 7-9; Titus 2', ''),
 (3, 202, '2 Chronicles 10-12; Titus 3', ''),
 (3, 203, '2 Chronicles 13-15; Philemon 1', ''),
@@ -949,7 +949,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (3, 299, 'Jeremiah 17-18; Psalm 40', ''),
 (3, 300, 'Jeremiah 19-21; Psalm 41', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (3, 301, 'Jeremiah 22-23; Psalm 42-43', ''),
 (3, 302, 'Jeremiah 24-25; Psalm 44', ''),
 (3, 303, 'Jeremiah 26-28; Psalm 45-47', ''),
@@ -1016,7 +1016,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (3, 364, 'Zechariah 11-14; Psalm 146-147', ''),
 (3, 365, 'Malachi 1-4; Psalm 148-150', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (4, 1, 'Matthew 1', ''),
 (4, 2, 'Matthew 2', ''),
 (4, 3, 'Matthew 3', ''),
@@ -1118,7 +1118,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (4, 99, 'Acts 10', ''),
 (4, 100, 'Acts 11', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (4, 101, 'Acts 12', ''),
 (4, 102, 'Acts 13', ''),
 (4, 103, 'Acts 14', ''),
@@ -1220,7 +1220,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (4, 199, '2 Timothy 3', ''),
 (4, 200, '2 Timothy 4', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (4, 201, 'Titus 1', ''),
 (4, 202, 'Titus 2', ''),
 (4, 203, 'Titus 3', ''),
@@ -1282,7 +1282,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (4, 259, 'Revelation 21', ''),
 (4, 260, 'Revelation 22', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (5, 1, 'Genesis 1-2', ''),
 (5, 2, 'Genesis 3-5', ''),
 (5, 3, 'Genesis 6-7', ''),
@@ -1384,7 +1384,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (5, 99, 'Joshua 15-16', ''),
 (5, 100, 'Joshua 17-18', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (5, 101, 'Joshua 19-21', ''),
 (5, 102, 'Joshua 22', ''),
 (5, 103, 'Joshua 23-24; Judges 1', ''),
@@ -1486,7 +1486,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (5, 199, 'Nehemiah 10-11', ''),
 (5, 200, 'Nehemiah 12', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (5, 201, 'Nehemiah 13; Esther 1-2', ''),
 (5, 202, 'Esther 3-6', ''),
 (5, 203, 'Esther 7-10', ''),
@@ -1588,7 +1588,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (5, 299, 'Isaiah 65-66; Jeremiah 1', ''),
 (5, 300, 'Jeremiah 2-3', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (5, 301, 'Jeremiah 4-5', ''),
 (5, 302, 'Jeremiah 6-7', ''),
 (5, 303, 'Jeremiah 8-9', ''),
@@ -1655,7 +1655,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (5, 364, 'Zechariah 10-14', ''),
 (5, 365, 'Malachi 1-4', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (6, 1, 'Matthew 1; Psalm 1', ''),
 (6, 2, 'Matthew 2; Psalm 2', ''),
 (6, 3, 'Matthew 3', ''),
@@ -1757,7 +1757,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (6, 99, 'Acts 10; Psalm 58', ''),
 (6, 100, 'Acts 11', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (6, 101, 'Acts 12; Psalm 59', ''),
 (6, 102, 'Acts 13', ''),
 (6, 103, 'Acts 14; Psalm 60', ''),
@@ -1859,7 +1859,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (6, 199, '2 Timothy 3', ''),
 (6, 200, '2 Timothy 4; Psalm 116', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (6, 201, 'Titus 1', ''),
 (6, 202, 'Titus 2; Psalm 117', ''),
 (6, 203, 'Titus 3; Psalm 118', ''),
@@ -1921,7 +1921,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (6, 259, 'Revelation 21; Psalm 150', ''),
 (6, 260, 'Revelation 22', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (7, 1, 'Genesis 1-2', ''),
 (7, 2, 'Genesis 3,12,15', ''),
 (7, 3, 'Genesis 22; Exodus 3', ''),
@@ -1962,7 +1962,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (7, 38, 'James 1; 1 Peter 1', ''),
 (7, 39, '1 John 4; Revelation 21-22', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (8, 1, 'Genesis 1-3', ''),
 (8, 2, 'Genesis 4-6', ''),
 (8, 3, 'Genesis 7-10', ''),
@@ -2064,7 +2064,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (8, 99, '2 Samuel 14-15', ''),
 (8, 100, '2 Samuel 16-18', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (8, 101, '2 Samuel 19-21', ''),
 (8, 102, '2 Samuel 22-23', ''),
 (8, 103, '2 Samuel 24; 1 Kings 1', ''),
@@ -2166,7 +2166,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (8, 199, 'Proverbs 17-19', ''),
 (8, 200, 'Proverbs 20-22', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (8, 201, 'Proverbs 23-24', ''),
 (8, 202, 'Proverbs 25-28', ''),
 (8, 203, 'Proverbs 29-30', ''),
@@ -2268,7 +2268,7 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (8, 299, 'Luke 11', ''),
 (8, 300, 'Luke 12-13', '');
 
-INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
+INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES
 (8, 301, 'Luke 14-16', ''),
 (8, 302, 'Luke 17-18', ''),
 (8, 303, 'Luke 19-20', ''),
@@ -2336,8 +2336,8 @@ INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `au
 (8, 365, 'Revelation 19-22', '');
 
 -- Sample links land uncategorized (catid = 0). Categories are created by the
--- admin via System → Categories → com_livingword.link after install.
-INSERT INTO `#__livingword_links` (`name`, `url`, `catid`, `target`, `published`, `ordering`) VALUES
+-- admin via System → Categories → com_cwmreadingplans.link after install.
+INSERT INTO `#__cwmreadingplans_links` (`name`, `url`, `catid`, `target`, `published`, `ordering`) VALUES
 ('Blue Letter Bible', 'https://www.blueletterbible.org', 0, 2, 1, 1),
 ('Bible Hub', 'https://biblehub.com', 0, 2, 1, 2),
 ('Bible Project', 'https://bibleproject.com', 0, 2, 1, 3),
@@ -2348,7 +2348,7 @@ INSERT INTO `#__livingword_links` (`name`, `url`, `catid`, `target`, `published`
 ('Superbook Kids', 'https://www.superbook.cbn.com', 0, 2, 1, 8),
 ('Bible App for Kids', 'https://bibleappforkids.com', 0, 2, 1, 9);
 
-INSERT INTO `#__livingword_tools` (`name`, `description`, `url`, `icon`, `color`, `published`, `ordering`) VALUES
+INSERT INTO `#__cwmreadingplans_tools` (`name`, `description`, `url`, `icon`, `color`, `published`, `ordering`) VALUES
 ('Bible Dictionary', 'Look up definitions of Bible words and terms.', 'https://www.blueletterbible.org/lexicon/', 'icon-book', 'text-primary', 1, 1),
 ('Bible Commentary', 'Read commentary and study notes.', 'https://enduringword.com/bible-commentary/', 'icon-file-alt', 'text-info', 1, 2),
 ('Bible Concordance', 'Search for words and phrases across the entire Bible.', 'https://www.blueletterbible.org/search.cfm', 'icon-search', 'text-success', 1, 3),

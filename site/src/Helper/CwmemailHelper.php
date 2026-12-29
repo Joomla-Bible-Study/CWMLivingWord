@@ -1,12 +1,12 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Site\Helper;
+namespace CWM\Component\Cwmreadingplans\Site\Helper;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -36,7 +36,7 @@ class CwmemailHelper
      */
     public static function getBranding(): object
     {
-        $params   = ComponentHelper::getParams('com_livingword');
+        $params   = ComponentHelper::getParams('com_cwmreadingplans');
         $siteName = Factory::getApplication()->get('sitename');
 
         return (object) [

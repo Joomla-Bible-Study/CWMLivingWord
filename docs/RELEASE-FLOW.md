@@ -1,7 +1,7 @@
-# CWMLivingWord — Branching & Release Flow
+# CWMReadingPlans — Branching & Release Flow
 
-**Repository:** [`Joomla-Bible-Study/CWMLivingWord`](https://github.com/Joomla-Bible-Study/CWMLivingWord)
-**Applies to:** `CWMLivingWord`, `CWMScriptureLinks`, `lib_cwmscripture`, `cwm-build-tools`, `CWMPrayerCenter`, `Proclaim`
+**Repository:** [`Joomla-Bible-Study/CWMReadingPlans`](https://github.com/Joomla-Bible-Study/CWMReadingPlans)
+**Applies to:** `CWMReadingPlans`, `CWMScriptureLinks`, `lib_cwmscripture`, `cwm-build-tools`, `CWMPrayerCenter`, `Proclaim`
 **Proclaim differs in one step only** — see [§8](#8-proclaim)
 **Status:** Draft for review
 **Last updated:** 2026-07-30
@@ -96,7 +96,7 @@ composer release -- 5.6.0-beta1
 
 The gate is core Joomla, not ARS: `Updater::findUpdates()` defaults to `STABILITY_STABLE`, and com_installer's **Minimum Stability** option defaults to `4` (Stable). A site only sees pre-releases if its admin deliberately opts in.
 
-**One stream serves both channels.** Pre-releases go to the same ARS stream (LivingWord = stream 6, category 7). Do not create a second stream, package, or branch for unstable builds.
+**One stream serves both channels.** Pre-releases go to the same ARS stream (CWM Reading Plans = stream 6, category 7). Do not create a second stream, package, or branch for unstable builds.
 
 ---
 
@@ -170,12 +170,12 @@ https://www.christianwebministries.org/index.php?option=com_ars&view=update&task
 The submodule chain is strictly ordered and cannot be parallelized:
 
 ```
-lib_cwmscripture  →  CWMScriptureLinks  →  CWMLivingWord / Proclaim
+lib_cwmscripture  →  CWMScriptureLinks  →  CWMReadingPlans / Proclaim
 ```
 
 1. Land and release `lib_cwmscripture`.
 2. Bump the submodule pointer in `CWMScriptureLinks` (`chore/bump-lib-submodule`).
-3. Consumers pick it up on their next build — LivingWord fetches the latest `pkg_cwmscripture` **GitHub release** at build time via `build/fetch_dependencies.php` (it asks for `releases/latest`). A `CWMScriptureLinks` tag that has no GitHub release is never bundled.
+3. Consumers pick it up on their next build — CWM Reading Plans fetches the latest `pkg_cwmscripture` **GitHub release** at build time via `build/fetch_dependencies.php` (it asks for `releases/latest`). A `CWMScriptureLinks` tag that has no GitHub release is never bundled.
 
 A fix in the library is **not** live for consumers until step 2 happens, even though it's on all three `main` branches.
 
