@@ -6,7 +6,7 @@
  *
  * LivingWord installs pkg_cwmscripture without declaring it as a package child,
  * so removing LivingWord must leave the library, its three plugins and the
- * shared tables in place. Proclaim and ScriptureLinks use them too, and a site's
+ * shared tables in place. Proclaim and the CWM Scripture plugins use them too, and a site's
  * downloaded translations live in them.
  *
  * On each install this:
@@ -61,12 +61,12 @@ const PROBE_CACHE_ROWS = 2;
 
 /**
  * The shared scripture stack, as #__extensions identifies it. The folder tells
- * apart the task and system plugins, which share the element cwmscripture.
+ * apart the content, task and system plugins, which share the element cwmscripture.
  */
 const SCRIPTURE_STACK = [
     ['package', '', 'pkg_cwmscripture'],
     ['library', '', 'cwmscripture'],
-    ['plugin', 'content', 'scripturelinks'],
+    ['plugin', 'content', 'cwmscripture'],
     ['plugin', 'task', 'cwmscripture'],
     ['plugin', 'system', 'cwmscripture'],
 ];

@@ -46,7 +46,7 @@ The scripture package is shared with [CWM Proclaim](https://github.com/Joomla-Bi
 Scripture comes from the **CWM Scripture library** (`lib_cwmscripture`), which LivingWord treats as an optional dependency:
 
 - **Text** comes from locally downloaded translations, GetBible.net, or API.Bible. **Audio** comes from Bible Brain.
-- Providers, API keys, GDPR mode and the translation manager are configured in the **Content - ScriptureLinks** plugin (`plg_content_scripturelinks`), not in LivingWord.
+- Providers, API keys, GDPR mode and the translation manager are configured in the **Content - CWM Scripture** plugin (`plg_content_cwmscripture`), not in LivingWord.
 - The component option **Scripture Display Mode** chooses how a reading appears: *Inline*, *Toggle* (click to show), or *Reference Only*.
 - LivingWord does not send readers to external Bible websites. When scripture text is unavailable (the library is missing, the mode is Reference Only, or no provider answered), the reading is shown as its plain reference, for example "Genesis 1-3".
 

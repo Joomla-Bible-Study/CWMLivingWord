@@ -6,7 +6,7 @@
     },
     "profile": "package-wrapper",
     "manifests": {
-        "_comment": "All five manifests bump in lockstep on a LivingWord release. The bundled CWM Scripture extensions (lib_cwmscripture, plg_content_scripturelinks, plg_task_cwmscripture, plg_system_cwmscripture) live in the CWMScriptureLinks repo and are versioned there \u2014 the preBuild hook (build/fetch_dependencies.php) pulls in the whole pkg_cwmscripture.zip as a prebuilt include, so none of them is listed here. Nor is the library a Composer dependency: the ../lib_cwmscripture path repository was dropped in 8d6e6da because it broke CI. At runtime it is a soft dependency \u2014 every call site is guarded by class_exists() / LibraryVersion::isInstalled().",
+        "_comment": "All five manifests bump in lockstep on a LivingWord release. The bundled CWM Scripture extensions (lib_cwmscripture, plg_content_cwmscripture, plg_task_cwmscripture, plg_system_cwmscripture) live in the CWMScriptureLinks repo and are versioned there \u2014 the preBuild hook (build/fetch_dependencies.php) pulls in the whole pkg_cwmscripture.zip as a prebuilt include, so none of them is listed here. Nor is the library a Composer dependency: the ../lib_cwmscripture path repository was dropped in 8d6e6da because it broke CI. At runtime it is a soft dependency \u2014 every call site is guarded by class_exists() / LibraryVersion::isInstalled().",
         "package": "build/pkg_livingword.xml",
         "extensions": [
             {
@@ -270,7 +270,7 @@
                         { "element": "cwmscripture", "type": "library" },
                         { "element": "cwmscripture", "type": "plugin", "folder": "task" },
                         { "element": "cwmscripture", "type": "plugin", "folder": "system" },
-                        { "element": "scripturelinks", "type": "plugin", "folder": "content" },
+                        { "element": "cwmscripture", "type": "plugin", "folder": "content" },
                         { "element": "pkg_cwmscripture", "type": "package" }
                     ],
                     "tablePrefixes": ["bsms_bible"]
@@ -299,7 +299,7 @@
     },
     "_languages_comment": "cwm-sync-languages keeps each protected term as written in every language: it masks the term before translation and rejects a translation that drops it. Machine translation had renamed LivingWord in its own title and messages, for example \"Живое Слово\" and \"活道\". Needs a cwm-build-tools with protectedTerms; older versions ignore the key.",
     "languages": {
-        "protectedTerms": ["LivingWord", "Proclaim", "CWM", "ScriptureLinks", "Scripture Links"]
+        "protectedTerms": ["LivingWord", "Proclaim", "CWM", "CWM Scripture"]
     },
     "ars": {
         "endpoint": "https://www.christianwebministries.org",

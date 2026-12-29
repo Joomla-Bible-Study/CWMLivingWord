@@ -44,7 +44,7 @@ return new class () implements InstallerScriptInterface {
      */
     private const SCRIPTURE_EXTENSIONS = [
         ['type' => 'library', 'element' => 'cwmscripture',   'folder' => ''],
-        ['type' => 'plugin',  'element' => 'scripturelinks', 'folder' => 'content'],
+        ['type' => 'plugin',  'element' => 'cwmscripture',   'folder' => 'content'],
         ['type' => 'plugin',  'element' => 'cwmscripture',   'folder' => 'task'],
     ];
 
@@ -449,7 +449,7 @@ return new class () implements InstallerScriptInterface {
      * Runs on uninstall.
      *
      * Deliberately does not touch the scripture stack: it is shared with Proclaim
-     * and ScriptureLinks, and must survive — along with every downloaded
+     * and the CWM Scripture plugins, and must survive — along with every downloaded
      * translation — when LivingWord goes. That is the whole point of this file.
      *
      * @param   InstallerAdapter  $adapter  The installer adapter
