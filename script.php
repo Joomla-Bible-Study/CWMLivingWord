@@ -67,6 +67,8 @@ class Com_cwmreadingplansInstallerScript
     public function uninstall(InstallerAdapter $adapter): bool
     {
         $this->unregisterScriptureConsumer();
+        $this->removeSeededMenu();
+        $this->removeContentTypes();
 
         return true;
     }
@@ -180,6 +182,124 @@ class Com_cwmreadingplansInstallerScript
         }
 
         return true;
+    }
+
+    /**
+     * Remove the menu the install seeded, with its items.
+     *
+     * Joomla's MenuType table deletes the menu's items and any mod_menu module
+     * showing it. Module assignments to those items are removed too, and the
+     * menu tree is rebuilt. A failure is reported and does not stop the
+     * uninstall.
+     *
+     * @return  void
+     *
+     * @since   __DEPLOY_VERSION__
+     */
+    private function removeSeededMenu(): void
+    {
+        try {
+            $db = Factory::getContainer()->get(DatabaseInterface::class);
+
+            $typeId = (int) $db->setQuery(
+                $db->createQuery()
+                    ->select($db->quoteName('id'))
+                    ->from($db->quoteName('#__menu_types'))
+                    ->where($db->quoteName('menutype') . ' = ' . $db->quote('cwmreadingplans-menu'))
+            )->loadResult();
+
+            if ($typeId === 0) {
+                return;
+            }
+
+            $itemIds = array_map('intval', $db->setQuery(
+                $db->createQuery()
+                    ->select($db->quoteName('id'))
+                    ->from($db->quoteName('#__menu'))
+                    ->where($db->quoteName('menutype') . ' = ' . $db->quote('cwmreadingplans-menu'))
+            )->loadColumn() ?: []);
+
+            $menuType = Table::getInstance('MenuType');
+
+            if (!$menuType->delete($typeId)) {
+                throw new \RuntimeException('the menu could not be deleted');
+            }
+
+            if ($itemIds !== []) {
+                // A negative menuid assigns a module to every page except that item.
+                $ids = implode(',', array_merge($itemIds, array_map(static fn (int $id): int => -$id, $itemIds)));
+
+                $db->setQuery(
+                    $db->createQuery()
+                        ->delete($db->quoteName('#__modules_menu'))
+                        ->where($db->quoteName('menuid') . ' IN (' . $ids . ')')
+                )->execute();
+            }
+
+            Table::getInstance('Menu')->rebuild();
+        } catch (\Throwable $e) {
+            Factory::getApplication()->enqueueMessage(
+                'CWM Reading Plans could not remove its menu (cwmreadingplans-menu): ' . $e->getMessage(),
+                'warning'
+            );
+        }
+    }
+
+    /**
+     * Remove the content types registered for tagging, with their tags.
+     *
+     * The tag map and UCM rows that reference plans, links and groups go with
+     * the content types, so no tag points at an item that no longer exists.
+     * The tags themselves stay; other content may use them.
+     *
+     * @return  void
+     *
+     * @since   __DEPLOY_VERSION__
+     */
+    private function removeContentTypes(): void
+    {
+        try {
+            $db    = Factory::getContainer()->get(DatabaseInterface::class);
+            $alias = $db->quote('com_cwmreadingplans.%');
+
+            $typeIds = array_map('intval', $db->setQuery(
+                $db->createQuery()
+                    ->select($db->quoteName('type_id'))
+                    ->from($db->quoteName('#__content_types'))
+                    ->where($db->quoteName('type_alias') . ' LIKE ' . $alias)
+            )->loadColumn() ?: []);
+
+            $db->setQuery(
+                $db->createQuery()
+                    ->delete($db->quoteName('#__contentitem_tag_map'))
+                    ->where($db->quoteName('type_alias') . ' LIKE ' . $alias)
+            )->execute();
+
+            $db->setQuery(
+                $db->createQuery()
+                    ->delete($db->quoteName('#__ucm_content'))
+                    ->where($db->quoteName('core_type_alias') . ' LIKE ' . $alias)
+            )->execute();
+
+            if ($typeIds !== []) {
+                $db->setQuery(
+                    $db->createQuery()
+                        ->delete($db->quoteName('#__ucm_base'))
+                        ->whereIn($db->quoteName('ucm_type_id'), $typeIds)
+                )->execute();
+            }
+
+            $db->setQuery(
+                $db->createQuery()
+                    ->delete($db->quoteName('#__content_types'))
+                    ->where($db->quoteName('type_alias') . ' LIKE ' . $alias)
+            )->execute();
+        } catch (\Throwable $e) {
+            Factory::getApplication()->enqueueMessage(
+                'CWM Reading Plans could not remove its tag content types: ' . $e->getMessage(),
+                'warning'
+            );
+        }
     }
 
     /**

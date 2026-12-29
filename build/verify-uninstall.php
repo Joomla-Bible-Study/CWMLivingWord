@@ -337,6 +337,24 @@ foreach ($installs as $install) {
             $fail('the consumer registry still names com_cwmreadingplans after its removal.');
         }
 
+        // The menu the install seeded, and the content types it registered for
+        // tagging, go with it.
+        $leftovers = [
+            'menu items in cwmreadingplans-menu' => "SELECT COUNT(*) FROM `{$site->table('#__menu')}` WHERE `menutype` = 'cwmreadingplans-menu'",
+            'the cwmreadingplans-menu menu'      => "SELECT COUNT(*) FROM `{$site->table('#__menu_types')}` WHERE `menutype` = 'cwmreadingplans-menu'",
+            'content types'                      => "SELECT COUNT(*) FROM `{$site->table('#__content_types')}` WHERE `type_alias` LIKE 'com_cwmreadingplans.%'",
+        ];
+
+        foreach ($leftovers as $label => $sql) {
+            $found = countOf($site, $sql);
+
+            if ($found === 0) {
+                echo "  OK   no {$label} left\n";
+            } else {
+                $fail("{$found} {$label} left after the package was removed.");
+            }
+        }
+
         // 4b. The scripture stack and its data are still there.
         foreach (SCRIPTURE_STACK as [$type, $folder, $element]) {
             $label = $folder === '' ? "{$type} {$element}" : "{$type} {$folder}/{$element}";
