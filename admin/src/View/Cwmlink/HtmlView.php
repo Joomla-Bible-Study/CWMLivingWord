@@ -1,20 +1,20 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Administrator\View\Cwmlink;
+namespace CWM\Component\Cwmreadingplans\Administrator\View\Cwmlink;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
 
 // phpcs:enable PSR1.Files.SideEffects
 
-use CWM\Component\Livingword\Administrator\Model\CwmlinkModel;
+use CWM\Component\Cwmreadingplans\Administrator\Model\CwmlinkModel;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
@@ -71,7 +71,7 @@ class HtmlView extends BaseHtmlView
         $this->form  = $model->getForm();
         $this->item  = $model->getItem();
         $this->state = $model->getState();
-        $this->canDo = ContentHelper::getActions('com_livingword');
+        $this->canDo = ContentHelper::getActions('com_cwmreadingplans');
 
         if (\count($errors = $model->getErrors())) {
             throw new GenericDataException(implode("\n", $errors), 500);
@@ -93,9 +93,9 @@ class HtmlView extends BaseHtmlView
     {
         Factory::getApplication()->getInput()->set('hidemainmenu', true);
         $isNew = ((int) $this->item->id === 0);
-        $title = $isNew ? Text::_('COM_LIVINGWORD_NEW') : Text::_('COM_LIVINGWORD_EDIT');
+        $title = $isNew ? Text::_('COM_CWMREADINGPLANS_NEW') : Text::_('COM_CWMREADINGPLANS_EDIT');
 
-        ToolbarHelper::title(Text::_('COM_LIVINGWORD_LINK') . ': ' . $title, 'link');
+        ToolbarHelper::title(Text::_('COM_CWMREADINGPLANS_LINK') . ': ' . $title, 'link');
 
         if ($this->canDo->get('core.create') || $this->canDo->get('core.edit')) {
             ToolbarHelper::apply('cwmlink.apply');

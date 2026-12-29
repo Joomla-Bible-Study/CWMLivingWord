@@ -28,7 +28,7 @@
 
 const { test, expect } = require('@playwright/test');
 
-const API = '/api/index.php/v1/livingword';
+const API = '/api/index.php/v1/cwmreadingplans';
 
 /** Set by the token test, consumed by everything after it. */
 let apiToken = '';
@@ -45,7 +45,7 @@ function auth() {
 test.describe.serial('Web Services API acceptance (package install) @api', () => {
     test('the webservices plugin is installed and enabled', async ({ page }) => {
         await page.goto(
-            '/administrator/index.php?option=com_plugins&filter[search]=livingword&filter[folder]=webservices',
+            '/administrator/index.php?option=com_plugins&filter[search]=Reading%20Plans&filter[folder]=webservices',
             // domcontentloaded, not networkidle: the Joomla admin keeps
             // background requests going, so networkidle can never settle and
             // the wait becomes a 30s timeout on a page that rendered instantly.
@@ -57,14 +57,14 @@ test.describe.serial('Web Services API acceptance (package install) @api', () =>
 
         expect(
             await rows.count(),
-            'plg_webservices_livingword is not in the Plugins screen. If this site has no '
-            + 'LivingWord at all, run `composer test:install` first — this suite asserts the '
+            'plg_webservices_cwmreadingplans is not in the Plugins screen. If this site has no '
+            + 'CWM Reading Plans at all, run `composer test:install` first — this suite asserts the '
             + 'state that harness produces.',
         ).toBeGreaterThan(0);
 
         await expect(
             rows.first().locator('.tbody-icon .icon-publish, a[data-bs-original-title*="Unpublish"], .icon-publish'),
-            'plg_webservices_livingword exists but is disabled — a clean install must come up '
+            'plg_webservices_cwmreadingplans exists but is disabled — a clean install must come up '
             + 'with the API reachable.',
         ).toHaveCount(1);
     });

@@ -12,17 +12,17 @@
  *
  * Each test leaves the journal as it found it.
  *
- * @package  Livingword.Tests
+ * @package  Cwmreadingplans.Tests
  * @since    __DEPLOY_VERSION__
  */
 
 const { test, expect } = require('@playwright/test');
 
-const HOME = 'index.php?option=com_livingword&view=cwmhome';
+const HOME = 'index.php?option=com_cwmreadingplans&view=cwmhome';
 
-const JOURNAL  = '[data-livingword-notes]';
-const TEXTAREA = '[data-livingword-notes] .livingword-notes-textarea';
-const STATUS   = '[data-livingword-notes] .livingword-notes-status';
+const JOURNAL  = '[data-cwmreadingplans-notes]';
+const TEXTAREA = '[data-cwmreadingplans-notes] .cwmreadingplans-notes-textarea';
+const STATUS   = '[data-cwmreadingplans-notes] .cwmreadingplans-notes-status';
 
 // The client debounces for 800ms; allow for the round trip after it.
 const AUTOSAVE_TIMEOUT = 10000;
@@ -127,8 +127,8 @@ test.describe('Reading journal @member', () => {
         // the key itself when the key was never pushed to the page with
         // Text::script(), and because a key is a non-empty string the client's
         // `|| 'Saved'` fallback never fires — so the reader is shown
-        // COM_LIVINGWORD_NOTES_SAVED verbatim.
-        await expect(status, 'the status shows a translated string').not.toContainText(/^COM_LIVINGWORD_/);
+        // COM_CWMREADINGPLANS_NOTES_SAVED verbatim.
+        await expect(status, 'the status shows a translated string').not.toContainText(/^COM_CWMREADINGPLANS_/);
 
         await typeAndWaitForSave(page, original);
     });
@@ -138,7 +138,7 @@ test.describe('Reading journal @member', () => {
             const url = new URL(window.location.origin);
 
             url.pathname = '/index.php';
-            url.search = 'option=com_livingword&task=cwmnotes.save&format=json'
+            url.search = 'option=com_cwmreadingplans&task=cwmnotes.save&format=json'
                 + '&plan_id=1&day=1&note_text=untokened';
 
             const res = await fetch(url.toString(), { credentials: 'same-origin' });

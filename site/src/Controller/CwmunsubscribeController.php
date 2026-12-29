@@ -1,20 +1,20 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Site\Controller;
+namespace CWM\Component\Cwmreadingplans\Site\Controller;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
 
 // phpcs:enable PSR1.Files.SideEffects
 
-use CWM\Component\Livingword\Site\Helper\CwmuserHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmuserHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Controller\BaseController;
 
@@ -30,7 +30,7 @@ class CwmunsubscribeController extends BaseController
     /**
      * Unsubscribe a user from daily reading emails using their token.
      *
-     * URL: index.php?option=com_livingword&task=cwmunsubscribe.unsubscribe&token=XXX
+     * URL: index.php?option=com_cwmreadingplans&task=cwmunsubscribe.unsubscribe&token=XXX
      *
      * @return  void
      *
@@ -44,10 +44,10 @@ class CwmunsubscribeController extends BaseController
         $success = CwmuserHelper::unsubscribeByToken($db, $token);
 
         $app = $this->app;
-        $app->setUserState('com_livingword.unsubscribe.success', $success);
+        $app->setUserState('com_cwmreadingplans.unsubscribe.success', $success);
 
         $this->setRedirect(
-            \Joomla\CMS\Router\Route::_('index.php?option=com_livingword&view=cwmunsubscribe', false)
+            \Joomla\CMS\Router\Route::_('index.php?option=com_cwmreadingplans&view=cwmunsubscribe', false)
         );
     }
 }

@@ -1,19 +1,19 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Site\Controller;
+namespace CWM\Component\Cwmreadingplans\Site\Controller;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
 // phpcs:enable PSR1.Files.SideEffects
 
-use CWM\Component\Livingword\Site\Helper\CwmuserHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmuserHelper;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
@@ -24,7 +24,7 @@ use Joomla\Database\DatabaseInterface;
 /**
  * Controller for one-click plan subscription from the home onboarding view.
  *
- * Handles POST `cwmsubscribe.start` task: creates a #__livingword_users
+ * Handles POST `cwmsubscribe.start` task: creates a #__cwmreadingplans_users
  * row with the chosen plan_id + sensible defaults, then redirects back to
  * cwmhome which picks up the new subscription.
  *
@@ -48,8 +48,8 @@ class CwmsubscribeController extends BaseController
         $user = $app->getIdentity();
 
         if ($user === null || (int) $user->id === 0) {
-            $app->enqueueMessage(Text::_('COM_LIVINGWORD_SUBSCRIBE_LOGIN_REQUIRED'), 'warning');
-            $app->redirect('index.php?option=com_livingword&view=cwmhome');
+            $app->enqueueMessage(Text::_('COM_CWMREADINGPLANS_SUBSCRIBE_LOGIN_REQUIRED'), 'warning');
+            $app->redirect('index.php?option=com_cwmreadingplans&view=cwmhome');
 
             return;
         }
@@ -57,8 +57,8 @@ class CwmsubscribeController extends BaseController
         $planId = (int) $app->getInput()->getInt('plan_id', 0);
 
         if ($planId <= 0) {
-            $app->enqueueMessage(Text::_('COM_LIVINGWORD_SUBSCRIBE_INVALID_PLAN'), 'error');
-            $app->redirect('index.php?option=com_livingword&view=cwmhome');
+            $app->enqueueMessage(Text::_('COM_CWMREADINGPLANS_SUBSCRIBE_INVALID_PLAN'), 'error');
+            $app->redirect('index.php?option=com_cwmreadingplans&view=cwmhome');
 
             return;
         }
@@ -68,19 +68,19 @@ class CwmsubscribeController extends BaseController
         // Verify the plan exists and is published before writing.
         $query = $db->getQuery(true)
             ->select('COUNT(*)')
-            ->from($db->quoteName('#__livingword_plans'))
+            ->from($db->quoteName('#__cwmreadingplans_plans'))
             ->where($db->quoteName('id') . ' = ' . $planId)
             ->where($db->quoteName('published') . ' = 1');
         $db->setQuery($query);
 
         if ((int) $db->loadResult() === 0) {
-            $app->enqueueMessage(Text::_('COM_LIVINGWORD_SUBSCRIBE_INVALID_PLAN'), 'error');
-            $app->redirect('index.php?option=com_livingword&view=cwmhome');
+            $app->enqueueMessage(Text::_('COM_CWMREADINGPLANS_SUBSCRIBE_INVALID_PLAN'), 'error');
+            $app->redirect('index.php?option=com_cwmreadingplans&view=cwmhome');
 
             return;
         }
 
-        $params = ComponentHelper::getParams('com_livingword');
+        $params = ComponentHelper::getParams('com_cwmreadingplans');
 
         $settings = (object) [
             'user_id'       => (int) $user->id,
@@ -93,11 +93,11 @@ class CwmsubscribeController extends BaseController
         ];
 
         if (CwmuserHelper::saveUserData($db, $settings)) {
-            $app->enqueueMessage(Text::_('COM_LIVINGWORD_SUBSCRIBE_SUCCESS'), 'message');
+            $app->enqueueMessage(Text::_('COM_CWMREADINGPLANS_SUBSCRIBE_SUCCESS'), 'message');
         } else {
-            $app->enqueueMessage(Text::_('COM_LIVINGWORD_SUBSCRIBE_FAILED'), 'error');
+            $app->enqueueMessage(Text::_('COM_CWMREADINGPLANS_SUBSCRIBE_FAILED'), 'error');
         }
 
-        $app->redirect('index.php?option=com_livingword&view=cwmhome');
+        $app->redirect('index.php?option=com_cwmreadingplans&view=cwmhome');
     }
 }

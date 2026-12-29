@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Administrator\Model;
+namespace CWM\Component\Cwmreadingplans\Administrator\Model;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -100,16 +100,16 @@ class CwmgroupsModel extends ListModel
                 ]))
             )
         );
-        $query->from($db->quoteName('#__livingword_groups', 'a'));
+        $query->from($db->quoteName('#__cwmreadingplans_groups', 'a'));
 
         // Join plan title
         $query->select($db->quoteName('p.title', 'plan_title'))
-            ->join('LEFT', $db->quoteName('#__livingword_plans', 'p') . ' ON ' . $db->quoteName('p.id') . ' = ' . $db->quoteName('a.plan_id'));
+            ->join('LEFT', $db->quoteName('#__cwmreadingplans_plans', 'p') . ' ON ' . $db->quoteName('p.id') . ' = ' . $db->quoteName('a.plan_id'));
 
         // Subselect member count
         $memberCountQuery = $db->getQuery(true)
             ->select('COUNT(*)')
-            ->from($db->quoteName('#__livingword_group_members', 'gm'))
+            ->from($db->quoteName('#__cwmreadingplans_group_members', 'gm'))
             ->where($db->quoteName('gm.group_id') . ' = ' . $db->quoteName('a.id'));
         $query->select('(' . $memberCountQuery . ') AS ' . $db->quoteName('member_count'));
 

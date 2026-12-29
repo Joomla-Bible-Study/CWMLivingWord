@@ -1,12 +1,12 @@
 <?php
 
 /**
- * @package    Livingword.Api
+ * @package    Cwmreadingplans.Api
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Api\View\Groups;
+namespace CWM\Component\Cwmreadingplans\Api\View\Groups;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;

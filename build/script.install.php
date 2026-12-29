@@ -1,13 +1,13 @@
 <?php
 
 /**
- * Package installer script for pkg_livingword.
+ * Package installer script for pkg_cwmreadingplans.
  *
  * Exists for one job: install the bundled scripture stack without declaring it
  * as a package child. See installScriptureStack() for why that distinction
  * matters.
  *
- * @package    LivingWord
+ * @package    CWM Reading Plans
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @since      5.7.1
@@ -51,23 +51,23 @@ return new class () implements InstallerScriptInterface {
     /**
      * Install the bundled scripture stack, which is not a package child.
      *
-     * pkg_cwmscripture ships inside this archive but pkg_livingword.xml does not
+     * pkg_cwmscripture ships inside this archive but pkg_cwmreadingplans.xml does not
      * declare it. PackageAdapter::removeExtensionFiles() uninstalls every entry
      * in the installed manifest's <files> by element — package_id has no say —
      * so declaring the scripture extensions, as 5.7.0 and earlier did, meant
-     * removing LivingWord took a stack Proclaim was still using.
+     * removing CWM Reading Plans took a stack Proclaim was still using.
      *
-     * Runs in preflight because com_livingword's own postflight registers itself
+     * Runs in preflight because com_cwmreadingplans's own postflight registers itself
      * in the library's consumer registry through the library's
      * `src/consumer.php` entry point, and registerScriptureConsumer() skips
      * registration when that file is not on disk yet. Installing later would
-     * leave LivingWord unregistered.
+     * leave CWM Reading Plans unregistered.
      *
      * Skips when an equal or newer pkg_cwmscripture is already installed and
      * complete, so a site carrying a current one — from Proclaim or standalone —
      * is never downgraded. An equal version with members missing is installed
-     * again, which restores them: removing LivingWord 5.7.0 or earlier took the
-     * library and two plugins but left the package row. A newer version with
+     * again, which restores them: an uninstall elsewhere can take the library
+     * and two plugins but leave the package row. A newer version with
      * members missing is left alone, with a warning.
      *
      * @param   InstallerAdapter  $adapter  The installer adapter
@@ -87,7 +87,7 @@ return new class () implements InstallerScriptInterface {
             }
 
             Factory::getApplication()->enqueueMessage(
-                'The scripture package is missing from this LivingWord archive and no scripture '
+                'The scripture package is missing from this CWM Reading Plans archive and no scripture '
                 . 'library is installed. Install pkg_cwmscripture first, then retry.',
                 'error'
             );
@@ -107,7 +107,7 @@ return new class () implements InstallerScriptInterface {
                 // consumers were updated to, so ask for the newer one instead.
                 Factory::getApplication()->enqueueMessage(
                     "pkg_cwmscripture {$installed} is installed, but these parts of it are missing: "
-                    . implode(', ', $missing) . ". Reinstall pkg_cwmscripture {$installed}; LivingWord's "
+                    . implode(', ', $missing) . ". Reinstall pkg_cwmscripture {$installed}; CWM Reading Plans's "
                     . "scripture features will not work until then.",
                     'warning'
                 );
@@ -118,9 +118,9 @@ return new class () implements InstallerScriptInterface {
             if ($installed !== null && $bundled !== null && version_compare($installed, $bundled, '>=')
                 && $missing === []) {
                 Log::add(
-                    "pkg_livingword: pkg_cwmscripture {$installed} already installed (bundled {$bundled}).",
+                    "pkg_cwmreadingplans: pkg_cwmscripture {$installed} already installed (bundled {$bundled}).",
                     Log::INFO,
-                    'com_livingword'
+                    'com_cwmreadingplans'
                 );
 
                 return true;
@@ -146,24 +146,24 @@ return new class () implements InstallerScriptInterface {
                 throw new \RuntimeException('the installer reported a failure');
             }
 
-            Log::add('pkg_livingword: installed the bundled scripture stack.', Log::INFO, 'com_livingword');
+            Log::add('pkg_cwmreadingplans: installed the bundled scripture stack.', Log::INFO, 'com_cwmreadingplans');
 
             return true;
         } catch (\Throwable $e) {
             // A failed refresh is not worth blocking when a usable library is there.
             if ($this->scriptureLibraryPresent()) {
                 Log::add(
-                    'pkg_livingword: could not refresh the scripture stack (' . $e->getMessage()
+                    'pkg_cwmreadingplans: could not refresh the scripture stack (' . $e->getMessage()
                     . ') — continuing with the installed one.',
                     Log::WARNING,
-                    'com_livingword'
+                    'com_cwmreadingplans'
                 );
 
                 return true;
             }
 
             Factory::getApplication()->enqueueMessage(
-                'LivingWord could not install the scripture library it depends on: ' . $e->getMessage(),
+                'CWM Reading Plans could not install the scripture library it depends on: ' . $e->getMessage(),
                 'error'
             );
 
@@ -175,7 +175,7 @@ return new class () implements InstallerScriptInterface {
      * Repoint scripture extensions still recorded as children of this package.
      *
      * 5.7.0 and earlier installed them directly, stamping package_id with
-     * pkg_livingword's id. Dropping them from <files> stops the uninstall
+     * pkg_cwmreadingplans's id. Dropping them from <files> stops the uninstall
      * cascade, but the stale row still shows them as ours in the Extensions
      * manager — so hand them to pkg_cwmscripture, or orphan them if it is
      * somehow absent.
@@ -189,7 +189,7 @@ return new class () implements InstallerScriptInterface {
         try {
             $db = Factory::getContainer()->get(DatabaseInterface::class);
 
-            $ours = $this->extensionId('pkg_livingword', 'package');
+            $ours = $this->extensionId('pkg_cwmreadingplans', 'package');
 
             if ($ours === null) {
                 return;
@@ -215,9 +215,9 @@ return new class () implements InstallerScriptInterface {
             }
         } catch (\Throwable $e) {
             Log::add(
-                'pkg_livingword: could not release the scripture extensions (' . $e->getMessage() . ').',
+                'pkg_cwmreadingplans: could not release the scripture extensions (' . $e->getMessage() . ').',
                 Log::WARNING,
-                'com_livingword'
+                'com_cwmreadingplans'
             );
         }
     }
@@ -269,9 +269,9 @@ return new class () implements InstallerScriptInterface {
         } catch (\Throwable $e) {
             // Unknown is treated as complete: the old behaviour, never worse.
             Log::add(
-                'pkg_livingword: could not check the scripture stack (' . $e->getMessage() . ').',
+                'pkg_cwmreadingplans: could not check the scripture stack (' . $e->getMessage() . ').',
                 Log::WARNING,
-                'com_livingword'
+                'com_cwmreadingplans'
             );
 
             return [];
@@ -450,7 +450,7 @@ return new class () implements InstallerScriptInterface {
      *
      * Deliberately does not touch the scripture stack: it is shared with Proclaim
      * and the CWM Scripture plugins, and must survive — along with every downloaded
-     * translation — when LivingWord goes. That is the whole point of this file.
+     * translation — when CWM Reading Plans goes. That is the whole point of this file.
      *
      * @param   InstallerAdapter  $adapter  The installer adapter
      *

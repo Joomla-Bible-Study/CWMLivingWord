@@ -1,22 +1,22 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Site\Model;
+namespace CWM\Component\Cwmreadingplans\Site\Model;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
 
 // phpcs:enable PSR1.Files.SideEffects
 
-use CWM\Component\Livingword\Site\Helper\CwmpartnerHelper;
-use CWM\Component\Livingword\Site\Helper\CwmreadingHelper;
-use CWM\Component\Livingword\Site\Helper\CwmuserHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmpartnerHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmreadingHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmuserHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 
@@ -70,7 +70,7 @@ class CwmsettingsModel extends BaseDatabaseModel
         $db    = $this->getDatabase();
         $query = $db->getQuery(true)
             ->select($db->quoteName(['id', 'alias', 'title', 'description', 'audio', 'testament']))
-            ->from($db->quoteName('#__livingword_plans'))
+            ->from($db->quoteName('#__cwmreadingplans_plans'))
             ->where($db->quoteName('published') . ' = 1')
             ->order($db->quoteName('ordering') . ' ASC');
 

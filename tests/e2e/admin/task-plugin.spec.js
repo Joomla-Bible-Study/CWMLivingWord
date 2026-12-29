@@ -1,7 +1,7 @@
 /**
  * The scheduled task plugin, as far as it can be taken without sending mail.
  *
- * plg_task_livingword carries the three routines the component's email
+ * plg_task_cwmreadingplans carries the three routines the component's email
  * delivery hangs off: the daily reading email, the weekly progress digest and
  * the accountability-partner digest. Nothing has ever asserted that Joomla can
  * see them, and the failure mode is silence — #114 shipped a release where the
@@ -21,7 +21,7 @@
  * is a decision about the environment rather than something a test should
  * assume.
  *
- * @package  Livingword.Tests
+ * @package  Cwmreadingplans.Tests
  * @since    __DEPLOY_VERSION__
  */
 
@@ -31,9 +31,9 @@ const PLUGINS = 'administrator/index.php?option=com_plugins';
 const SCHEDULER_NEW = 'administrator/index.php?option=com_scheduler&view=select&layout=default';
 
 const ROUTINES = [
-    'LivingWord: Send Daily Reading Emails',
-    'LivingWord: Send Weekly Progress Digest',
-    'LivingWord: Send Weekly Partner Progress Digest',
+    'CWM Reading Plans: Send Daily Reading Emails',
+    'CWM Reading Plans: Send Weekly Progress Digest',
+    'CWM Reading Plans: Send Weekly Partner Progress Digest',
 ];
 
 test.describe('Task plugin registration @admin', () => {
@@ -42,7 +42,7 @@ test.describe('Task plugin registration @admin', () => {
         // filtering for enabled plugins" is the same claim, and it does not
         // depend on how Joomla renders that column this version.
         await page.goto(
-            `${PLUGINS}&filter%5Bsearch%5D=livingword&filter%5Bfolder%5D=task&filter%5Benabled%5D=1`
+            `${PLUGINS}&filter%5Bsearch%5D=Reading%20Plans&filter%5Bfolder%5D=task&filter%5Benabled%5D=1`
         );
 
         await expect(
@@ -51,7 +51,7 @@ test.describe('Task plugin registration @admin', () => {
         ).not.toHaveCount(0);
     });
 
-    test('the scheduler offers all three LivingWord routines', async ({ page }) => {
+    test('the scheduler offers all three CWM Reading Plans routines', async ({ page }) => {
         // Asserted against the response com_scheduler actually sends, not the
         // live DOM. The picker rearranges itself after load, so a DOM query
         // races that: the same locator answered 1 on one load and 0 on the

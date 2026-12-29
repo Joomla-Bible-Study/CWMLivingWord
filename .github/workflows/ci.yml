@@ -79,7 +79,7 @@ jobs:
       # mid-upgrade. Runs as its own job with its own MySQL service.
       run-schema-replay: true
       build-command: 'composer build'
-      package-glob: 'build/dist/pkg_livingword-*.zip'
+      package-glob: 'build/dist/pkg_cwmreadingplans-*.zip'
   php83:
     name: PHP 8.3
     # The shipped package supports PHP 8.3, so the tests and the syntax check

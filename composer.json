@@ -1,14 +1,14 @@
 {
-  "name": "cwm/com-livingword",
+  "name": "cwm/com-cwmreadingplans",
   "type": "project",
-  "description": "CWM LivingWord Bible Reading Plan Component for Joomla 5+",
+  "description": "CWM Reading Plans Bible Reading Plan Component for Joomla 5+",
   "keywords": [
     "bible",
     "joomla",
     "reading-plan",
-    "livingword"
+    "cwmreadingplans"
   ],
-  "homepage": "https://github.com/Joomla-Bible-Study/CWMLivingWord",
+  "homepage": "https://github.com/Joomla-Bible-Study/CWMReadingPlans",
   "license": "GPL-2.0-or-later",
   "authors": [
     {
@@ -39,15 +39,15 @@
   },
   "autoload": {
     "psr-4": {
-      "CWM\\Component\\Livingword\\Administrator\\": "admin/src/",
-      "CWM\\Component\\Livingword\\Api\\": "api/src/",
-      "CWM\\Component\\Livingword\\Site\\": "site/src/"
+      "CWM\\Component\\Cwmreadingplans\\Administrator\\": "admin/src/",
+      "CWM\\Component\\Cwmreadingplans\\Api\\": "api/src/",
+      "CWM\\Component\\Cwmreadingplans\\Site\\": "site/src/"
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "CWM\\Component\\Livingword\\Tests\\": "tests/unit/",
-      "CWM\\Plugin\\Task\\Livingword\\": "plg_task_livingword/src/"
+      "CWM\\Component\\Cwmreadingplans\\Tests\\": "tests/unit/",
+      "CWM\\Plugin\\Task\\Cwmreadingplans\\": "plg_task_cwmreadingplans/src/"
     }
   },
   "repositories": [
@@ -61,17 +61,17 @@
       "joomlaLinks": [
         {
           "type": "component",
-          "name": "com_livingword"
+          "name": "com_cwmreadingplans"
         },
         {
           "type": "module",
-          "name": "mod_livingword",
+          "name": "mod_cwmreadingplans",
           "client": "site"
         },
         {
           "type": "plugin",
           "group": "task",
-          "element": "livingword"
+          "element": "cwmreadingplans"
         }
       ]
     }
@@ -101,10 +101,10 @@
   },
   "scripts": {
     "test": "phpunit",
-    "test:unit": "phpunit --testsuite 'LivingWord Unit Tests'",
-    "test:integration": "phpunit --testsuite 'LivingWord Integration Tests'",
+    "test:unit": "phpunit --testsuite 'CWM Reading Plans Unit Tests'",
+    "test:integration": "phpunit --testsuite 'CWM Reading Plans Integration Tests'",
     "lint-workflows": "cwm-lint-workflows",
-    "lint:syntax": "find admin site api mod_livingword plg_task_livingword plg_webservices_livingword build/script.install.php -name '*.php' -print0 | xargs -0 -n1 -P4 php -l",
+    "lint:syntax": "find admin site api mod_cwmreadingplans plg_task_cwmreadingplans plg_webservices_cwmreadingplans build/script.install.php -name '*.php' -print0 | xargs -0 -n1 -P4 php -l",
     "lint": "php-cs-fixer fix --dry-run --diff",
     "lint:fix": "php-cs-fixer fix",
     "lint:language": "cwm-lint-language",

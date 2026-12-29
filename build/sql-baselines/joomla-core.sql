@@ -1,14 +1,14 @@
--- Joomla core tables that com_cwmlivingword's migrations touch.
+-- Joomla core tables that com_cwmreadingplans's migrations touch.
 --
 -- The first half of the cwm-schema-replay baseline. An extension's own install
 -- SQL is not a site: the files in admin/sql/updates/mysql reference tables no
--- LivingWord manifest creates, and replaying onto the extension's own tables
+-- CWM Reading Plans manifest creates, and replaying onto the extension's own tables
 -- alone fails on the first of them for a reason that says nothing about the
 -- migration.
 --
 -- | #__users                 | referenced when a migration back-fills authorship|
 -- | #__schemas               | the version row every upgrade reads and writes  |
--- | #__categories            | LivingWord content is categorised               |
+-- | #__categories            | CWM Reading Plans content is categorised               |
 -- | #__content_types         | registers the type so tags and workflows see it |
 -- | #__contentitem_tag_map   | tag associations cleaned up on a type change    |
 --

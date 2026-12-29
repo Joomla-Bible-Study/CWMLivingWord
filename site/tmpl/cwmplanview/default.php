@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
@@ -11,11 +11,11 @@
 
 // phpcs:enable PSR1.Files.SideEffects
 
-use CWM\Component\Livingword\Site\Helper\CwmprogressHelper;
-use CWM\Component\Livingword\Site\Helper\CwmscriptureHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmprogressHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmscriptureHelper;
 use Joomla\CMS\Language\Text;
 
-/** @var \CWM\Component\Livingword\Site\View\Cwmplanview\HtmlView $this */
+/** @var \CWM\Component\Cwmreadingplans\Site\View\Cwmplanview\HtmlView $this */
 
 $data                   = $this->planData;
 $readings               = $data->readings;
@@ -96,24 +96,24 @@ foreach ($months as $key => $month) {
 
 /** @var \Joomla\CMS\Document\HtmlDocument $doc */
 $wa = $this->getDocument()->getWebAssetManager();
-$wa->registerAndUseStyle('com_livingword.main', 'media/com_livingword/css/livingword.css');
+$wa->registerAndUseStyle('com_cwmreadingplans.main', 'media/com_cwmreadingplans/css/cwmreadingplans.css');
 ?>
-<div class="com-livingword-planview">
+<div class="com-cwmreadingplans-planview">
     <?php echo $this->menu; ?>
 
     <?php if ($plan) : ?>
-        <div class="livingword-plan-header">
+        <div class="cwmreadingplans-plan-header">
             <h2><?php echo $this->escape($plan->description); ?></h2>
         </div>
     <?php endif; ?>
 
     <?php if ($data->totalDays > 0 && $data->completedCount > 0) : ?>
-        <div class="livingword-progress-info mb-4">
+        <div class="cwmreadingplans-progress-info mb-4">
             <div class="d-flex justify-content-between align-items-center mb-1">
-                <span class="livingword-day-indicator">
-                    <?php echo Text::sprintf('COM_LIVINGWORD_PROGRESS_DAYS', $data->completedCount, $data->totalDays); ?>
+                <span class="cwmreadingplans-day-indicator">
+                    <?php echo Text::sprintf('COM_CWMREADINGPLANS_PROGRESS_DAYS', $data->completedCount, $data->totalDays); ?>
                 </span>
-                <span class="badge bg-primary rounded-pill"><?php echo Text::sprintf('COM_LIVINGWORD_PROGRESS_PERCENT', $data->progressPercent); ?></span>
+                <span class="badge bg-primary rounded-pill"><?php echo Text::sprintf('COM_CWMREADINGPLANS_PROGRESS_PERCENT', $data->progressPercent); ?></span>
             </div>
             <div class="progress" style="height: 6px;">
                 <div class="progress-bar bg-success" style="width: <?php echo $data->progressPercent; ?>%"></div>
@@ -122,9 +122,9 @@ $wa->registerAndUseStyle('com_livingword.main', 'media/com_livingword/css/living
     <?php endif; ?>
 
     <?php if (empty($readings)) : ?>
-        <div class="alert alert-info"><?php echo Text::_('COM_LIVINGWORD_NO_READINGS'); ?></div>
+        <div class="alert alert-info"><?php echo Text::_('COM_CWMREADINGPLANS_NO_READINGS'); ?></div>
     <?php else : ?>
-        <div class="accordion livingword-month-accordion" id="planMonths">
+        <div class="accordion cwmreadingplans-month-accordion" id="planMonths">
             <?php foreach ($months as $monthKey => $month) :
                 $collapseId = 'month-' . str_replace('-', '', $monthKey);
                 $isCurrentMonth = ($monthKey === $currentMonthKey);
@@ -146,7 +146,7 @@ $wa->registerAndUseStyle('com_livingword.main', 'media/com_livingword/css/living
                                     <?php endif; ?>
                                     <?php echo $this->escape($month['label']); ?>
                                     <span class="text-muted ms-2" style="font-size: 0.85em;">
-                                        <?php echo Text::sprintf('COM_LIVINGWORD_MONTH_DAYS', $month['total']); ?>
+                                        <?php echo Text::sprintf('COM_CWMREADINGPLANS_MONTH_DAYS', $month['total']); ?>
                                     </span>
                                 </span>
                                 <?php if ($month['completed'] > 0) : ?>
@@ -161,51 +161,51 @@ $wa->registerAndUseStyle('com_livingword.main', 'media/com_livingword/css/living
                          class="accordion-collapse collapse<?php echo $isCurrentMonth ? ' show' : ''; ?>"
                          data-bs-parent="#planMonths">
                         <div class="accordion-body p-0">
-                            <table class="table livingword-plan-table mb-0">
+                            <table class="table cwmreadingplans-plan-table mb-0">
                                 <thead>
                                     <tr>
-                                        <th class="livingword-check-cell"></th>
-                                        <th class="livingword-day-cell"><?php echo Text::_('COM_LIVINGWORD_DAY'); ?></th>
-                                        <th><?php echo Text::_('COM_LIVINGWORD_READING'); ?></th>
+                                        <th class="cwmreadingplans-check-cell"></th>
+                                        <th class="cwmreadingplans-day-cell"><?php echo Text::_('COM_CWMREADINGPLANS_DAY'); ?></th>
+                                        <th><?php echo Text::_('COM_CWMREADINGPLANS_READING'); ?></th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <?php foreach ($month['readings'] as $r) :
-                                        $rowClass = $r['isCurrent'] ? 'livingword-current-row' : '';
+                                        $rowClass = $r['isCurrent'] ? 'cwmreadingplans-current-row' : '';
                                     ?>
                                         <tr<?php echo $rowClass ? ' class="' . $rowClass . '"' : ''; ?>
                                            data-progress-day="<?php echo $r['dayNum']; ?>"
                                            <?php echo $r['isCurrent'] ? ' id="current-reading"' : ''; ?>>
-                                            <td class="livingword-check-cell">
+                                            <td class="cwmreadingplans-check-cell">
                                                 <?php if ($r['isFullComplete']) : ?>
-                                                    <span class="icon-checkmark text-success fs-5" aria-label="<?php echo Text::_('COM_LIVINGWORD_COMPLETED'); ?>"></span>
+                                                    <span class="icon-checkmark text-success fs-5" aria-label="<?php echo Text::_('COM_CWMREADINGPLANS_COMPLETED'); ?>"></span>
                                                 <?php elseif ($r['isPartial']) : ?>
-                                                    <span class="badge bg-warning text-dark" aria-label="<?php echo Text::sprintf('COM_LIVINGWORD_PASSAGES_COMPLETED', $r['completedPC'], $r['passageCount']); ?>">
+                                                    <span class="badge bg-warning text-dark" aria-label="<?php echo Text::sprintf('COM_CWMREADINGPLANS_PASSAGES_COMPLETED', $r['completedPC'], $r['passageCount']); ?>">
                                                         <?php echo $r['completedPC']; ?>/<?php echo $r['passageCount']; ?>
                                                     </span>
                                                 <?php endif; ?>
                                             </td>
-                                            <td class="livingword-day-cell"><?php echo $r['dayNum']; ?></td>
+                                            <td class="cwmreadingplans-day-cell"><?php echo $r['dayNum']; ?></td>
                                             <td>
                                                 <?php echo CwmscriptureHelper::buildReadingReference($r['reading']->reading, $user->bible_version); ?>
                                                 <?php if (isset($noteDays[$r['dayNum']])) : ?>
                                                     <span class="icon-pencil-2 text-success ms-1" style="font-size: 0.75em;"
-                                                          aria-label="<?php echo Text::_('COM_LIVINGWORD_NOTES_INDICATOR'); ?>"
-                                                          title="<?php echo Text::_('COM_LIVINGWORD_MY_JOURNAL'); ?>"></span>
+                                                          aria-label="<?php echo Text::_('COM_CWMREADINGPLANS_NOTES_INDICATOR'); ?>"
+                                                          title="<?php echo Text::_('COM_CWMREADINGPLANS_MY_JOURNAL'); ?>"></span>
                                                 <?php endif; ?>
                                                 <?php $descripContent = trim($r['reading']->descrip ?? ''); ?>
                                                 <?php if (!empty($descripContent)) : ?>
                                                     <?php $collapseStudyId = 'study-day-' . $r['dayNum']; ?>
-                                                    <button class="btn btn-sm btn-link p-0 ms-1 livingword-study-toggle"
+                                                    <button class="btn btn-sm btn-link p-0 ms-1 cwmreadingplans-study-toggle"
                                                             type="button"
                                                             data-bs-toggle="collapse"
                                                             data-bs-target="#<?php echo $collapseStudyId; ?>"
                                                             aria-expanded="false">
                                                         <span class="icon-book" aria-hidden="true" style="font-size: 0.8em;"></span>
-                                                        <?php echo Text::_('COM_LIVINGWORD_STUDY_NOTES'); ?>
+                                                        <?php echo Text::_('COM_CWMREADINGPLANS_STUDY_NOTES'); ?>
                                                     </button>
                                                     <div class="collapse mt-2" id="<?php echo $collapseStudyId; ?>">
-                                                        <div class="livingword-study-inline">
+                                                        <div class="cwmreadingplans-study-inline">
                                                             <?php echo $r['reading']->descrip; ?>
                                                         </div>
                                                     </div>

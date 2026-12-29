@@ -1,5 +1,5 @@
 /**
- * Playwright E2E configuration for CWM LivingWord.
+ * Playwright E2E configuration for CWM Reading Plans.
  *
  * Today the suite is accessibility scanning only (WCAG 2.2 AA). The project
  * layout anticipates functional specs alongside it: anything under
@@ -58,7 +58,7 @@ module.exports = defineConfig({
         channel: 'chromium',
     },
     projects: [
-        // Scanned on Joomla 6 only. LivingWord renders the same markup on 5, 6
+        // Scanned on Joomla 6 only. CWM Reading Plans renders the same markup on 5, 6
         // and 7 — the templates carry no version branching — so scanning every
         // platform would report identical violations several times over and
         // slow the gate for nothing. Platform differences are what the install

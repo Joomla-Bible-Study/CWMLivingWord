@@ -15,13 +15,13 @@
  * links in admin/sql/install.mysql.utf8.sql, and exits non-zero when a plan
  * misses or repeats a chapter it should cover once.
  *
- * @package    Livingword.Build
+ * @package    Cwmreadingplans.Build
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @since      __DEPLOY_VERSION__
  */
 
-namespace CWM\Component\Livingword\Build\StockPlans;
+namespace CWM\Component\Cwmreadingplans\Build\StockPlans;
 
 /**
  * The 66 books in canon order, as readings name them.
@@ -363,7 +363,7 @@ foreach ($bio as $person) {
 }
 
 // 2 chron: the whole Bible in the order its events happened, in a year.
-$plans[2] = array_map('CWM\Component\Livingword\Build\StockPlans\reading', split($ch($chron), 365, $verses));
+$plans[2] = array_map('CWM\Component\Cwmreadingplans\Build\StockPlans\reading', split($ch($chron), 365, $verses));
 covers('chron', $ch($chron), range(1, 66), $verses);
 
 // 3 comp: an Old Testament reading and a New Testament or Psalm reading each day, in a year.
@@ -376,7 +376,7 @@ covers('comp', [...$compOt, ...$compNt], range(1, 66), $verses);
 $plans[4] = array_map(static fn (array $c): string => reading([$c]), $ch($specs($nt)));
 
 // 5 oldtest: the Old Testament in a year.
-$plans[5] = array_map('CWM\Component\Livingword\Build\StockPlans\reading', split($ch($specs($ot)), 365, $verses));
+$plans[5] = array_map('CWM\Component\Cwmreadingplans\Build\StockPlans\reading', split($ch($specs($ot)), 365, $verses));
 
 // 6 ontp: a New Testament chapter a day, with the Psalms alongside.
 $ontpNt = $ch($specs($nt));
@@ -390,10 +390,10 @@ foreach ($ch(['Psalm']) as $k => $psalm) {
 $plans[6] = together([array_map(static fn (array $c): array => [$c], $ontpNt), $psalms]);
 
 // 7 surv: a sample of the whole Bible, about 60 verses a day.
-$plans[7] = array_map('CWM\Component\Livingword\Build\StockPlans\reading', splitBy($ch($survey), 60, $verses));
+$plans[7] = array_map('CWM\Component\Cwmreadingplans\Build\StockPlans\reading', splitBy($ch($survey), 60, $verses));
 
 // 8 ttb: Genesis to Revelation in a year.
-$plans[8] = array_map('CWM\Component\Livingword\Build\StockPlans\reading', split($ch($specs(range(1, 66))), 365, $verses));
+$plans[8] = array_map('CWM\Component\Cwmreadingplans\Build\StockPlans\reading', split($ch($specs(range(1, 66))), 365, $verses));
 
 foreach ($plans as $id => $days) {
     foreach ($days as $i => $text) {
@@ -413,14 +413,14 @@ foreach ($plans as $id => $days) {
             $rows[] = \sprintf("(%d, %d, '%s', '')", $id, $i + 1, str_replace("'", "''", $text));
         }
 
-        $sql .= "INSERT INTO `#__livingword_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES\n"
+        $sql .= "INSERT INTO `#__cwmreadingplans_plans_details` (`plan_id`, `ordering`, `reading`, `audio`) VALUES\n"
             . implode(",\n", $rows) . ";\n\n";
     }
 }
 
 $file    = \dirname(__DIR__, 2) . '/admin/sql/install.mysql.utf8.sql';
 $install = (string) file_get_contents($file);
-$start   = strpos($install, 'INSERT INTO `#__livingword_plans_details`');
+$start   = strpos($install, 'INSERT INTO `#__cwmreadingplans_plans_details`');
 $end     = strpos($install, '-- Sample links');
 
 if ($start === false || $end === false || $end < $start) {

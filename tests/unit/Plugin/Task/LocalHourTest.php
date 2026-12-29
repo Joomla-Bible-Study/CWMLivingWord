@@ -1,14 +1,14 @@
 <?php
 
 /**
- * @package    Livingword.Tests
+ * @package    Cwmreadingplans.Tests
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Tests\Plugin\Task;
+namespace CWM\Component\Cwmreadingplans\Tests\Plugin\Task;
 
-use CWM\Plugin\Task\Livingword\Support\LocalHour;
+use CWM\Plugin\Task\Cwmreadingplans\Support\LocalHour;
 use PHPUnit\Framework\TestCase;
 
 /**

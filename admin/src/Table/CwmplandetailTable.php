@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Administrator\Table;
+namespace CWM\Component\Cwmreadingplans\Administrator\Table;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -19,7 +19,7 @@ use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseInterface;
 
 /**
- * Plan detail (daily reading) table class for #__livingword_plans_details
+ * Plan detail (daily reading) table class for #__cwmreadingplans_plans_details
  *
  * @since  5.0.0
  */
@@ -77,7 +77,7 @@ class CwmplandetailTable extends Table
      */
     public function __construct(&$db)
     {
-        parent::__construct('#__livingword_plans_details', 'id', $db);
+        parent::__construct('#__cwmreadingplans_plans_details', 'id', $db);
     }
 
     /**
@@ -88,13 +88,13 @@ class CwmplandetailTable extends Table
     public function check(): bool
     {
         if (empty($this->plan_id)) {
-            $this->setError(Text::_('COM_LIVINGWORD_ERROR_READING_PLAN_REQUIRED'));
+            $this->setError(Text::_('COM_CWMREADINGPLANS_ERROR_READING_PLAN_REQUIRED'));
 
             return false;
         }
 
         if (empty($this->reading)) {
-            $this->setError(Text::_('COM_LIVINGWORD_ERROR_READING_REQUIRED'));
+            $this->setError(Text::_('COM_CWMREADINGPLANS_ERROR_READING_REQUIRED'));
 
             return false;
         }

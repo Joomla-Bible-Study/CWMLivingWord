@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
@@ -15,7 +15,7 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
-/** @var \CWM\Component\Livingword\Administrator\View\Cwmplan\HtmlView $this */
+/** @var \CWM\Component\Cwmreadingplans\Administrator\View\Cwmplan\HtmlView $this */
 
 $isNew = ((int) $this->item->id === 0);
 
@@ -24,12 +24,12 @@ $this->getDocument()->getWebAssetManager()
     ->useScript('form.validate')
     ->useScript('bootstrap.modal');
 ?>
-<form action="<?php echo Route::_('index.php?option=com_livingword&layout=edit&id=' . (int) $this->item->id); ?>" method="post" name="adminForm" id="adminForm" class="form-validate">
+<form action="<?php echo Route::_('index.php?option=com_cwmreadingplans&layout=edit&id=' . (int) $this->item->id); ?>" method="post" name="adminForm" id="adminForm" class="form-validate">
     <div class="main-card">
         <?php echo HTMLHelper::_('uitab.startTabSet', 'planTab', ['active' => 'details', 'recall' => true, 'breakpoint' => 768]); ?>
 
         <?php // --- Details Tab --- ?>
-        <?php echo HTMLHelper::_('uitab.addTab', 'planTab', 'details', Text::_('COM_LIVINGWORD_TAB_DETAILS')); ?>
+        <?php echo HTMLHelper::_('uitab.addTab', 'planTab', 'details', Text::_('COM_CWMREADINGPLANS_TAB_DETAILS')); ?>
         <div class="row">
             <div class="col-lg-9">
                 <?php echo $this->form->renderField('alias'); ?>
@@ -45,7 +45,7 @@ $this->getDocument()->getWebAssetManager()
                     <div class="mb-3" id="audioPreviewContainer" style="display: none;">
                         <button type="button" class="btn btn-sm btn-outline-info" id="testAudioBtn">
                             <span class="icon-play" aria-hidden="true"></span>
-                            <?php echo Text::_('COM_LIVINGWORD_PLAN_TEST_AUDIO'); ?>
+                            <?php echo Text::_('COM_CWMREADINGPLANS_PLAN_TEST_AUDIO'); ?>
                         </button>
                         <audio id="testAudioPlayer" preload="none" class="d-none"></audio>
                         <small id="testAudioStatus" class="d-block mt-1 text-body-secondary"></small>
@@ -61,7 +61,7 @@ $this->getDocument()->getWebAssetManager()
         <?php // --- Readings Tab --- ?>
         <?php
         $readingsCount = \is_array($this->item->readings ?? null) ? \count($this->item->readings) : 0;
-        $readingsLabel = Text::_('COM_LIVINGWORD_PLAN_READINGS');
+        $readingsLabel = Text::_('COM_CWMREADINGPLANS_PLAN_READINGS');
         if ($readingsCount > 0) {
             $readingsLabel .= ' <span class="badge bg-info">' . $readingsCount . '</span>';
         }
@@ -71,15 +71,15 @@ $this->getDocument()->getWebAssetManager()
             <div class="col-12">
                 <?php if ($isNew) : ?>
                     <div class="alert alert-info">
-                        <?php echo Text::_('COM_LIVINGWORD_SAVE_PLAN_FIRST'); ?>
+                        <?php echo Text::_('COM_CWMREADINGPLANS_SAVE_PLAN_FIRST'); ?>
                     </div>
                 <?php else : ?>
                     <div class="d-flex justify-content-end gap-2 mb-3">
                         <button type="button" class="btn btn-sm btn-outline-primary" id="batchMoveBtn" data-bs-toggle="modal" data-bs-target="#batchMoveModal" disabled>
-                            <?php echo Text::_('COM_LIVINGWORD_MOVE_SELECTED'); ?>
+                            <?php echo Text::_('COM_CWMREADINGPLANS_MOVE_SELECTED'); ?>
                         </button>
                         <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#bulkImportModal">
-                            <?php echo Text::_('COM_LIVINGWORD_BULK_IMPORT'); ?>
+                            <?php echo Text::_('COM_CWMREADINGPLANS_BULK_IMPORT'); ?>
                         </button>
                     </div>
                     <?php echo $this->form->renderField('readings'); ?>
@@ -101,16 +101,16 @@ $this->getDocument()->getWebAssetManager()
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="bulkImportModalLabel"><?php echo Text::_('COM_LIVINGWORD_BULK_IMPORT'); ?></h5>
+                <h5 class="modal-title" id="bulkImportModalLabel"><?php echo Text::_('COM_CWMREADINGPLANS_BULK_IMPORT'); ?></h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <p class="text-body-secondary"><?php echo Text::_('COM_LIVINGWORD_BULK_IMPORT_DESC'); ?></p>
-                <textarea id="bulkImportText" class="form-control" rows="15" placeholder="<?php echo Text::_('COM_LIVINGWORD_BULK_IMPORT_PLACEHOLDER'); ?>"></textarea>
+                <p class="text-body-secondary"><?php echo Text::_('COM_CWMREADINGPLANS_BULK_IMPORT_DESC'); ?></p>
+                <textarea id="bulkImportText" class="form-control" rows="15" placeholder="<?php echo Text::_('COM_CWMREADINGPLANS_BULK_IMPORT_PLACEHOLDER'); ?>"></textarea>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?php echo Text::_('JCANCEL'); ?></button>
-                <button type="button" class="btn btn-primary" id="bulkImportBtn"><?php echo Text::_('COM_LIVINGWORD_BULK_IMPORT'); ?></button>
+                <button type="button" class="btn btn-primary" id="bulkImportBtn"><?php echo Text::_('COM_CWMREADINGPLANS_BULK_IMPORT'); ?></button>
             </div>
         </div>
     </div>
@@ -123,7 +123,7 @@ $this->getDocument()->getWebAssetManager()
             <div class="modal-header">
                 <h5 class="modal-title" id="devotionalModalLabel">
                     <span id="devotionalDayLabel"></span>
-                    — <?php echo Text::_('COM_LIVINGWORD_READING_DEVOTIONAL'); ?>
+                    — <?php echo Text::_('COM_CWMREADINGPLANS_READING_DEVOTIONAL'); ?>
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
@@ -146,17 +146,17 @@ $this->getDocument()->getWebAssetManager()
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="batchMoveModalLabel"><?php echo Text::_('COM_LIVINGWORD_MOVE_TO_POSITION'); ?></h5>
+                <h5 class="modal-title" id="batchMoveModalLabel"><?php echo Text::_('COM_CWMREADINGPLANS_MOVE_TO_POSITION'); ?></h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <p class="text-body-secondary" id="batchMoveInfo"></p>
-                <label for="batchMovePosition" class="form-label"><?php echo Text::_('COM_LIVINGWORD_TARGET_POSITION'); ?></label>
+                <label for="batchMovePosition" class="form-label"><?php echo Text::_('COM_CWMREADINGPLANS_TARGET_POSITION'); ?></label>
                 <input type="number" id="batchMovePosition" class="form-control" min="1" value="1">
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?php echo Text::_('JCANCEL'); ?></button>
-                <button type="button" class="btn btn-primary" id="batchMoveExecBtn"><?php echo Text::_('COM_LIVINGWORD_MOVE'); ?></button>
+                <button type="button" class="btn btn-primary" id="batchMoveExecBtn"><?php echo Text::_('COM_CWMREADINGPLANS_MOVE'); ?></button>
             </div>
         </div>
     </div>
@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded', function() {
             var version = audioVersion ? audioVersion.value : '';
 
             if (!version) {
-                testStatus.textContent = '<?php echo Text::_('COM_LIVINGWORD_PLAN_TEST_AUDIO_NO_VERSION', true); ?>';
+                testStatus.textContent = '<?php echo Text::_('COM_CWMREADINGPLANS_PLAN_TEST_AUDIO_NO_VERSION', true); ?>';
                 testStatus.className = 'd-block mt-1 text-warning-emphasis';
                 return;
             }
@@ -203,16 +203,16 @@ document.addEventListener('DOMContentLoaded', function() {
             var reading = firstReading ? firstReading.value : '';
 
             if (!reading) {
-                testStatus.textContent = '<?php echo Text::_('COM_LIVINGWORD_PLAN_TEST_AUDIO_NO_READING', true); ?>';
+                testStatus.textContent = '<?php echo Text::_('COM_CWMREADINGPLANS_PLAN_TEST_AUDIO_NO_READING', true); ?>';
                 testStatus.className = 'd-block mt-1 text-warning-emphasis';
                 return;
             }
 
             testBtn.disabled = true;
-            testStatus.textContent = '<?php echo Text::_('COM_LIVINGWORD_AUDIO_LOADING', true); ?>';
+            testStatus.textContent = '<?php echo Text::_('COM_CWMREADINGPLANS_AUDIO_LOADING', true); ?>';
             testStatus.className = 'd-block mt-1 text-body-secondary';
 
-            var url = '<?php echo \Joomla\CMS\Router\Route::_('index.php?option=com_livingword&task=cwmaudio.getAudio&format=json', false); ?>'
+            var url = '<?php echo \Joomla\CMS\Router\Route::_('index.php?option=com_cwmreadingplans&task=cwmaudio.getAudio&format=json', false); ?>'
                 + '&reading=' + encodeURIComponent(reading)
                 + '&version=' + encodeURIComponent(version)
                 + '&<?php echo \Joomla\CMS\Session\Session::getFormToken(); ?>=1';
@@ -224,23 +224,23 @@ document.addEventListener('DOMContentLoaded', function() {
                         testPlayer.src = json.data.audioUrl;
                         testPlayer.currentTime = 0;
                         testPlayer.play();
-                        testStatus.textContent = '<?php echo Text::_('COM_LIVINGWORD_PLAN_TEST_AUDIO_PLAYING', true); ?>';
+                        testStatus.textContent = '<?php echo Text::_('COM_CWMREADINGPLANS_PLAN_TEST_AUDIO_PLAYING', true); ?>';
                         testStatus.className = 'd-block mt-1 text-success';
 
                         // Stop after 10 seconds
                         setTimeout(function() {
                             testPlayer.pause();
                             testPlayer.currentTime = 0;
-                            testStatus.textContent = '<?php echo Text::_('COM_LIVINGWORD_PLAN_TEST_AUDIO_SUCCESS', true); ?>';
+                            testStatus.textContent = '<?php echo Text::_('COM_CWMREADINGPLANS_PLAN_TEST_AUDIO_SUCCESS', true); ?>';
                         }, 10000);
                     } else {
-                        testStatus.textContent = json.message || '<?php echo Text::_('COM_LIVINGWORD_AUDIO_UNAVAILABLE', true); ?>';
+                        testStatus.textContent = json.message || '<?php echo Text::_('COM_CWMREADINGPLANS_AUDIO_UNAVAILABLE', true); ?>';
                         testStatus.className = 'd-block mt-1 text-danger';
                     }
                     testBtn.disabled = false;
                 })
                 .catch(function() {
-                    testStatus.textContent = '<?php echo Text::_('COM_LIVINGWORD_AUDIO_ERROR', true); ?>';
+                    testStatus.textContent = '<?php echo Text::_('COM_CWMREADINGPLANS_AUDIO_ERROR', true); ?>';
                     testStatus.className = 'd-block mt-1 text-danger';
                     testBtn.disabled = false;
                 });
@@ -318,7 +318,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!thead.querySelector('.lw-col-devotional')) {
             const devTh = document.createElement('th');
             devTh.className = 'lw-col-devotional';
-            devTh.textContent = '<?php echo Text::_('COM_LIVINGWORD_READING_DEVOTIONAL_SHORT', true); ?>';
+            devTh.textContent = '<?php echo Text::_('COM_CWMREADINGPLANS_READING_DEVOTIONAL_SHORT', true); ?>';
             const readingTh = thead.children[1]; // Reading is 2nd column (after #)
             readingTh.after(devTh);
         }
@@ -340,7 +340,7 @@ document.addEventListener('DOMContentLoaded', function() {
             orderCell.className = 'lw-col-order';
             orderCell.innerHTML =
                 '<div class="d-flex align-items-center gap-1 justify-content-center">' +
-                    '<input type="checkbox" class="form-check-input lw-row-select m-0" title="<?php echo Text::_('COM_LIVINGWORD_SELECT_FOR_BATCH_MOVE', true); ?>">' +
+                    '<input type="checkbox" class="form-check-input lw-row-select m-0" title="<?php echo Text::_('COM_CWMREADINGPLANS_SELECT_FOR_BATCH_MOVE', true); ?>">' +
                     '<span class="lw-row-num">' + (idx + 1) + '</span>' +
                 '</div>';
 
@@ -534,7 +534,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'btn btn-sm lw-devotional-btn ' + (hasContent ? 'btn-info' : 'btn-outline-secondary');
-            btn.title = '<?php echo Text::_('COM_LIVINGWORD_READING_DEVOTIONAL', true); ?>';
+            btn.title = '<?php echo Text::_('COM_CWMREADINGPLANS_READING_DEVOTIONAL', true); ?>';
             btn.innerHTML = '<span class="icon-pencil-alt" aria-hidden="true"></span> <?php echo Text::_('JACTION_EDIT', true); ?>';
 
             btn.addEventListener('click', function() {

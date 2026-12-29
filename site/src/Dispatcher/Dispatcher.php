@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Site\Dispatcher;
+namespace CWM\Component\Cwmreadingplans\Site\Dispatcher;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -17,7 +17,7 @@ namespace CWM\Component\Livingword\Site\Dispatcher;
 use Joomla\CMS\Dispatcher\ComponentDispatcher;
 
 /**
- * ComponentDispatcher class for com_livingword site.
+ * ComponentDispatcher class for com_cwmreadingplans site.
  *
  * @since  5.0.0
  */

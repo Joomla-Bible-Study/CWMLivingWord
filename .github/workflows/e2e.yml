@@ -1,11 +1,11 @@
 # Full release vetting against a disposable Joomla install.
 #
-# Everything that proves LivingWord actually works — clean install, schema
+# Everything that proves CWM Reading Plans actually works — clean install, schema
 # migrations, accessibility, REST API — ran only on one laptop, against dev
 # sites assembled by symlinks. Two problems with that, both of which bit:
 #
 #   - Symlinked dev sites never exercise the package wrapper, which is how
-#     pkg_livingword shipped uninstallable for five consecutive releases
+#     pkg_cwmreadingplans shipped uninstallable for five consecutive releases
 #     before the install harness caught it.
 #   - A suite that runs only when someone remembers rots between releases,
 #     and then fails at the worst moment. Proclaim's equivalent suite had
@@ -14,7 +14,7 @@
 #     it.
 #
 # This job stands up everything from nothing: a MySQL service, a Joomla site
-# installed headlessly by core's own CLI, the built pkg_livingword zip
+# installed headlessly by core's own CLI, the built pkg_cwmreadingplans zip
 # deployed by the same `composer test:install` a release uses, then the
 # accessibility and API suites against it. No secrets, no persistent state,
 # reproducible in any contributor's fork.
@@ -143,7 +143,7 @@ jobs:
           fi
           unzip -q /tmp/joomla.zip -d "$SITE_DIR"
           php "$SITE_DIR/installation/joomla.php" install -n \
-            --site-name="LivingWord CI" \
+            --site-name="CWM Reading Plans CI" \
             --admin-user="CI Admin" \
             --admin-username=admin \
             --admin-password=admin1234567 \
@@ -187,7 +187,7 @@ jobs:
           timeout 15 bash -c 'until curl -sSf -o /dev/null "$0/index.php"; do sleep 0.5; done' "$SITE_URL"
 
       - name: Clean install of the built package
-        # reset → build the real pkg_livingword zip → install through Joomla's
+        # reset → build the real pkg_cwmreadingplans zip → install through Joomla's
         # CLI → verify every extension registered and the schema landed.
         # The same script a release runs, unchanged.
         run: composer test:install

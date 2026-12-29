@@ -9,8 +9,8 @@
         <field
             name="name"
             type="text"
-            label="COM_LIVINGWORD_TOOL_NAME"
-            description="COM_LIVINGWORD_TOOL_NAME_DESC"
+            label="COM_CWMREADINGPLANS_TOOL_NAME"
+            description="COM_CWMREADINGPLANS_TOOL_NAME_DESC"
             required="true"
             size="60"
             maxlength="200"
@@ -18,8 +18,8 @@
         <field
             name="description"
             type="editor"
-            label="COM_LIVINGWORD_TOOL_DESCRIPTION"
-            description="COM_LIVINGWORD_TOOL_DESCRIPTION_DESC"
+            label="COM_CWMREADINGPLANS_TOOL_DESCRIPTION"
+            description="COM_CWMREADINGPLANS_TOOL_DESCRIPTION_DESC"
             filter="safehtml"
             buttons="true"
             height="200"
@@ -27,8 +27,8 @@
         <field
             name="url"
             type="url"
-            label="COM_LIVINGWORD_TOOL_URL"
-            description="COM_LIVINGWORD_TOOL_URL_DESC"
+            label="COM_CWMREADINGPLANS_TOOL_URL"
+            description="COM_CWMREADINGPLANS_TOOL_URL_DESC"
             required="true"
             size="60"
             maxlength="200"
@@ -36,8 +36,8 @@
         <field
             name="icon"
             type="list"
-            label="COM_LIVINGWORD_TOOL_ICON"
-            description="COM_LIVINGWORD_TOOL_ICON_DESC"
+            label="COM_CWMREADINGPLANS_TOOL_ICON"
+            description="COM_CWMREADINGPLANS_TOOL_ICON_DESC"
         >
             <option value="">- None -</option>
             <option value="icon-book">Book</option>
@@ -65,8 +65,8 @@
         <field
             name="color"
             type="list"
-            label="COM_LIVINGWORD_TOOL_COLOR"
-            description="COM_LIVINGWORD_TOOL_COLOR_DESC"
+            label="COM_CWMREADINGPLANS_TOOL_COLOR"
+            description="COM_CWMREADINGPLANS_TOOL_COLOR_DESC"
         >
             <option value="">- Default -</option>
             <option value="text-primary">Blue</option>
@@ -93,7 +93,7 @@
             name="catid"
             type="categoryedit"
             label="JCATEGORY"
-            extension="com_livingword.tool"
+            extension="com_cwmreadingplans.tool"
             addfieldprefix="Joomla\Component\Categories\Administrator\Field"
             default=""
         />

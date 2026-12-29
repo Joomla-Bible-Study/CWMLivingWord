@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Administrator\Table;
+namespace CWM\Component\Cwmreadingplans\Administrator\Table;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -20,7 +20,7 @@ use Joomla\CMS\Tag\TaggableTableTrait;
 use Joomla\Database\DatabaseInterface;
 
 /**
- * Reading plan table class for #__livingword_plans
+ * Reading plan table class for #__cwmreadingplans_plans
  *
  * @since  5.0.0
  */
@@ -150,9 +150,9 @@ class CwmplanTable extends Table implements TaggableTableInterface
      */
     public function __construct(&$db)
     {
-        $this->typeAlias = 'com_livingword.plan';
+        $this->typeAlias = 'com_cwmreadingplans.plan';
 
-        parent::__construct('#__livingword_plans', 'id', $db);
+        parent::__construct('#__cwmreadingplans_plans', 'id', $db);
     }
 
     /**
@@ -175,7 +175,7 @@ class CwmplanTable extends Table implements TaggableTableInterface
     public function check(): bool
     {
         if (trim($this->alias ?? '') === '') {
-            throw new \UnexpectedValueException('COM_LIVINGWORD_ERROR_PLAN_NAME_REQUIRED');
+            throw new \UnexpectedValueException('COM_CWMREADINGPLANS_ERROR_PLAN_NAME_REQUIRED');
         }
 
         return parent::check();

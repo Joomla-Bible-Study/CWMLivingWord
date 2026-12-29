@@ -1,12 +1,12 @@
 <?php
 
 /**
- * @package    Livingword.Tests
+ * @package    Cwmreadingplans.Tests
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Tests;
+namespace CWM\Component\Cwmreadingplans\Tests;
 
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
@@ -41,7 +41,7 @@ class LicenseHeaderTest extends TestCase
      * @var    string[]
      * @since  __DEPLOY_VERSION__
      */
-    private const SHIPPED_FOLDERS = ['admin', 'site', 'api', 'mod_livingword', 'plg_task_livingword', 'plg_webservices_livingword'];
+    private const SHIPPED_FOLDERS = ['admin', 'site', 'api', 'mod_cwmreadingplans', 'plg_task_cwmreadingplans', 'plg_webservices_cwmreadingplans'];
 
     /**
      * The installer scripts the package ships from outside those folders.
@@ -58,11 +58,11 @@ class LicenseHeaderTest extends TestCase
      * @since  __DEPLOY_VERSION__
      */
     private const MANIFESTS = [
-        'livingword.xml',
-        'mod_livingword/mod_livingword.xml',
-        'plg_task_livingword/livingword.xml',
-        'plg_webservices_livingword/livingword.xml',
-        'build/pkg_livingword.xml',
+        'cwmreadingplans.xml',
+        'mod_cwmreadingplans/mod_cwmreadingplans.xml',
+        'plg_task_cwmreadingplans/cwmreadingplans.xml',
+        'plg_webservices_cwmreadingplans/cwmreadingplans.xml',
+        'build/pkg_cwmreadingplans.xml',
     ];
 
     /**
@@ -117,7 +117,7 @@ class LicenseHeaderTest extends TestCase
         ));
 
         $this->assertContains('tests/unit/bootstrap.php', $files, 'The walk finds the test files.');
-        $this->assertContains('build/media_source/js/livingword-notes.es6.js', $files, 'The walk finds the JavaScript sources.');
+        $this->assertContains('build/media_source/js/cwmreadingplans-notes.es6.js', $files, 'The walk finds the JavaScript sources.');
 
         $this->assertSame(
             [],

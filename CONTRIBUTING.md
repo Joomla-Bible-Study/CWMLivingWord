@@ -1,6 +1,6 @@
-# Contributing to CWMLivingWord
+# Contributing to CWMReadingPlans
 
-Thank you for helping improve the CWM LivingWord Bible reading component!
+Thank you for helping improve the CWM Reading Plans Bible reading component!
 This is a ministry project maintained by [Christian Web Ministries](https://christianwebministries.org).
 
 ## Ways to contribute
@@ -109,8 +109,8 @@ If your PR modifies the database schema:
 
 All user-visible strings must use Joomla's language system:
 
-- Admin strings: `admin/language/en-GB/com_livingword.ini` and `.sys.ini`
-- Site strings: `site/language/en-GB/com_livingword.ini`
+- Admin strings: `admin/language/en-GB/com_cwmreadingplans.ini` and `.sys.ini`
+- Site strings: `site/language/en-GB/com_cwmreadingplans.ini`
 - Never hardcode English strings in PHP or template files
 
 ## Questions?

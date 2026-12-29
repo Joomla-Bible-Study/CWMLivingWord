@@ -14,7 +14,7 @@
  *
  * Requires a mail catcher; skips cleanly without one.
  *
- * @package  Livingword.Tests
+ * @package  Cwmreadingplans.Tests
  * @since    __DEPLOY_VERSION__
  */
 
@@ -22,10 +22,10 @@ const { test, expect } = require('@playwright/test');
 const { catcherAvailable, clearInbox, waitForMail, messageBody } = require('../helpers/mailpit');
 const { ensureTask, runTask } = require('../helpers/scheduler');
 
-const ROUTINE = 'livingword.partner_digest';
+const ROUTINE = 'cwmreadingplans.partner_digest';
 const TITLE   = 'E2E Partner Progress Digest';
 
-const SETTINGS = 'index.php?option=com_livingword&view=cwmsettings';
+const SETTINGS = 'index.php?option=com_cwmreadingplans&view=cwmsettings';
 
 const READERS = [
     { state: 'tests/e2e/.auth/member-j6.json', label: 'member' },
@@ -139,7 +139,7 @@ test.describe('Accountability partner digest @admin', () => {
 
         // The point of this email is somebody else's progress. A digest that
         // named nobody would be indistinguishable from the weekly one.
-        expect(html, 'it names the partner').toMatch(/LivingWord E2E Member/);
+        expect(html, 'it names the partner').toMatch(/CWM Reading Plans E2E Member/);
         expect(html, 'it carries an unsubscribe link').toMatch(/cwmunsubscribe\.unsubscribe/);
     });
 });

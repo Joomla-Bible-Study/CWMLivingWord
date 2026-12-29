@@ -15,14 +15,14 @@
  * The plan created here is deleted again, including from the trash, so the
  * suite leaves no residue on a long-lived dev site.
  *
- * @package  Livingword.Tests
+ * @package  Cwmreadingplans.Tests
  * @since    __DEPLOY_VERSION__
  */
 
 const { test, expect } = require('@playwright/test');
 
-const LIST = 'administrator/index.php?option=com_livingword&view=cwmplans';
-const NEW  = 'administrator/index.php?option=com_livingword&view=cwmplan&layout=edit';
+const LIST = 'administrator/index.php?option=com_cwmreadingplans&view=cwmplans';
+const NEW  = 'administrator/index.php?option=com_cwmreadingplans&view=cwmplan&layout=edit';
 
 /**
  * Run a Joomla toolbar task on the current admin form.

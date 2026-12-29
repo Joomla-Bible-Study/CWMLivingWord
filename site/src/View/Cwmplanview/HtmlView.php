@@ -1,21 +1,21 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Site\View\Cwmplanview;
+namespace CWM\Component\Cwmreadingplans\Site\View\Cwmplanview;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
 
 // phpcs:enable PSR1.Files.SideEffects
 
-use CWM\Component\Livingword\Site\Helper\CwmmenuHelper;
-use CWM\Component\Livingword\Site\Helper\CwmuserHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmmenuHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmuserHelper;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
@@ -56,7 +56,7 @@ class HtmlView extends BaseHtmlView
         if ($planView === 2) {
             $this->setLayout('calendar');
         } else {
-            $params      = ComponentHelper::getParams('com_livingword');
+            $params      = ComponentHelper::getParams('com_cwmreadingplans');
             $planTmpl    = $params->get('config_plan_template', 'default');
 
             if ($planTmpl === 'calendar') {
@@ -83,7 +83,7 @@ class HtmlView extends BaseHtmlView
         $menus = $app->getMenu();
         $menu  = $menus->getActive();
 
-        $title = $menu ? $menu->title : Text::_('COM_LIVINGWORD_VIEW_FULL_PLAN');
+        $title = $menu ? $menu->title : Text::_('COM_CWMREADINGPLANS_VIEW_FULL_PLAN');
 
         if ($app->get('sitename_pagetitles', 0) === 1) {
             $title = Text::sprintf('JPAGETITLE', $app->get('sitename'), $title);

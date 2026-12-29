@@ -1,12 +1,12 @@
 <?php
 
 /**
- * @package    Livingword.Api
+ * @package    Cwmreadingplans.Api
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Api\Controller;
+namespace CWM\Component\Cwmreadingplans\Api\Controller;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -18,7 +18,7 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 
 /**
- * The authenticated user's LivingWord settings.
+ * The authenticated user's CWM Reading Plans settings.
  *
  * Scoping is inherited from AbstractUserScopedController: every read is
  * constrained to the authenticated user, and no user id is ever read from the
@@ -100,7 +100,7 @@ class SettingsController extends AbstractUserScopedController
         }
 
         $db     = Factory::getContainer()->get(DatabaseInterface::class);
-        $query  = $db->getQuery(true)->update($db->quoteName('#__livingword_users'));
+        $query  = $db->getQuery(true)->update($db->quoteName('#__cwmreadingplans_users'));
 
         foreach ($changes as $column => $value) {
             $query->set($db->quoteName($column) . ' = ' . $db->quote((string) $value));

@@ -1,4 +1,4 @@
-# CWMLivingWord CODEOWNERS
+# CWMReadingPlans CODEOWNERS
 # These users are automatically requested for review on PRs.
 # https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
 
@@ -9,7 +9,7 @@
 admin/sql/ @bcordis
 
 # Task plugin touches live email sends — always double-reviewed
-plg_task_livingword/ @bcordis @tomfuller2
+plg_task_cwmreadingplans/ @bcordis @tomfuller2
 
 # CI/CD and GitHub infra
 .github/ @bcordis

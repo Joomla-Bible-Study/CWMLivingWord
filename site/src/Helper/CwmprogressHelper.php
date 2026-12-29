@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Site\Helper;
+namespace CWM\Component\Cwmreadingplans\Site\Helper;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -20,7 +20,7 @@ use Joomla\Database\DatabaseInterface;
 /**
  * Reading progress tracking helper.
  *
- * Manages per-day and per-passage completion records in #__livingword_progress.
+ * Manages per-day and per-passage completion records in #__cwmreadingplans_progress.
  *
  * @since  5.3.0
  */
@@ -51,7 +51,7 @@ class CwmprogressHelper
     ): bool {
         $query = $db->getQuery(true)
             ->select('COUNT(*)')
-            ->from($db->quoteName('#__livingword_progress'))
+            ->from($db->quoteName('#__cwmreadingplans_progress'))
             ->where($db->quoteName('user_id') . ' = ' . $userId)
             ->where($db->quoteName('plan_id') . ' = ' . $planId)
             ->where($db->quoteName('day') . ' = ' . $day);
@@ -84,7 +84,7 @@ class CwmprogressHelper
     ): bool {
         $query = $db->getQuery(true)
             ->select('COUNT(*)')
-            ->from($db->quoteName('#__livingword_progress'))
+            ->from($db->quoteName('#__cwmreadingplans_progress'))
             ->where($db->quoteName('user_id') . ' = ' . $userId)
             ->where($db->quoteName('plan_id') . ' = ' . $planId)
             ->where($db->quoteName('day') . ' = ' . $day)
@@ -132,7 +132,7 @@ class CwmprogressHelper
         ];
 
         try {
-            $db->insertObject('#__livingword_progress', $record);
+            $db->insertObject('#__cwmreadingplans_progress', $record);
         } catch (\RuntimeException $e) {
             if (self::isPassageCompleted($db, $userId, $planId, $day, $passageIndex)) {
                 // Already marked — the insert was redundant, not lost.
@@ -171,8 +171,8 @@ class CwmprogressHelper
     public static function logFailure(\Throwable $e): void
     {
         try {
-            Log::addLogger(['text_file' => 'com_livingword.php'], Log::ERROR, ['com_livingword']);
-            Log::add($e->getMessage(), Log::ERROR, 'com_livingword');
+            Log::addLogger(['text_file' => 'com_cwmreadingplans.php'], Log::ERROR, ['com_cwmreadingplans']);
+            Log::add($e->getMessage(), Log::ERROR, 'com_cwmreadingplans');
         } catch (\Throwable) {
             // Nothing further to do — the caller still reports the failure.
         }
@@ -224,7 +224,7 @@ class CwmprogressHelper
         int $passageIndex
     ): void {
         $query = $db->getQuery(true)
-            ->delete($db->quoteName('#__livingword_progress'))
+            ->delete($db->quoteName('#__cwmreadingplans_progress'))
             ->where($db->quoteName('user_id') . ' = ' . $userId)
             ->where($db->quoteName('plan_id') . ' = ' . $planId)
             ->where($db->quoteName('day') . ' = ' . $day)
@@ -249,7 +249,7 @@ class CwmprogressHelper
     public static function markIncomplete(DatabaseInterface $db, int $userId, int $planId, int $day): void
     {
         $query = $db->getQuery(true)
-            ->delete($db->quoteName('#__livingword_progress'))
+            ->delete($db->quoteName('#__cwmreadingplans_progress'))
             ->where($db->quoteName('user_id') . ' = ' . $userId)
             ->where($db->quoteName('plan_id') . ' = ' . $planId)
             ->where($db->quoteName('day') . ' = ' . $day);
@@ -350,7 +350,7 @@ class CwmprogressHelper
 
         $query = $db->getQuery(true)
             ->select($db->quoteName(['streak_current', 'streak_best', 'streak_last_date']))
-            ->from($db->quoteName('#__livingword_users'))
+            ->from($db->quoteName('#__cwmreadingplans_users'))
             ->where($db->quoteName('user_id') . ' = ' . $userId);
 
         $db->setQuery($query);
@@ -384,7 +384,7 @@ class CwmprogressHelper
         }
 
         $query = $db->getQuery(true)
-            ->update($db->quoteName('#__livingword_users'))
+            ->update($db->quoteName('#__cwmreadingplans_users'))
             ->set($db->quoteName('streak_current') . ' = ' . $current)
             ->set($db->quoteName('streak_best') . ' = ' . $best)
             ->set($db->quoteName('streak_last_date') . ' = ' . $db->quote($today))
@@ -412,7 +412,7 @@ class CwmprogressHelper
     {
         $query = $db->getQuery(true)
             ->select('DISTINCT ' . $db->quoteName('day'))
-            ->from($db->quoteName('#__livingword_progress'))
+            ->from($db->quoteName('#__cwmreadingplans_progress'))
             ->where($db->quoteName('user_id') . ' = ' . $userId)
             ->where($db->quoteName('plan_id') . ' = ' . $planId)
             ->order($db->quoteName('day') . ' ASC');
@@ -438,7 +438,7 @@ class CwmprogressHelper
     {
         $query = $db->getQuery(true)
             ->select($db->quoteName('passage_index'))
-            ->from($db->quoteName('#__livingword_progress'))
+            ->from($db->quoteName('#__cwmreadingplans_progress'))
             ->where($db->quoteName('user_id') . ' = ' . $userId)
             ->where($db->quoteName('plan_id') . ' = ' . $planId)
             ->where($db->quoteName('day') . ' = ' . $day)
@@ -467,7 +467,7 @@ class CwmprogressHelper
         $query = $db->getQuery(true)
             ->select($db->quoteName('day'))
             ->select('COUNT(*) AS ' . $db->quoteName('passage_count'))
-            ->from($db->quoteName('#__livingword_progress'))
+            ->from($db->quoteName('#__cwmreadingplans_progress'))
             ->where($db->quoteName('user_id') . ' = ' . $userId)
             ->where($db->quoteName('plan_id') . ' = ' . $planId)
             ->group($db->quoteName('day'))
@@ -503,7 +503,7 @@ class CwmprogressHelper
     {
         $query = $db->getQuery(true)
             ->select('COUNT(DISTINCT ' . $db->quoteName('day') . ')')
-            ->from($db->quoteName('#__livingword_progress'))
+            ->from($db->quoteName('#__cwmreadingplans_progress'))
             ->where($db->quoteName('user_id') . ' = ' . $userId)
             ->where($db->quoteName('plan_id') . ' = ' . $planId);
 

@@ -1,12 +1,12 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Site\Helper;
+namespace CWM\Component\Cwmreadingplans\Site\Helper;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -18,7 +18,7 @@ use Joomla\Database\DatabaseInterface;
 /**
  * Helper for reading notes/journal entries.
  *
- * One note per user per plan per day, stored in #__livingword_notes.
+ * One note per user per plan per day, stored in #__cwmreadingplans_notes.
  *
  * @since  5.2.0
  */
@@ -40,7 +40,7 @@ class CwmnotesHelper
     {
         $query = $db->getQuery(true)
             ->select($db->quoteName('note_text'))
-            ->from($db->quoteName('#__livingword_notes'))
+            ->from($db->quoteName('#__cwmreadingplans_notes'))
             ->where($db->quoteName('user_id') . ' = ' . $userId)
             ->where($db->quoteName('plan_id') . ' = ' . $planId)
             ->where($db->quoteName('day') . ' = ' . $day);
@@ -71,7 +71,7 @@ class CwmnotesHelper
 
         if ($text === '') {
             $query = $db->getQuery(true)
-                ->delete($db->quoteName('#__livingword_notes'))
+                ->delete($db->quoteName('#__cwmreadingplans_notes'))
                 ->where($db->quoteName('user_id') . ' = ' . $userId)
                 ->where($db->quoteName('plan_id') . ' = ' . $planId)
                 ->where($db->quoteName('day') . ' = ' . $day);
@@ -86,7 +86,7 @@ class CwmnotesHelper
 
         $query = $db->getQuery(true)
             ->select('COUNT(*)')
-            ->from($db->quoteName('#__livingword_notes'))
+            ->from($db->quoteName('#__cwmreadingplans_notes'))
             ->where($db->quoteName('user_id') . ' = ' . $userId)
             ->where($db->quoteName('plan_id') . ' = ' . $planId)
             ->where($db->quoteName('day') . ' = ' . $day);
@@ -96,7 +96,7 @@ class CwmnotesHelper
 
         if ($exists) {
             $query = $db->getQuery(true)
-                ->update($db->quoteName('#__livingword_notes'))
+                ->update($db->quoteName('#__cwmreadingplans_notes'))
                 ->set($db->quoteName('note_text') . ' = ' . $db->quote($text))
                 ->set($db->quoteName('modified') . ' = ' . $db->quote($now))
                 ->where($db->quoteName('user_id') . ' = ' . $userId)
@@ -104,7 +104,7 @@ class CwmnotesHelper
                 ->where($db->quoteName('day') . ' = ' . $day);
         } else {
             $query = $db->getQuery(true)
-                ->insert($db->quoteName('#__livingword_notes'))
+                ->insert($db->quoteName('#__cwmreadingplans_notes'))
                 ->columns([
                     $db->quoteName('user_id'),
                     $db->quoteName('plan_id'),
@@ -144,7 +144,7 @@ class CwmnotesHelper
     {
         $query = $db->getQuery(true)
             ->select([$db->quoteName('day'), $db->quoteName('note_text')])
-            ->from($db->quoteName('#__livingword_notes'))
+            ->from($db->quoteName('#__cwmreadingplans_notes'))
             ->where($db->quoteName('user_id') . ' = ' . $userId)
             ->where($db->quoteName('plan_id') . ' = ' . $planId)
             ->order($db->quoteName('day') . ' ASC');
@@ -176,7 +176,7 @@ class CwmnotesHelper
     {
         $query = $db->getQuery(true)
             ->select($db->quoteName('day'))
-            ->from($db->quoteName('#__livingword_notes'))
+            ->from($db->quoteName('#__cwmreadingplans_notes'))
             ->where($db->quoteName('user_id') . ' = ' . $userId)
             ->where($db->quoteName('plan_id') . ' = ' . $planId);
 

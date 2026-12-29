@@ -4,12 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-LivingWord is a **Joomla 5/6 component** (`com_livingword`) that provides Bible reading plans, study tools, group reading, and email delivery. The package (`pkg_livingword`) ships:
+CWM Reading Plans is a **Joomla 5/6 component** (`com_cwmreadingplans`) that provides Bible reading plans, study tools, group reading, and email delivery. The package (`pkg_cwmreadingplans`) ships:
 
-- the component (`com_livingword`), including a REST API under `api/`
-- a Joomla module (`mod_livingword`) for daily reading display
-- a task plugin (`plg_task_livingword`) with three scheduled routines: daily reading email, weekly progress digest, and accountability-partner digest
-- a web services plugin (`plg_webservices_livingword`) that registers the `v1/livingword/*` API routes
+- the component (`com_cwmreadingplans`), including a REST API under `api/`
+- a Joomla module (`mod_cwmreadingplans`) for daily reading display
+- a task plugin (`plg_task_cwmreadingplans`) with three scheduled routines: daily reading email, weekly progress digest, and accountability-partner digest
+- a web services plugin (`plg_webservices_cwmreadingplans`) that registers the `v1/cwmreadingplans/*` API routes
 - the bundled CWM Scripture package (`pkg_cwmscripture`), which supplies scripture text and audio — see [Scripture Integration](#scripture-integration)
 
 **License:** GPL-2.0-or-later | **Maintained by:** CWM Team (Christian Web Ministries) | **Current version:** see `build/versions.json` (single source of truth)
@@ -18,26 +18,26 @@ Built for Joomla 5+ with namespaced MVC, PSR-4 autoloading, and modern PHP 8.3+ 
 
 ## Architecture
 
-This follows the standard **Joomla 5/6 MVC component pattern** with namespaced classes under `CWM\Component\Livingword`.
+This follows the standard **Joomla 5/6 MVC component pattern** with namespaced classes under `CWM\Component\Cwmreadingplans`.
 
 ### Top-level Layout
 
-- `livingword.xml` — Joomla extension manifest (Joomla 5+6 compatibility, PHP 8.3+)
+- `cwmreadingplans.xml` — Joomla extension manifest (Joomla 5+6 compatibility, PHP 8.3+)
 - `script.php` — Install/update/uninstall script with version checks
 - `admin/` — Administrator component (controllers, models, views, templates, forms, SQL, language)
 - `site/` — Frontend component (controllers, models, views, templates, language)
-- `api/` — Web Services API controllers and JSON:API views (ships inside `com_livingword.zip`)
-- `mod_livingword/` — Joomla module for displaying daily Bible reading
-- `plg_task_livingword/` — Task plugin for scheduled email delivery
-- `plg_webservices_livingword/` — Web services plugin; registers the API routes (enabling it is the API's on/off switch)
-- `build/` — Build tools and scripts, including `build/script.install.php` (the package install script) and `build/pkg_livingword.xml` (the package manifest)
+- `api/` — Web Services API controllers and JSON:API views (ships inside `com_cwmreadingplans.zip`)
+- `mod_cwmreadingplans/` — Joomla module for displaying daily Bible reading
+- `plg_task_cwmreadingplans/` — Task plugin for scheduled email delivery
+- `plg_webservices_cwmreadingplans/` — Web services plugin; registers the API routes (enabling it is the API's on/off switch)
+- `build/` — Build tools and scripts, including `build/script.install.php` (the package install script) and `build/pkg_cwmreadingplans.xml` (the package manifest)
 - `tests/` — PHPUnit suites (unit + integration) and Playwright suites (`tests/e2e/`: browser, a11y, API)
 - `libraries/vendor/` — Composer's `vendor-dir` (dev tooling such as `cwm-build-tools`; never shipped)
 
 ### Component Structure (MVC)
 
 **Admin side** (`admin/src/`):
-- `Extension/LivingwordComponent.php` — Boot class with runtime PHP/Joomla version verification, plus `CategoryServiceInterface` (tools and links use `com_categories`) and `TagServiceInterface` (plans, links and groups are taggable)
+- `Extension/CwmreadingplansComponent.php` — Boot class with runtime PHP/Joomla version verification, plus `CategoryServiceInterface` (tools and links use `com_categories`) and `TagServiceInterface` (plans, links and groups are taggable)
 - `Controller/` — 15 controllers grouped by feature area:
   - Plans: `Cwmplans`, `Cwmplan`, `Cwmplandetails`, `Cwmplandetail`
   - Links: `Cwmlinks`, `Cwmlink`
@@ -52,7 +52,7 @@ This follows the standard **Joomla 5/6 MVC component pattern** with namespaced c
 - `View/` — 13 views; each pairs `admin/src/View/Cwm*/HtmlView.php` with `admin/tmpl/cwm*/{default,edit}.php`
 - `Table/` — 6 table classes: `CwmplanTable`, `CwmplandetailTable`, `CwmlinkTable`, `CwmtoolTable`, `CwmgroupTable`, `CwmuserTable`
 - `Field/` — 3 custom form fields: `BibleVersionField`, `PlanField`, `PlanIdField` (replace Joomla's `sql` field for J6 compatibility — see Key Patterns). Link and tool categories use Joomla's core `categoryedit` field.
-- `Helper/CwmlivingwordHelper.php` — ACL helper
+- `Helper/CwmreadingplansHelper.php` — ACL helper
 - `Dispatcher/Dispatcher.php` — admin dispatcher; default controller = `cwmcpanel`
 
 **Site (frontend) side** (`site/src/`):
@@ -83,17 +83,17 @@ This follows the standard **Joomla 5/6 MVC component pattern** with namespaced c
 ### Namespace Structure
 
 ```
-CWM\Component\Livingword\Administrator\  → admin/src/
-CWM\Component\Livingword\Site\           → site/src/
-CWM\Component\Livingword\Api\            → api/src/
-CWM\Module\Livingword\Site\              → mod_livingword/src/
-CWM\Plugin\Task\Livingword\              → plg_task_livingword/src/
-CWM\Plugin\WebServices\Livingword\       → plg_webservices_livingword/src/
+CWM\Component\Cwmreadingplans\Administrator\  → admin/src/
+CWM\Component\Cwmreadingplans\Site\           → site/src/
+CWM\Component\Cwmreadingplans\Api\            → api/src/
+CWM\Module\Cwmreadingplans\Site\              → mod_cwmreadingplans/src/
+CWM\Plugin\Task\Cwmreadingplans\              → plg_task_cwmreadingplans/src/
+CWM\Plugin\WebServices\Cwmreadingplans\       → plg_webservices_cwmreadingplans/src/
 ```
 
 ### REST API (Web Services)
 
-`plg_webservices_livingword` registers routes under `v1/livingword/{resource}`; the controllers and JSON:API views live in `api/src/`. Two kinds of resource, with deliberately different rules:
+`plg_webservices_cwmreadingplans` registers routes under `v1/cwmreadingplans/{resource}`; the controllers and JSON:API views live in `api/src/`. Two kinds of resource, with deliberately different rules:
 
 - **Catalog** (`plans`, `plandays`, `tools`, `links`, `groups`): read-only (`GET` list + item). They require an API token unless the plugin's `public_reads` option is on (off by default).
 - **User-scoped** (`progress`, `notes`, `settings`): readable and writable, always authenticated, and always scoped to the current user. `public_reads` never applies to them. `settings` is a singleton with no item route.
@@ -104,15 +104,15 @@ Enabling the plugin is the API's on/off switch. Its install script enables it, b
 
 | Table | Purpose |
 |-------|---------|
-| `#__livingword_plans` | Reading plan definitions (alias, title, description, message, audio settings, testament filter, duration_type, total_days) |
-| `#__livingword_plans_details` | Daily readings per plan (plan FK, reading ref, optional audio override, devotional `descrip` text) |
-| `#__livingword_users` | Per-user settings: plan FK, bible/audio version, email opt-in, planview mode, start_date, streak tracking, accountability partner, unsubscribe + action tokens, timezone, preferred email hour |
-| `#__livingword_progress` | Completed readings (user FK, plan FK, day, passage_index, completed_at) |
-| `#__livingword_links` | Curated Bible resource links (name, url, catid for `com_categories`, target, published, ordering) |
-| `#__livingword_tools` | Study-tool catalog (name, description, url, icon, color, catid for `com_categories`) |
-| `#__livingword_groups` | Reading-plan groups (name, plan FK, start_date, invite_token, join_mode, created_by) |
-| `#__livingword_group_members` | Group membership (group FK, user FK, role: member or leader) |
-| `#__livingword_notes` | Per-day journal entries (user FK, plan FK, day, note_text) |
+| `#__cwmreadingplans_plans` | Reading plan definitions (alias, title, description, message, audio settings, testament filter, duration_type, total_days) |
+| `#__cwmreadingplans_plans_details` | Daily readings per plan (plan FK, reading ref, optional audio override, devotional `descrip` text) |
+| `#__cwmreadingplans_users` | Per-user settings: plan FK, bible/audio version, email opt-in, planview mode, start_date, streak tracking, accountability partner, unsubscribe + action tokens, timezone, preferred email hour |
+| `#__cwmreadingplans_progress` | Completed readings (user FK, plan FK, day, passage_index, completed_at) |
+| `#__cwmreadingplans_links` | Curated Bible resource links (name, url, catid for `com_categories`, target, published, ordering) |
+| `#__cwmreadingplans_tools` | Study-tool catalog (name, description, url, icon, color, catid for `com_categories`) |
+| `#__cwmreadingplans_groups` | Reading-plan groups (name, plan FK, start_date, invite_token, join_mode, created_by) |
+| `#__cwmreadingplans_group_members` | Group membership (group FK, user FK, role: member or leader) |
+| `#__cwmreadingplans_notes` | Per-day journal entries (user FK, plan FK, day, note_text) |
 
 ### Key Patterns
 
@@ -138,11 +138,11 @@ Rules that matter here:
   - `fetchPart()` then asks for each part with `getPassageFor(ScriptureReference)`, the same way Proclaim's `Cwmshowscripture::fetchPassage()` does.
   - Don't hand plan strings to `getPassage()`. The library's parsers disagree on `Genesis 1-3`: `ScriptureHelper::parseReference()` rejects it on purpose, and LocalProvider reads it as 1:1–3. None of them reads comma lists. Those are this component's data format to parse, not the library's.
   - Audio uses the same parts (`audioChapters()`).
-- **No external Bible sites.** LivingWord does not link to BibleGateway or any other external reader. When no scripture text can be shown (library missing, display mode "reference only", or no provider answered), the reading renders as its plain reference via `CwmscriptureHelper::buildReadingReference()`. `buildReadingLink()` is a deprecated alias kept for template overrides.
+- **No external Bible sites.** CWM Reading Plans does not link to BibleGateway or any other external reader. When no scripture text can be shown (library missing, display mode "reference only", or no provider answered), the reading renders as its plain reference via `CwmscriptureHelper::buildReadingReference()`. `buildReadingLink()` is a deprecated alias kept for template overrides.
 - **Display mode** is the component option `config_scripture_display`: `inline`, `toggle`, or `link` ("Reference only"). The stored value `link` is kept so saved configs still validate.
 - **Provider settings** (GetBible, API.Bible, BibleBrain audio, GDPR mode, default version) live in `plg_content_cwmscripture`'s params. Read them through `ScriptureParamsHelper::getParams()`, not this component's options.
-- **Shipping.** `pkg_cwmscripture.zip` (library + content, task and system plugins) rides inside `pkg_livingword` as an *undeclared* extra. `build/script.install.php` installs it in `preflight`, skipping it when an equal or newer copy is already installed. It is deliberately absent from `build/pkg_livingword.xml`'s `<files>`, so uninstalling LivingWord cannot remove a stack Proclaim may share.
-- **Consumer registration.** `script.php` registers `com_livingword` with the library's consumer registry through the library's `src/consumer.php` entry point. Use `(require $file)->register(...)` behind an `is_file()` guard. Use `require`, not `require_once`, and don't call `ConsumerRegistry` directly from an install script. This stops an administrator from uninstalling the library, or dropping the shared `#__bsms_*` tables, while LivingWord still needs them. Never drop those tables from this repo.
+- **Shipping.** `pkg_cwmscripture.zip` (library + content, task and system plugins) rides inside `pkg_cwmreadingplans` as an *undeclared* extra. `build/script.install.php` installs it in `preflight`, skipping it when an equal or newer copy is already installed. It is deliberately absent from `build/pkg_cwmreadingplans.xml`'s `<files>`, so uninstalling CWM Reading Plans cannot remove a stack Proclaim may share.
+- **Consumer registration.** `script.php` registers `com_cwmreadingplans` with the library's consumer registry through the library's `src/consumer.php` entry point. Use `(require $file)->register(...)` behind an `is_file()` guard. Use `require`, not `require_once`, and don't call `ConsumerRegistry` directly from an install script. This stops an administrator from uninstalling the library, or dropping the shared `#__bsms_*` tables, while CWM Reading Plans still needs them. Never drop those tables from this repo.
 - **`plg_system_cwmscripture`** exists for stacks like this one, which carry the library without Proclaim. It disarms the library's legacy uninstall SQL before an update can run it and wipe downloaded Bibles. `build/fetch_dependencies.php` refuses a scripture package that lacks it.
 
 ## Development Setup
@@ -173,7 +173,7 @@ composer symlink
 composer verify
 ```
 
-**One-time step after first `composer verify`:** install `com_livingword` itself via Joomla's Extension Manager (Admin → Extensions → Manage → Discover). `cwm-verify` reports missing components but doesn't auto-insert them — the rest of Joomla's component lifecycle (asset rows, menu items, install SQL) only fires through the Extension Manager. Subsequent `composer verify` runs reconcile drift; pass `--fix` to repair extension state.
+**One-time step after first `composer verify`:** install `com_cwmreadingplans` itself via Joomla's Extension Manager (Admin → Extensions → Manage → Discover). `cwm-verify` reports missing components but doesn't auto-insert them — the rest of Joomla's component lifecycle (asset rows, menu items, install SQL) only fires through the Extension Manager. Subsequent `composer verify` runs reconcile drift; pass `--fix` to repair extension state.
 
 ### Build & Test Commands
 
@@ -187,8 +187,8 @@ composer verify
 | `composer lint:syntax` | `find ... \| xargs php -l` | Parallel PHP syntax check across admin/site/api/mod/plugin source |
 | `composer lint-workflows` | cwm-lint-workflows | Lint the GitHub Actions workflows |
 | `composer lint:js` | eslint | Lint `build/media_source/js/*.es6.js` against the CWM shared base config |
-| `composer build:js` | rollup | Bundle `build/media_source/js/*.es6.js` → `media/com_livingword/js/*.{js,min.js,min.js.gz}` |
-| `composer build:css` | csso | Minify `build/media_source/css/*.css` → `media/com_livingword/css/*.min.css` |
+| `composer build:js` | rollup | Bundle `build/media_source/js/*.es6.js` → `media/com_cwmreadingplans/js/*.{js,min.js,min.js.gz}` |
+| `composer build:css` | csso | Minify `build/media_source/css/*.css` → `media/com_cwmreadingplans/css/*.min.css` |
 | `composer check` | composite | `lint:syntax` + `lint-workflows` + `lint` + `test` |
 | `composer test:e2e` | Playwright | Browser end-to-end suite against the configured dev site (`test:a11y` for the `@a11y` scans only, `test:api` for the `api-test` project) |
 | `composer test:install` / `test:upgrade` / `test:release` | `build/test-*.sh` | Release gates: clean install, upgrade from the last release, or both, on the `role = test` installs |
@@ -196,7 +196,7 @@ composer verify
 | `composer schema-replay` | cwm-schema-replay | Replay the migrations over the 5.0.0 baseline (see `schemaReplay` in `cwm-build.config.json`) |
 | `composer seed` | `build/seed_scenarios.php` | Seed reader state (streaks, groups, partners, notes) into a dev/test install |
 | `composer sync-languages` | cwm-sync-languages | Mirror en-GB keys into every locale and machine-translate new or changed strings (needs the Google Translate key from 1Password or `GOOGLE_TRANSLATE_API_KEY`) |
-| `composer build` | cwm-package | Assemble `build/dist/pkg_livingword-{version}.zip` (see Build Flow below) |
+| `composer build` | cwm-package | Assemble `build/dist/pkg_cwmreadingplans-{version}.zip` (see Build Flow below) |
 | `composer setup` | cwm-setup | Interactive build.properties wizard |
 | `composer symlink` | cwm-link | Symlink the repo into each configured Joomla install |
 | `composer symlink:check` | cwm-link-check | Verify symlinks are still healthy |
@@ -211,12 +211,12 @@ composer verify
 `composer build` invokes `cwm-package`, which:
 
 1. Runs the `preBuild` hook: `rm -rf build/dist build/vendor && npm install --no-audit --no-fund && npm run build && php build/fetch_dependencies.php`
-   - npm bundles JS (rollup) and minifies CSS (csso) into `media/com_livingword/{js,css}/` — these dirs are **gitignored**; only the sources in `build/media_source/` are tracked.
+   - npm bundles JS (rollup) and minifies CSS (csso) into `media/com_cwmreadingplans/{js,css}/` — these dirs are **gitignored**; only the sources in `build/media_source/` are tracked.
    - `fetch_dependencies.php` downloads the latest `pkg_cwmscripture` release from GitHub, checks that it carries all four scripture extensions (`lib_cwmscripture`, `plg_content_cwmscripture`, `plg_task_cwmscripture`, `plg_system_cwmscripture`), and stages the package zip **whole** as `build/vendor/pkg_cwmscripture.zip` (also gitignored).
-2. Builds the **self** include (`com_livingword.zip`) from `admin/`, `site/`, `api/`, `media/`, plus the root manifest/script files.
-3. Builds the **inline** includes — `mod_livingword.zip`, `plg_task_livingword.zip` and `plg_webservices_livingword.zip` — in-process from their source directories (no per-extension build script).
+2. Builds the **self** include (`com_cwmreadingplans.zip`) from `admin/`, `site/`, `api/`, `media/`, plus the root manifest/script files.
+3. Builds the **inline** includes — `mod_cwmreadingplans.zip`, `plg_task_cwmreadingplans.zip` and `plg_webservices_cwmreadingplans.zip` — in-process from their source directories (no per-extension build script).
 4. Picks up the **prebuilt** `pkg_cwmscripture.zip` from `build/vendor/`.
-5. Assembles the five zips into `pkg_livingword-{version}.zip` under `packages/`, with `build/pkg_livingword.xml` and `build/script.install.php` at the root. Only the four LivingWord zips are declared in the manifest. The installer script installs the scripture package itself (see [Scripture Integration](#scripture-integration)).
+5. Assembles the five zips into `pkg_cwmreadingplans-{version}.zip` under `packages/`, with `build/pkg_cwmreadingplans.xml` and `build/script.install.php` at the root. Only the four CWM Reading Plans zips are declared in the manifest. The installer script installs the scripture package itself (see [Scripture Integration](#scripture-integration)).
 6. Self-verifies the output contains all 7 expected entries.
 
 To preview a version override without committing: `composer build -- --version 5.0.1`.
@@ -254,7 +254,7 @@ When in doubt, ask before deleting.
 - **EditorConfig** for consistent formatting (`.editorconfig`)
 - PHP and JS: 4-space indent; JSON/CSS/YAML: 2-space indent; others: tabs
 - Unix line endings (LF), UTF-8, trim trailing whitespace
-- JS sources live in `build/media_source/js/*.es6.js`; never edit the generated bundles under `media/com_livingword/js/`.
+- JS sources live in `build/media_source/js/*.es6.js`; never edit the generated bundles under `media/com_cwmreadingplans/js/`.
 
 ### CI/CD
 

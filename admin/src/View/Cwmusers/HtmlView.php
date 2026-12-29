@@ -1,20 +1,20 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Administrator\View\Cwmusers;
+namespace CWM\Component\Cwmreadingplans\Administrator\View\Cwmusers;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
 
 // phpcs:enable PSR1.Files.SideEffects
 
-use CWM\Component\Livingword\Administrator\Model\CwmusersModel;
+use CWM\Component\Cwmreadingplans\Administrator\Model\CwmusersModel;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\GenericDataException;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
@@ -95,10 +95,10 @@ class HtmlView extends BaseHtmlView
      */
     protected function addToolbar(): void
     {
-        ToolbarHelper::title(Text::_('COM_LIVINGWORD_MANAGE_SUBSCRIBERS'), 'users');
+        ToolbarHelper::title(Text::_('COM_CWMREADINGPLANS_MANAGE_SUBSCRIBERS'), 'users');
 
-        if (ContentHelper::getActions('com_livingword')->get('core.admin')) {
-            ToolbarHelper::preferences('com_livingword');
+        if (ContentHelper::getActions('com_cwmreadingplans')->get('core.admin')) {
+            ToolbarHelper::preferences('com_cwmreadingplans');
         }
     }
 }

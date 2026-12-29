@@ -211,7 +211,7 @@ function ensureMemberAccount(install, account) {
             path.join(install.path, 'cli/joomla.php'),
             'user:add',
             `--username=${account.username}`,
-            '--name=LivingWord E2E Member',
+            '--name=CWM Reading Plans E2E Member',
             `--password=${account.password}`,
             `--email=${account.email}`,
             '--usergroup=Registered',
@@ -329,7 +329,7 @@ async function ensureMemberSubscription(browser, install, statePath) {
     try {
         const page = await ctx.newPage();
 
-        await page.goto(`${install.url}/index.php?option=com_livingword&view=cwmhome`, {
+        await page.goto(`${install.url}/index.php?option=com_cwmreadingplans&view=cwmhome`, {
             waitUntil: 'domcontentloaded',
         });
 
@@ -343,7 +343,7 @@ async function ensureMemberSubscription(browser, install, statePath) {
         await subscribe.click();
         await page.waitForLoadState('domcontentloaded');
 
-        const stillOnboarding = await page.locator('.com-livingword-onboarding').count();
+        const stillOnboarding = await page.locator('.com-cwmreadingplans-onboarding').count();
 
         if (stillOnboarding) {
             console.log('  Warning: the member is still unsubscribed after posting cwmsubscribe.start.');
@@ -351,7 +351,7 @@ async function ensureMemberSubscription(browser, install, statePath) {
             return;
         }
 
-        // The subscription lives in #__livingword_users, not the session, but
+        // The subscription lives in #__cwmreadingplans_users, not the session, but
         // re-saving keeps this state file the single thing a spec needs.
         await ctx.storageState({ path: statePath });
     } finally {

@@ -9,13 +9,13 @@
  * including on the way out of a failure, since a member left in a group would
  * change what the next run starts from.
  *
- * @package  Livingword.Tests
+ * @package  Cwmreadingplans.Tests
  * @since    __DEPLOY_VERSION__
  */
 
 const { test, expect } = require('@playwright/test');
 
-const GROUPS = 'index.php?option=com_livingword&view=cwmgroups';
+const GROUPS = 'index.php?option=com_cwmreadingplans&view=cwmgroups';
 
 const AVAILABLE_JOIN = 'form[action*="cwmgroup.join"] button[type="submit"]';
 const LEAVE          = 'form[action*="cwmgroup.leave"] button[type="submit"]';
@@ -52,7 +52,7 @@ async function joinedGroupIds(page) {
  */
 async function leaveEverything(page) {
     for (const id of await joinedGroupIds(page)) {
-        await page.goto(`index.php?option=com_livingword&view=cwmgroupdetail&group_id=${id}`);
+        await page.goto(`index.php?option=com_cwmreadingplans&view=cwmgroupdetail&group_id=${id}`);
 
         if (await page.locator(LEAVE).count()) {
             await page.locator(LEAVE).click();
@@ -101,7 +101,7 @@ test.describe('Reading groups @member', () => {
         await page.locator(AVAILABLE_JOIN).first().click();
         await page.waitForLoadState('domcontentloaded');
 
-        await page.goto(`index.php?option=com_livingword&view=cwmgroupdetail&group_id=${groupId}`);
+        await page.goto(`index.php?option=com_cwmreadingplans&view=cwmgroupdetail&group_id=${groupId}`);
         await expect(page.locator(LEAVE), 'a member is offered Leave').toHaveCount(1);
 
         await page.locator(LEAVE).click();
@@ -122,7 +122,7 @@ test.describe('Reading groups @member', () => {
             const url = new URL(window.location.origin);
 
             url.pathname = '/index.php';
-            url.search = `option=com_livingword&task=cwmgroup.join&group_id=${id}`;
+            url.search = `option=com_cwmreadingplans&task=cwmgroup.join&group_id=${id}`;
 
             const res = await fetch(url.toString(), { credentials: 'same-origin' });
 

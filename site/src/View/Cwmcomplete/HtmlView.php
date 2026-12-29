@@ -1,12 +1,12 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Site\View\Cwmcomplete;
+namespace CWM\Component\Cwmreadingplans\Site\View\Cwmcomplete;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -44,13 +44,13 @@ class HtmlView extends BaseHtmlView
     public function display($tpl = null): void
     {
         $app           = Factory::getApplication();
-        $this->success = (bool) $app->getUserState('com_livingword.complete.success', false);
-        $this->day     = (int) $app->getUserState('com_livingword.complete.day', 0);
-        $this->reading = (string) $app->getUserState('com_livingword.complete.reading', '');
+        $this->success = (bool) $app->getUserState('com_cwmreadingplans.complete.success', false);
+        $this->day     = (int) $app->getUserState('com_cwmreadingplans.complete.day', 0);
+        $this->reading = (string) $app->getUserState('com_cwmreadingplans.complete.reading', '');
 
-        $app->setUserState('com_livingword.complete.success', null);
-        $app->setUserState('com_livingword.complete.day', null);
-        $app->setUserState('com_livingword.complete.reading', null);
+        $app->setUserState('com_cwmreadingplans.complete.success', null);
+        $app->setUserState('com_cwmreadingplans.complete.day', null);
+        $app->setUserState('com_cwmreadingplans.complete.reading', null);
 
         parent::display($tpl);
     }

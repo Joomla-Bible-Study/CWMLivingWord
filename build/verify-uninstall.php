@@ -1,28 +1,28 @@
 <?php
 
 /**
- * Remove pkg_livingword from each role=test install and check that the shared
+ * Remove pkg_cwmreadingplans from each role=test install and check that the shared
  * scripture stack, and the data in it, are still there for other consumers.
  *
- * LivingWord installs pkg_cwmscripture without declaring it as a package child,
- * so removing LivingWord must leave the library, its three plugins and the
+ * CWM Reading Plans installs pkg_cwmscripture without declaring it as a package child,
+ * so removing CWM Reading Plans must leave the library, its three plugins and the
  * shared tables in place. Proclaim and the CWM Scripture plugins use them too, and a site's
  * downloaded translations live in them.
  *
  * On each install this:
  *
- *   1. checks pkg_livingword and the scripture stack are installed, and that
- *      com_livingword is in the consumer registry, so the removal proves
+ *   1. checks pkg_cwmreadingplans and the scripture stack are installed, and that
+ *      com_cwmreadingplans is in the consumer registry, so the removal proves
  *      something;
  *   2. registers a probe consumer, the way another extension would, and seeds a
  *      probe translation, its verses and provider cache rows;
- *   3. removes pkg_livingword through Joomla's console, as an administrator would;
- *   4. asserts LivingWord's extensions and tables are gone and the registry no
- *      longer names com_livingword, while the scripture stack, the shared tables
+ *   3. removes pkg_cwmreadingplans through Joomla's console, as an administrator would;
+ *   4. asserts CWM Reading Plans's extensions and tables are gone and the registry no
+ *      longer names com_cwmreadingplans, while the scripture stack, the shared tables
  *      and every probe row are still there;
  *   5. deletes the probe rows, whatever the outcome.
  *
- * The site is left without LivingWord. Run this last; the next run's
+ * The site is left without CWM Reading Plans. Run this last; the next run's
  * cwm-reset-testsite rebuilds the site.
  *
  * Usage:   php build/verify-uninstall.php
@@ -30,7 +30,7 @@
  * Exit code: 0 = every assertion passed on every test install; 1 = one or more
  * failed, or there is no role=test install.
  *
- * @package  Livingword.Build
+ * @package  Cwmreadingplans.Build
  * @since    __DEPLOY_VERSION__
  */
 
@@ -49,7 +49,7 @@ require $root . '/libraries/vendor/autoload.php';
  * only way anything can know about it.
  */
 const PROBE_ELEMENT = 'com_lwuninstallprobe';
-const PROBE_NAME    = 'LivingWord Uninstall Probe';
+const PROBE_NAME    = 'CWM Reading Plans Uninstall Probe';
 
 /**
  * The probe translation, so the checks prove the data survived and not only
@@ -82,14 +82,14 @@ const SHARED_TABLES = [
 ];
 
 /**
- * LivingWord's own extensions, which the removal must take.
+ * CWM Reading Plans's own extensions, which the removal must take.
  */
-const LIVINGWORD_EXTENSIONS = [
-    ['package', '', 'pkg_livingword'],
-    ['component', '', 'com_livingword'],
-    ['module', '', 'mod_livingword'],
-    ['plugin', 'task', 'livingword'],
-    ['plugin', 'webservices', 'livingword'],
+const CWMREADINGPLANS_EXTENSIONS = [
+    ['package', '', 'pkg_cwmreadingplans'],
+    ['component', '', 'com_cwmreadingplans'],
+    ['module', '', 'mod_cwmreadingplans'],
+    ['plugin', 'task', 'cwmreadingplans'],
+    ['plugin', 'webservices', 'cwmreadingplans'],
 ];
 
 $reader   = new PropertiesReader($root . '/build.properties');
@@ -102,7 +102,7 @@ if ($installs === []) {
 }
 
 /**
- * LivingWord's own tables, read from the uninstall SQL so the list cannot fall
+ * CWM Reading Plans's own tables, read from the uninstall SQL so the list cannot fall
  * behind it.
  *
  * @param   string  $root  The repository root
@@ -111,7 +111,7 @@ if ($installs === []) {
  *
  * @since   __DEPLOY_VERSION__
  */
-function livingwordTables(string $root): array
+function cwmreadingplansTables(string $root): array
 {
     $sql = (string) file_get_contents($root . '/admin/sql/uninstall.mysql.utf8.sql');
 
@@ -196,10 +196,10 @@ function removeProbe(TestSite $site): void
 }
 
 $failures  = 0;
-$ownTables = livingwordTables($root);
+$ownTables = cwmreadingplansTables($root);
 
 if ($ownTables === []) {
-    fwrite(STDERR, "Could not read LivingWord's tables from admin/sql/uninstall.mysql.utf8.sql.\n");
+    fwrite(STDERR, "Could not read CWM Reading Plans's tables from admin/sql/uninstall.mysql.utf8.sql.\n");
 
     exit(1);
 }
@@ -225,11 +225,11 @@ foreach ($installs as $install) {
     $consumers = $site->table('#__bsms_scripture_consumers');
 
     // 1. Preconditions. Without them the removal would prove nothing.
-    $packageId = extensionId($site, 'package', '', 'pkg_livingword');
+    $packageId = extensionId($site, 'package', '', 'pkg_cwmreadingplans');
     $ready     = true;
 
     if ($packageId === null) {
-        $fail('pkg_livingword is not installed, so there is nothing to remove.');
+        $fail('pkg_cwmreadingplans is not installed, so there is nothing to remove.');
         $ready = false;
     }
 
@@ -251,8 +251,8 @@ foreach ($installs as $install) {
         continue;
     }
 
-    if (countOf($site, "SELECT COUNT(*) FROM `{$consumers}` WHERE `element` = 'com_livingword'") === 0) {
-        $fail('com_livingword is not in the consumer registry before the removal, so the check that it leaves would prove nothing.');
+    if (countOf($site, "SELECT COUNT(*) FROM `{$consumers}` WHERE `element` = 'com_cwmreadingplans'") === 0) {
+        $fail('com_cwmreadingplans is not in the consumer registry before the removal, so the check that it leaves would prove nothing.');
     }
 
     try {
@@ -304,16 +304,16 @@ foreach ($installs as $install) {
         $result = (new ExtensionInstaller())->uninstall($packageId, $install->path);
 
         if (!$result->ok) {
-            $fail("extension:remove failed for pkg_livingword (id {$packageId}, exit {$result->exitCode}).");
+            $fail("extension:remove failed for pkg_cwmreadingplans (id {$packageId}, exit {$result->exitCode}).");
             fwrite(STDERR, trim($result->stderr . "\n" . $result->stdout) . "\n");
 
             continue;
         }
 
-        echo "  OK   removed pkg_livingword (id {$packageId})\n";
+        echo "  OK   removed pkg_cwmreadingplans (id {$packageId})\n";
 
-        // 4a. LivingWord is gone.
-        foreach (LIVINGWORD_EXTENSIONS as [$type, $folder, $element]) {
+        // 4a. CWM Reading Plans is gone.
+        foreach (CWMREADINGPLANS_EXTENSIONS as [$type, $folder, $element]) {
             $label = $folder === '' ? "{$type} {$element}" : "{$type} {$folder}/{$element}";
 
             if (extensionId($site, $type, $folder, $element) === null) {
@@ -329,12 +329,12 @@ foreach ($installs as $install) {
             }
         }
 
-        echo '  OK   checked ' . \count($ownTables) . " LivingWord tables\n";
+        echo '  OK   checked ' . \count($ownTables) . " CWM Reading Plans tables\n";
 
-        if (countOf($site, "SELECT COUNT(*) FROM `{$consumers}` WHERE `element` = 'com_livingword'") === 0) {
-            echo "  OK   the consumer registry no longer names com_livingword\n";
+        if (countOf($site, "SELECT COUNT(*) FROM `{$consumers}` WHERE `element` = 'com_cwmreadingplans'") === 0) {
+            echo "  OK   the consumer registry no longer names com_cwmreadingplans\n";
         } else {
-            $fail('the consumer registry still names com_livingword after its removal.');
+            $fail('the consumer registry still names com_cwmreadingplans after its removal.');
         }
 
         // 4b. The scripture stack and its data are still there.
@@ -344,7 +344,7 @@ foreach ($installs as $install) {
             if (extensionId($site, $type, $folder, $element) !== null) {
                 echo "  OK   {$label} still installed\n";
             } else {
-                $fail("{$label} was removed with LivingWord; other consumers depend on it.");
+                $fail("{$label} was removed with CWM Reading Plans; other consumers depend on it.");
             }
         }
 
@@ -352,7 +352,7 @@ foreach ($installs as $install) {
 
         foreach (SHARED_TABLES as $table) {
             if (!$site->hasTable($table)) {
-                $fail("{$table} was dropped with LivingWord; other consumers depend on it.");
+                $fail("{$table} was dropped with CWM Reading Plans; other consumers depend on it.");
                 $tablesKept = false;
             }
         }
@@ -395,4 +395,4 @@ if ($failures > 0) {
     exit(1);
 }
 
-echo "UNINSTALL TEST PASSED — removing LivingWord left the scripture stack and its data.\n";
+echo "UNINSTALL TEST PASSED — removing CWM Reading Plans left the scripture stack and its data.\n";

@@ -1,20 +1,20 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Site\Model;
+namespace CWM\Component\Cwmreadingplans\Site\Model;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
 
 // phpcs:enable PSR1.Files.SideEffects
 
-use CWM\Component\Livingword\Site\Helper\CwmgroupHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmgroupHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 
@@ -50,8 +50,8 @@ class CwmgroupdetailModel extends BaseDatabaseModel
                 $db->quoteName('p.title', 'plan_title'),
                 $db->quoteName('p.description', 'plan_description'),
             ])
-            ->from($db->quoteName('#__livingword_groups', 'g'))
-            ->join('LEFT', $db->quoteName('#__livingword_plans', 'p')
+            ->from($db->quoteName('#__cwmreadingplans_groups', 'g'))
+            ->join('LEFT', $db->quoteName('#__cwmreadingplans_plans', 'p')
                 . ' ON p.' . $db->quoteName('id') . ' = g.' . $db->quoteName('plan_id'))
             ->where($db->quoteName('g.id') . ' = ' . $groupId)
             ->where($db->quoteName('g.published') . ' = 1');
@@ -98,7 +98,7 @@ class CwmgroupdetailModel extends BaseDatabaseModel
 
         $query = $db->getQuery(true)
             ->select($db->quoteName('role'))
-            ->from($db->quoteName('#__livingword_group_members'))
+            ->from($db->quoteName('#__cwmreadingplans_group_members'))
             ->where($db->quoteName('group_id') . ' = ' . $groupId)
             ->where($db->quoteName('user_id') . ' = ' . $userId);
 

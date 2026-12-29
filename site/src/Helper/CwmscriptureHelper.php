@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Site\Helper;
+namespace CWM\Component\Cwmreadingplans\Site\Helper;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -18,11 +18,11 @@ use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Language\Text;
 
 /**
- * Scripture helper — bridges LivingWord with lib_cwmscripture.
+ * Scripture helper — bridges CWM Reading Plans with lib_cwmscripture.
  *
  * Provides passage text and audio retrieval through the CWM Scripture Library.
  * The library is a soft dependency: when it is missing, or cannot answer, a
- * reading is shown as its plain reference. LivingWord links to no external
+ * reading is shown as its plain reference. CWM Reading Plans links to no external
  * Bible site.
  *
  * @since  5.1.0
@@ -416,22 +416,22 @@ class CwmscriptureHelper
         // Toggle mode — collapsed by default with show/hide button
         if ($mode === 1) {
             $collapseId = 'scripture-' . md5($reading);
-            $html .= '<div class="livingword-scripture-toggle mb-2">'
+            $html .= '<div class="cwmreadingplans-scripture-toggle mb-2">'
                 . '<button class="btn btn-sm btn-outline-secondary" type="button"'
                 . ' data-bs-toggle="collapse" data-bs-target="#' . $collapseId . '"'
                 . ' aria-expanded="false" aria-controls="' . $collapseId . '">'
                 . '<span class="icon-eye" aria-hidden="true"></span> '
-                . htmlspecialchars(Text::_('COM_LIVINGWORD_SCRIPTURE_SHOW_TEXT'), ENT_QUOTES, 'UTF-8')
+                . htmlspecialchars(Text::_('COM_CWMREADINGPLANS_SCRIPTURE_SHOW_TEXT'), ENT_QUOTES, 'UTF-8')
                 . '</button></div>'
                 . '<div class="collapse" id="' . $collapseId . '">';
         }
 
-        $html .= '<div class="livingword-scripture-container"'
+        $html .= '<div class="cwmreadingplans-scripture-container"'
             . ' style="font-family: Georgia, \'Times New Roman\', serif; line-height: 1.8;">'
             . $result->text;
 
         if (!empty($result->copyright)) {
-            $html .= '<p class="livingword-scripture-copyright text-muted small mt-2">'
+            $html .= '<p class="cwmreadingplans-scripture-copyright text-muted small mt-2">'
                 . htmlspecialchars($result->copyright, ENT_QUOTES, 'UTF-8') . '</p>';
         }
 
@@ -453,7 +453,7 @@ class CwmscriptureHelper
      */
     public static function getScriptureDisplayMode(): string
     {
-        $params = ComponentHelper::getParams('com_livingword');
+        $params = ComponentHelper::getParams('com_cwmreadingplans');
 
         return $params->get('config_scripture_display', 'inline');
     }
@@ -463,7 +463,7 @@ class CwmscriptureHelper
      *
      * What a reader sees wherever no scripture text is shown: the library is
      * missing, the display mode is "reference only", or no provider could
-     * answer. Deliberately not a link — LivingWord sends readers to no external
+     * answer. Deliberately not a link — CWM Reading Plans sends readers to no external
      * Bible site. `data-version` stays on the element so a script can enhance
      * the reference in place.
      *
@@ -476,7 +476,7 @@ class CwmscriptureHelper
      */
     public static function buildReadingReference(string $reading, string $version): string
     {
-        return '<span class="livingword-reading-ref" data-version="'
+        return '<span class="cwmreadingplans-reading-ref" data-version="'
             . htmlspecialchars($version, ENT_QUOTES, 'UTF-8') . '">'
             . htmlspecialchars($reading, ENT_QUOTES, 'UTF-8')
             . '</span>';

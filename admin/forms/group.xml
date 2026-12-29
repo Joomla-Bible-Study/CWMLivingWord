@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<form addfieldprefix="CWM\Component\Livingword\Administrator\Field">
+<form addfieldprefix="CWM\Component\Cwmreadingplans\Administrator\Field">
     <fieldset>
         <field
             name="id"
@@ -9,8 +9,8 @@
         <field
             name="name"
             type="text"
-            label="COM_LIVINGWORD_GROUP_NAME"
-            description="COM_LIVINGWORD_GROUP_NAME_DESC"
+            label="COM_CWMREADINGPLANS_GROUP_NAME"
+            description="COM_CWMREADINGPLANS_GROUP_NAME_DESC"
             required="true"
             size="50"
             maxlength="200"
@@ -18,47 +18,47 @@
         <field
             name="description"
             type="editor"
-            label="COM_LIVINGWORD_GROUP_DESCRIPTION"
-            description="COM_LIVINGWORD_GROUP_DESCRIPTION_DESC"
+            label="COM_CWMREADINGPLANS_GROUP_DESCRIPTION"
+            description="COM_CWMREADINGPLANS_GROUP_DESCRIPTION_DESC"
             filter="safehtml"
             buttons="true"
         />
         <field
             name="plan_id"
             type="PlanId"
-            label="COM_LIVINGWORD_GROUP_PLAN"
-            description="COM_LIVINGWORD_GROUP_PLAN_DESC"
+            label="COM_CWMREADINGPLANS_GROUP_PLAN"
+            description="COM_CWMREADINGPLANS_GROUP_PLAN_DESC"
             required="true"
         >
-            <option value="">COM_LIVINGWORD_SELECT_PLAN</option>
+            <option value="">COM_CWMREADINGPLANS_SELECT_PLAN</option>
         </field>
         <field
             name="start_date"
             type="calendar"
-            label="COM_LIVINGWORD_GROUP_START_DATE"
-            description="COM_LIVINGWORD_GROUP_START_DATE_DESC"
+            label="COM_CWMREADINGPLANS_GROUP_START_DATE"
+            description="COM_CWMREADINGPLANS_GROUP_START_DATE_DESC"
             format="%Y-%m-%d"
         />
         <field
             name="invite_token"
             type="text"
-            label="COM_LIVINGWORD_GROUP_INVITE_TOKEN"
-            description="COM_LIVINGWORD_GROUP_INVITE_TOKEN_DESC"
-            hint="COM_LIVINGWORD_GROUP_INVITE_TOKEN_HINT"
+            label="COM_CWMREADINGPLANS_GROUP_INVITE_TOKEN"
+            description="COM_CWMREADINGPLANS_GROUP_INVITE_TOKEN_DESC"
+            hint="COM_CWMREADINGPLANS_GROUP_INVITE_TOKEN_HINT"
             readonly="true"
             size="64"
         />
         <field
             name="join_mode"
             type="list"
-            label="COM_LIVINGWORD_GROUP_JOIN_MODE"
-            description="COM_LIVINGWORD_GROUP_JOIN_MODE_DESC"
+            label="COM_CWMREADINGPLANS_GROUP_JOIN_MODE"
+            description="COM_CWMREADINGPLANS_GROUP_JOIN_MODE_DESC"
             default="open"
             validate="options"
         >
-            <option value="open">COM_LIVINGWORD_GROUP_JOIN_OPEN</option>
-            <option value="request">COM_LIVINGWORD_GROUP_JOIN_REQUEST</option>
-            <option value="private">COM_LIVINGWORD_GROUP_JOIN_PRIVATE</option>
+            <option value="open">COM_CWMREADINGPLANS_GROUP_JOIN_OPEN</option>
+            <option value="request">COM_CWMREADINGPLANS_GROUP_JOIN_REQUEST</option>
+            <option value="private">COM_CWMREADINGPLANS_GROUP_JOIN_PRIVATE</option>
         </field>
         <field
             name="tags"

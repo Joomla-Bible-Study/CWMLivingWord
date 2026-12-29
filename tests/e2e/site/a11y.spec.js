@@ -2,8 +2,8 @@
  * E2E — WCAG 2.2 AA, public site views
  *
  * Scans every page a visitor can reach. The scan is confined to the
- * `com-livingword-*` wrapper each view renders, because everything around it
- * is the site's Joomla template and other extensions — markup LivingWord does
+ * `com-cwmreadingplans-*` wrapper each view renders, because everything around it
+ * is the site's Joomla template and other extensions — markup CWM Reading Plans does
  * not own and cannot fix.
  *
  * These degrade rather than fail on an empty database: with no plans or groups
@@ -13,7 +13,7 @@
  *
  * The three unrouted views (cwmcomplete, cwminvite, cwmunsubscribe) are
  * reached by their raw query string. They are the pages a person lands on from
- * an email or an invitation link — often the first LivingWord page they ever
+ * an email or an invitation link — often the first CWM Reading Plans page they ever
  * see, and the one they meet without having chosen to.
  */
 
@@ -21,11 +21,11 @@ const { test, expect } = require('@playwright/test');
 const { expectNoViolations } = require('../helpers/axe');
 
 /**
- * Matches the per-view wrapper: com-livingword-home, -resources, -groups and
+ * Matches the per-view wrapper: com-cwmreadingplans-home, -resources, -groups and
  * so on. Deliberately the outer wrapper rather than an inner content div — the
  * wrapper is where landmarks and headings live.
  */
-const LIVINGWORD_CONTENT = '[class*="com-livingword-"]';
+const CWMREADINGPLANS_CONTENT = '[class*="com-cwmreadingplans-"]';
 
 /**
  * Every menu-reachable view, by the name the site router accepts.
@@ -48,22 +48,22 @@ const VIEWS = [
  * a stale unsubscribe link still has to be able to read what went wrong.
  */
 const LANDING_PAGES = [
-    ['completion landing', 'index.php?option=com_livingword&view=cwmcomplete&token=invalid-token-for-a11y-scan'],
-    ['unsubscribe landing', 'index.php?option=com_livingword&view=cwmunsubscribe&token=invalid-token-for-a11y-scan'],
-    ['invitation landing', 'index.php?option=com_livingword&view=cwminvite&token=invalid-token-for-a11y-scan'],
+    ['completion landing', 'index.php?option=com_cwmreadingplans&view=cwmcomplete&token=invalid-token-for-a11y-scan'],
+    ['unsubscribe landing', 'index.php?option=com_cwmreadingplans&view=cwmunsubscribe&token=invalid-token-for-a11y-scan'],
+    ['invitation landing', 'index.php?option=com_cwmreadingplans&view=cwminvite&token=invalid-token-for-a11y-scan'],
 ];
 
 test.describe('Site accessibility (WCAG 2.2 AA) @a11y', () => {
     for (const [label, view] of VIEWS) {
         test(`${label} meets WCAG 2.2 AA`, async ({ page }) => {
-            await page.goto(`index.php?option=com_livingword&view=${view}`);
+            await page.goto(`index.php?option=com_cwmreadingplans&view=${view}`);
 
             await expect(
-                page.locator(LIVINGWORD_CONTENT).first(),
-                `${label} did not render a LivingWord wrapper`
+                page.locator(CWMREADINGPLANS_CONTENT).first(),
+                `${label} did not render a CWM Reading Plans wrapper`
             ).toBeVisible();
 
-            await expectNoViolations(page, expect, { include: LIVINGWORD_CONTENT });
+            await expectNoViolations(page, expect, { include: CWMREADINGPLANS_CONTENT });
         });
     }
 
@@ -72,11 +72,11 @@ test.describe('Site accessibility (WCAG 2.2 AA) @a11y', () => {
             await page.goto(url);
 
             await expect(
-                page.locator(LIVINGWORD_CONTENT).first(),
-                `${label} did not render a LivingWord wrapper`
+                page.locator(CWMREADINGPLANS_CONTENT).first(),
+                `${label} did not render a CWM Reading Plans wrapper`
             ).toBeVisible();
 
-            await expectNoViolations(page, expect, { include: LIVINGWORD_CONTENT });
+            await expectNoViolations(page, expect, { include: CWMREADINGPLANS_CONTENT });
         });
     }
 });

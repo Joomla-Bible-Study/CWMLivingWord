@@ -1,0 +1,4 @@
+--
+-- 1.0.0: the first release. install.mysql.utf8.sql creates the schema; this
+-- file only gives Joomla the schema version to record.
+--

@@ -1,23 +1,21 @@
 <?php
 
 /**
- * @package    Livingword.Tests
+ * @package    Cwmreadingplans.Tests
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Tests;
+namespace CWM\Component\Cwmreadingplans\Tests;
 
 use PHPUnit\Framework\TestCase;
 
 /**
- * Norwegian ships under nb-NO, and an update removes what no-NO left behind.
+ * Norwegian ships under nb-NO.
  *
  * Joomla's Norwegian (Bokmål) pack uses nb-NO and loads an extension's language
- * file only from the folder named for the active tag, so files shipped under
- * no-NO were never read. Releases before 5.8.2 placed those files on sites:
- * the component in Joomla's own language folders, the module and the task
- * plugin in their copied language folders.
+ * file only from the folder named for the active tag, so a file shipped under
+ * no-NO would never be read.
  *
  * @since  __DEPLOY_VERSION__
  */
@@ -47,35 +45,7 @@ class NorwegianLanguageTagTest extends TestCase
      * @var    string[]
      * @since  __DEPLOY_VERSION__
      */
-    private const array NEVER_NO_NO = ['plugins/webservices/livingword/language/no-NO'];
-
-    /**
-     * The installer script class, loaded on first use.
-     *
-     * @return  string  The class name
-     *
-     * @since   __DEPLOY_VERSION__
-     */
-    private static function scriptClass(): string
-    {
-        require_once self::ROOT . '/script.php';
-
-        return \Com_livingwordInstallerScript::class;
-    }
-
-    /**
-     * A private constant of the installer script.
-     *
-     * @param   string  $name  The constant's name
-     *
-     * @return  string[]  Its value
-     *
-     * @since   __DEPLOY_VERSION__
-     */
-    private static function scriptConstant(string $name): array
-    {
-        return (new \ReflectionClassConstant(self::scriptClass(), $name))->getValue();
-    }
+    private const array NEVER_NO_NO = ['plugins/webservices/cwmreadingplans/language/no-NO'];
 
     /**
      * Every language folder this repository ships, as repository-relative paths.
@@ -141,124 +111,8 @@ class NorwegianLanguageTagTest extends TestCase
      */
     public function testNoManifestNamesNoNo(): void
     {
-        foreach (array_merge([self::ROOT . '/livingword.xml'], self::extensionManifests()) as $manifest) {
+        foreach (array_merge([self::ROOT . '/cwmreadingplans.xml'], self::extensionManifests()) as $manifest) {
             $this->assertStringNotContainsString('no-NO', (string) file_get_contents($manifest), $manifest . ' names no-NO.');
-        }
-    }
-
-    /**
-     * The cleanup's lists name every place an earlier release put a no-NO copy.
-     *
-     * Read from the manifests: each nb-NO entry in the component's language
-     * lists was once a no-NO file in Joomla's own language folder, and each
-     * extension that copies a language folder holding nb-NO once copied no-NO,
-     * apart from those first translated after the move.
-     *
-     * @return  void
-     *
-     * @since   __DEPLOY_VERSION__
-     */
-    public function testTheCleanupCoversEveryOldLocation(): void
-    {
-        $files     = [];
-        $component = simplexml_load_file(self::ROOT . '/livingword.xml');
-
-        foreach ($component->xpath('/extension/languages | /extension/administration/languages') ?: [] as $languages) {
-            $base = str_starts_with((string) $languages['folder'], 'admin') ? 'administrator/language' : 'language';
-
-            foreach ($languages->language as $language) {
-                if ((string) $language['tag'] === 'nb-NO') {
-                    $files[] = $base . '/no-NO/' . basename((string) $language);
-                }
-            }
-        }
-
-        $folders = [];
-
-        foreach (self::extensionManifests() as $manifest) {
-            $xml = simplexml_load_file($manifest);
-
-            if ($xml === false || $xml->getName() !== 'extension' || !$xml->xpath('/extension/files/folder[.="language"]')) {
-                continue;
-            }
-
-            if (!is_dir(\dirname($manifest) . '/language/nb-NO')) {
-                continue;
-            }
-
-            if ((string) $xml['type'] === 'module') {
-                $folders[] = 'modules/' . basename($manifest, '.xml') . '/language/no-NO';
-            } elseif ((string) $xml['type'] === 'plugin') {
-                $element   = (string) ($xml->xpath('/extension/files/*[@plugin]')[0]['plugin'] ?? '');
-                $folders[] = 'plugins/' . $xml['group'] . '/' . $element . '/language/no-NO';
-            }
-        }
-
-        $folders = array_values(array_diff($folders, self::NEVER_NO_NO));
-
-        sort($files);
-        sort($folders);
-
-        $this->assertNotSame([], $files, 'The component manifest lists no nb-NO files.');
-        $this->assertSame($files, self::sorted(self::scriptConstant('OBSOLETE_NORWEGIAN_FILES')));
-        $this->assertSame($folders, self::sorted(self::scriptConstant('OBSOLETE_NORWEGIAN_FOLDERS')));
-    }
-
-    /**
-     * An update removes Living Word's no-NO copies and nothing else.
-     *
-     * Another extension's file in Joomla's no-NO folder stays, and so does the
-     * folder; the nb-NO files stay. A second run finds nothing left to remove.
-     *
-     * @return  void
-     *
-     * @since   __DEPLOY_VERSION__
-     * @throws  \ReflectionException
-     */
-    public function testTheUpdateRemovesOnlyTheOldNorwegianCopies(): void
-    {
-        $root = sys_get_temp_dir() . '/livingword-nbno-' . bin2hex(random_bytes(4));
-
-        $gone = [
-            'administrator/language/no-NO/com_livingword.ini',
-            'administrator/language/no-NO/com_livingword.sys.ini',
-            'language/no-NO/com_livingword.ini',
-            'modules/mod_livingword/language/no-NO/mod_livingword.ini',
-            'modules/mod_livingword/language/no-NO/mod_livingword.sys.ini',
-            'plugins/task/livingword/language/no-NO/plg_task_livingword.ini',
-        ];
-        $kept = [
-            'administrator/language/no-NO/no-NO.com_proclaim.ini',
-            'administrator/language/nb-NO/com_livingword.ini',
-            'language/nb-NO/com_livingword.ini',
-            'modules/mod_livingword/language/nb-NO/mod_livingword.ini',
-            'plugins/task/livingword/language/nb-NO/plg_task_livingword.ini',
-        ];
-
-        foreach (array_merge($gone, $kept) as $file) {
-            @mkdir(\dirname($root . '/' . $file), 0777, true);
-            file_put_contents($root . '/' . $file, 'KEY="value"' . "\n");
-        }
-
-        $remove = new \ReflectionMethod(self::scriptClass(), 'removeObsoleteNorwegianFiles');
-
-        try {
-            $this->assertSame(5, $remove->invoke(null, $root), 'Three files and two folders.');
-
-            foreach ($gone as $file) {
-                $this->assertFileDoesNotExist($root . '/' . $file);
-            }
-
-            foreach ($kept as $file) {
-                $this->assertFileExists($root . '/' . $file);
-            }
-
-            $this->assertDirectoryDoesNotExist($root . '/modules/mod_livingword/language/no-NO');
-            $this->assertDirectoryDoesNotExist($root . '/plugins/task/livingword/language/no-NO');
-            $this->assertDirectoryExists($root . '/administrator/language/no-NO');
-            $this->assertSame(0, $remove->invoke(null, $root), 'A second run removes nothing.');
-        } finally {
-            self::removeTree($root);
         }
     }
 
@@ -274,46 +128,4 @@ class NorwegianLanguageTagTest extends TestCase
         return array_merge(glob(self::ROOT . '/mod_*/*.xml') ?: [], glob(self::ROOT . '/plg_*/*.xml') ?: []);
     }
 
-    /**
-     * A list, sorted.
-     *
-     * @param   string[]  $list  The list
-     *
-     * @return  string[]  The same entries in order
-     *
-     * @since   __DEPLOY_VERSION__
-     */
-    private static function sorted(array $list): array
-    {
-        sort($list);
-
-        return $list;
-    }
-
-    /**
-     * Delete a temporary tree.
-     *
-     * @param   string  $path  The folder to delete
-     *
-     * @return  void
-     *
-     * @since   __DEPLOY_VERSION__
-     */
-    private static function removeTree(string $path): void
-    {
-        if (!is_dir($path)) {
-            return;
-        }
-
-        $iterator = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator($path, \FilesystemIterator::SKIP_DOTS),
-            \RecursiveIteratorIterator::CHILD_FIRST
-        );
-
-        foreach ($iterator as $entry) {
-            $entry->isDir() ? rmdir($entry->getPathname()) : unlink($entry->getPathname());
-        }
-
-        rmdir($path);
-    }
 }

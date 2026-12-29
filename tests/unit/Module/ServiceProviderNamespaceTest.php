@@ -1,17 +1,17 @@
 <?php
 
 /**
- * @package    Livingword.Tests
+ * @package    Cwmreadingplans.Tests
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Tests\Module;
+namespace CWM\Component\Cwmreadingplans\Tests\Module;
 
 use PHPUnit\Framework\TestCase;
 
 /**
- * The namespaces mod_livingword hands to Joomla's service-provider factories.
+ * The namespaces mod_cwmreadingplans hands to Joomla's service-provider factories.
  *
  * Written after the module rendered nothing at all for a release — not its
  * wrapper div, not its empty-state message, no exception, nothing in any log.
@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
  * carried the client segment, and ModuleDispatcherFactory::createDispatcher()
  * appends that segment itself, so it looked for a Site\Site\Dispatcher\Dispatcher
  * that does not exist. class_exists() said no, the factory fell back to core's
- * ModuleDispatcher, and that one looks for a legacy mod_livingword.php entry file
+ * ModuleDispatcher, and that one looks for a legacy mod_cwmreadingplans.php entry file
  * we do not ship — it returns having emitted nothing. Every step is silent.
  *
  * The trap is that the two factories take namespaces of *different depths*, so
@@ -40,7 +40,7 @@ class ServiceProviderNamespaceTest extends TestCase
 
     private function provider(): string
     {
-        return file_get_contents(self::ROOT . '/mod_livingword/services/provider.php');
+        return file_get_contents(self::ROOT . '/mod_cwmreadingplans/services/provider.php');
     }
 
     /**
@@ -89,7 +89,7 @@ class ServiceProviderNamespaceTest extends TestCase
         $resolved = '\\' . trim($base, '\\') . '\\Site\\Dispatcher\\Dispatcher';
 
         $this->assertSame(
-            $this->declaredClassIn('mod_livingword/src/Dispatcher/Dispatcher.php'),
+            $this->declaredClassIn('mod_cwmreadingplans/src/Dispatcher/Dispatcher.php'),
             $resolved,
             'Joomla would look for ' . $resolved . ', which no file declares, and fall back '
             . 'to core ModuleDispatcher — the module then renders nothing, silently.'
@@ -105,18 +105,18 @@ class ServiceProviderNamespaceTest extends TestCase
         $base = $this->namespaceArgumentFor('HelperFactory');
 
         // libraries/src/Helper/HelperFactory.php: namespace . '\\' . $name.
-        $resolved = '\\' . trim($base, '\\') . '\\LivingwordHelper';
+        $resolved = '\\' . trim($base, '\\') . '\\CwmreadingplansHelper';
 
         $this->assertSame(
-            $this->declaredClassIn('mod_livingword/src/Helper/LivingwordHelper.php'),
+            $this->declaredClassIn('mod_cwmreadingplans/src/Helper/CwmreadingplansHelper.php'),
             $resolved,
-            'getHelper(\'LivingwordHelper\') would throw for ' . $resolved . '.'
+            'getHelper(\'CwmreadingplansHelper\') would throw for ' . $resolved . '.'
         );
     }
 
     /**
      * The fallback path that made the original bug invisible: core's
-     * ModuleDispatcher runs modules/mod_livingword/mod_livingword.php and
+     * ModuleDispatcher runs modules/mod_cwmreadingplans/mod_cwmreadingplans.php and
      * returns quietly when it is absent. We ship the dispatcher pattern and no
      * such entry file, so there is no safety net to catch a namespace slip —
      * which is the whole reason the assertions above exist.
@@ -124,7 +124,7 @@ class ServiceProviderNamespaceTest extends TestCase
     public function testWeShipNoLegacyEntryFileToFallBackOn(): void
     {
         $this->assertFileDoesNotExist(
-            self::ROOT . '/mod_livingword/mod_livingword.php',
+            self::ROOT . '/mod_cwmreadingplans/mod_cwmreadingplans.php',
             'An entry file here would mask a broken dispatcher namespace instead of exposing it.'
         );
     }

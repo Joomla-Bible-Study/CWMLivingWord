@@ -1,12 +1,12 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Administrator\Model;
+namespace CWM\Component\Cwmreadingplans\Administrator\Model;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -82,7 +82,7 @@ class CwmnotesModel extends ListModel
 
         $query->select(
             $db->quoteName(['a.id', 'a.user_id', 'a.plan_id', 'a.day', 'a.note_text', 'a.created', 'a.modified'])
-        )->from($db->quoteName('#__livingword_notes', 'a'));
+        )->from($db->quoteName('#__cwmreadingplans_notes', 'a'));
 
         $userId = (int) $this->getState('filter.user_id', 0);
         $query->where($db->quoteName('a.user_id') . ' = :userId')

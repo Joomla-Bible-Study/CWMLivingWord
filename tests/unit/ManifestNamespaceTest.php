@@ -1,12 +1,12 @@
 <?php
 
 /**
- * @package    Livingword.Tests
+ * @package    Cwmreadingplans.Tests
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Tests;
+namespace CWM\Component\Cwmreadingplans\Tests;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -92,8 +92,8 @@ class ManifestNamespaceTest extends TestCase
 
         foreach ([...glob(self::ROOT . '/*.xml'), ...glob(self::ROOT . '/*/*.xml')] as $file) {
             // A manifest that is a symlink is not a manifest of its own.
-            // admin/livingword.xml points at the root one: cwm-link symlinks
-            // administrator/components/com_livingword to this repo's admin/,
+            // admin/cwmreadingplans.xml points at the root one: cwm-link symlinks
+            // administrator/components/com_cwmreadingplans to this repo's admin/,
             // and Joomla's Discover looks for the manifest inside that folder,
             // where a package install would have put a copy. It is the same
             // extension, so it belongs to the root manifest's entry, not to a
@@ -117,8 +117,8 @@ class ManifestNamespaceTest extends TestCase
 
     /**
      * The exact mistake, twice: a namespace that already carries the segment
-     * Joomla is about to append. `CWM\Module\Livingword\Site` becomes
-     * `CWM\Module\Livingword\Site\Site\` in the autoload map, which matches no
+     * Joomla is about to append. `CWM\Module\Cwmreadingplans\Site` becomes
+     * `CWM\Module\Cwmreadingplans\Site\Site\` in the autoload map, which matches no
      * class, and the extension stops loading with nothing said anywhere.
      */
     #[DataProvider('manifestProvider')]
@@ -216,12 +216,12 @@ class ManifestNamespaceTest extends TestCase
     {
         return [
             'module' => [
-                'mod_livingword/mod_livingword.xml',
-                'mod_livingword/services/provider.php',
+                'mod_cwmreadingplans/mod_cwmreadingplans.xml',
+                'mod_cwmreadingplans/services/provider.php',
                 ['ModuleDispatcherFactory'],
             ],
             'component' => [
-                'livingword.xml',
+                'cwmreadingplans.xml',
                 'admin/services/provider.php',
                 ['MVCFactory', 'ComponentDispatcherFactory', 'RouterFactory', 'CategoryFactory'],
             ],

@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Site\Model;
+namespace CWM\Component\Cwmreadingplans\Site\Model;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -41,7 +41,7 @@ class CwmtoolsModel extends BaseDatabaseModel
             'a.id', 'a.name', 'a.description', 'a.url', 'a.icon', 'a.color',
         ]));
         $query->select($db->quoteName('c.title', 'category_title'));
-        $query->from($db->quoteName('#__livingword_tools', 'a'));
+        $query->from($db->quoteName('#__cwmreadingplans_tools', 'a'));
         $query->join('LEFT', $db->quoteName('#__categories', 'c') . ' ON ' . $db->quoteName('c.id') . ' = ' . $db->quoteName('a.catid'));
         $query->where($db->quoteName('a.published') . ' = 1');
         $query->order($db->quoteName('c.lft') . ' ASC, ' . $db->quoteName('a.ordering') . ' ASC');

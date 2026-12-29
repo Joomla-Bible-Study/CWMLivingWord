@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Site\Controller;
+namespace CWM\Component\Cwmreadingplans\Site\Controller;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -49,8 +49,8 @@ class CwmsettingsController extends BaseController
         $user = $app->getIdentity();
 
         if ($user === null || (int) $user->id === 0) {
-            $app->enqueueMessage(Text::_('COM_LIVINGWORD_SETTINGS_LOGIN_REQUIRED'), 'warning');
-            $app->redirect('index.php?option=com_livingword&view=cwmhome');
+            $app->enqueueMessage(Text::_('COM_CWMREADINGPLANS_SETTINGS_LOGIN_REQUIRED'), 'warning');
+            $app->redirect('index.php?option=com_cwmreadingplans&view=cwmhome');
 
             return;
         }
@@ -72,7 +72,7 @@ class CwmsettingsController extends BaseController
             'share_progress'            => $input->getInt('share_progress', 0),
         ];
 
-        /** @var \CWM\Component\Livingword\Site\Model\CwmsettingsModel $model */
+        /** @var \CWM\Component\Cwmreadingplans\Site\Model\CwmsettingsModel $model */
         $model = $this->getModel('Cwmsettings');
 
         // plan_view is not on this form — it is chosen on the plan view itself.
@@ -83,11 +83,11 @@ class CwmsettingsController extends BaseController
         $data['plan_view'] = (int) ($current->plan_view ?? 0);
 
         if ($model->saveSettings($data)) {
-            $app->enqueueMessage(Text::_('COM_LIVINGWORD_SETTINGS_SAVED'), 'message');
+            $app->enqueueMessage(Text::_('COM_CWMREADINGPLANS_SETTINGS_SAVED'), 'message');
         } else {
-            $app->enqueueMessage(Text::_('COM_LIVINGWORD_SETTINGS_SAVE_FAILED'), 'error');
+            $app->enqueueMessage(Text::_('COM_CWMREADINGPLANS_SETTINGS_SAVE_FAILED'), 'error');
         }
 
-        $app->redirect('index.php?option=com_livingword&view=cwmsettings');
+        $app->redirect('index.php?option=com_cwmreadingplans&view=cwmsettings');
     }
 }

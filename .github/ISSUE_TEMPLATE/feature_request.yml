@@ -1,11 +1,11 @@
 name: Feature Request
-description: Suggest a new feature or enhancement for CWMLivingWord
+description: Suggest a new feature or enhancement for CWMReadingPlans
 labels: ["type: feature", "needs: review"]
 body:
   - type: markdown
     attributes:
       value: |
-        Have an idea to make CWMLivingWord better for churches and readers? We'd love to hear it.
+        Have an idea to make CWMReadingPlans better for churches and readers? We'd love to hear it.
   - type: textarea
     id: problem
     attributes:
@@ -39,7 +39,7 @@ body:
       options:
         - Nice to have
         - Important
-        - Blocking our use of LivingWord
+        - Blocking our use of CWM Reading Plans
     validations:
       required: true
   - type: textarea

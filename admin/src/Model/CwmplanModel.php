@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Administrator\Model;
+namespace CWM\Component\Cwmreadingplans\Administrator\Model;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -37,7 +37,7 @@ class CwmplanModel extends AdminModel
      */
     public function getForm($data = [], $loadData = true): mixed
     {
-        $form = $this->loadForm('com_livingword.plan', 'plan', ['control' => 'jform', 'load_data' => $loadData]);
+        $form = $this->loadForm('com_cwmreadingplans.plan', 'plan', ['control' => 'jform', 'load_data' => $loadData]);
 
         if ($form === null) {
             return false;
@@ -86,7 +86,7 @@ class CwmplanModel extends AdminModel
 
         if ($item && !empty($item->id)) {
             $item->tags = new TagsHelper();
-            $item->tags->getTagIds((int) $item->id, 'com_livingword.plan');
+            $item->tags->getTagIds((int) $item->id, 'com_cwmreadingplans.plan');
         }
 
         return $item;
@@ -102,7 +102,7 @@ class CwmplanModel extends AdminModel
      */
     protected function loadFormData(): mixed
     {
-        $data = Factory::getApplication()->getUserState('com_livingword.edit.cwmplan.data', []);
+        $data = Factory::getApplication()->getUserState('com_cwmreadingplans.edit.cwmplan.data', []);
 
         if (empty($data)) {
             $data = $this->getItem();
@@ -160,7 +160,7 @@ class CwmplanModel extends AdminModel
         $db    = $this->getDatabase();
         $query = $db->getQuery(true)
             ->select($db->quoteName(['reading', 'audio', 'descrip']))
-            ->from($db->quoteName('#__livingword_plans_details'))
+            ->from($db->quoteName('#__cwmreadingplans_plans_details'))
             ->where($db->quoteName('plan_id') . ' = ' . $planId)
             ->order($db->quoteName('ordering') . ' ASC');
 
@@ -185,7 +185,7 @@ class CwmplanModel extends AdminModel
 
         // Delete existing readings
         $query = $db->getQuery(true)
-            ->delete($db->quoteName('#__livingword_plans_details'))
+            ->delete($db->quoteName('#__cwmreadingplans_plans_details'))
             ->where($db->quoteName('plan_id') . ' = ' . $planId);
 
         $db->setQuery($query);
@@ -212,7 +212,7 @@ class CwmplanModel extends AdminModel
                 'descrip'  => trim($row['descrip'] ?? ''),
             ];
 
-            $db->insertObject('#__livingword_plans_details', $record);
+            $db->insertObject('#__cwmreadingplans_plans_details', $record);
             $ordering++;
         }
     }
@@ -227,7 +227,7 @@ class CwmplanModel extends AdminModel
      */
     protected function cleanCache($group = null, int $client_id = 0): void
     {
-        parent::cleanCache('com_livingword');
-        parent::cleanCache('mod_livingword');
+        parent::cleanCache('com_cwmreadingplans');
+        parent::cleanCache('mod_cwmreadingplans');
     }
 }

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<access component="com_livingword">
+<access component="com_cwmreadingplans">
     <section name="component">
-        <action name="livingword.home" title="COM_LIVINGWORD_ACL_HOME" description="COM_LIVINGWORD_ACL_HOME_DESC" />
-        <action name="livingword.settings" title="COM_LIVINGWORD_ACL_SETTINGS" description="COM_LIVINGWORD_ACL_SETTINGS_DESC" />
-        <action name="livingword.tools" title="COM_LIVINGWORD_ACL_TOOLS" description="COM_LIVINGWORD_ACL_TOOLS_DESC" />
-        <action name="livingword.links" title="COM_LIVINGWORD_ACL_LINKS" description="COM_LIVINGWORD_ACL_LINKS_DESC" />
-        <action name="livingword.groups.admin" title="COM_LIVINGWORD_ACL_GROUPS_ADMIN" description="COM_LIVINGWORD_ACL_GROUPS_ADMIN_DESC" />
+        <action name="cwmreadingplans.home" title="COM_CWMREADINGPLANS_ACL_HOME" description="COM_CWMREADINGPLANS_ACL_HOME_DESC" />
+        <action name="cwmreadingplans.settings" title="COM_CWMREADINGPLANS_ACL_SETTINGS" description="COM_CWMREADINGPLANS_ACL_SETTINGS_DESC" />
+        <action name="cwmreadingplans.tools" title="COM_CWMREADINGPLANS_ACL_TOOLS" description="COM_CWMREADINGPLANS_ACL_TOOLS_DESC" />
+        <action name="cwmreadingplans.links" title="COM_CWMREADINGPLANS_ACL_LINKS" description="COM_CWMREADINGPLANS_ACL_LINKS_DESC" />
+        <action name="cwmreadingplans.groups.admin" title="COM_CWMREADINGPLANS_ACL_GROUPS_ADMIN" description="COM_CWMREADINGPLANS_ACL_GROUPS_ADMIN_DESC" />
         <action name="core.admin" title="JACTION_ADMIN" description="JACTION_ADMIN_COMPONENT_DESC" />
         <action name="core.manage" title="JACTION_MANAGE" description="JACTION_MANAGE_COMPONENT_DESC" />
         <action name="core.create" title="JACTION_CREATE" description="JACTION_CREATE_COMPONENT_DESC" />

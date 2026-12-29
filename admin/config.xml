@@ -1,66 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
-<config addfieldprefix="CWM\Component\Livingword\Administrator\Field">
-    <fieldset name="general_settings" label="COM_LIVINGWORD_CONFIG_GENERAL">
+<config addfieldprefix="CWM\Component\Cwmreadingplans\Administrator\Field">
+    <fieldset name="general_settings" label="COM_CWMREADINGPLANS_CONFIG_GENERAL">
         <field name="config_global_startdate" type="calendar" default="NOW" filter="server_utc" format="%Y-%m-%d"
-               label="COM_LIVINGWORD_CONFIG_STARTDATE" description="COM_LIVINGWORD_CONFIG_STARTDATE_DESC" />
+               label="COM_CWMREADINGPLANS_CONFIG_STARTDATE" description="COM_CWMREADINGPLANS_CONFIG_STARTDATE_DESC" />
         <field name="config_bible_version" type="BibleVersion" default="kjv"
-               label="COM_LIVINGWORD_CONFIG_VERSION" description="COM_LIVINGWORD_CONFIG_VERSION_DESC" />
+               label="COM_CWMREADINGPLANS_CONFIG_VERSION" description="COM_CWMREADINGPLANS_CONFIG_VERSION_DESC" />
         <field name="config_bible_plan" type="Plan" default="comp"
-               label="COM_LIVINGWORD_CONFIG_PLAN" description="COM_LIVINGWORD_CONFIG_PLAN_DESC" />
+               label="COM_CWMREADINGPLANS_CONFIG_PLAN" description="COM_CWMREADINGPLANS_CONFIG_PLAN_DESC" />
         <field name="config_plan_template" type="list" default="calendar" validate="options"
-               label="COM_LIVINGWORD_CONFIG_PLAN_TEMPLATE" description="COM_LIVINGWORD_CONFIG_PLAN_TEMPLATE_DESC">
-            <option value="default">COM_LIVINGWORD_CONFIG_TEMPLATE_LIST</option>
-            <option value="calendar">COM_LIVINGWORD_CONFIG_TEMPLATE_CALENDAR</option>
+               label="COM_CWMREADINGPLANS_CONFIG_PLAN_TEMPLATE" description="COM_CWMREADINGPLANS_CONFIG_PLAN_TEMPLATE_DESC">
+            <option value="default">COM_CWMREADINGPLANS_CONFIG_TEMPLATE_LIST</option>
+            <option value="calendar">COM_CWMREADINGPLANS_CONFIG_TEMPLATE_CALENDAR</option>
         </field>
         <field name="config_enable_email" type="radio" layout="joomla.form.field.radio.switcher" default="1"
-               label="COM_LIVINGWORD_CONFIG_ENABLE_EMAIL" description="COM_LIVINGWORD_CONFIG_ENABLE_EMAIL_DESC">
+               label="COM_CWMREADINGPLANS_CONFIG_ENABLE_EMAIL" description="COM_CWMREADINGPLANS_CONFIG_ENABLE_EMAIL_DESC">
             <option value="0">JNO</option>
             <option value="1">JYES</option>
         </field>
         <field name="config_show_print" type="radio" layout="joomla.form.field.radio.switcher" default="1"
-               label="COM_LIVINGWORD_CONFIG_SHOW_PRINT">
+               label="COM_CWMREADINGPLANS_CONFIG_SHOW_PRINT">
             <option value="0">JNO</option>
             <option value="1">JYES</option>
         </field>
         <field name="config_scripture_display" type="list" default="inline" validate="options"
-               label="COM_LIVINGWORD_CONFIG_SCRIPTURE_DISPLAY" description="COM_LIVINGWORD_CONFIG_SCRIPTURE_DISPLAY_DESC">
-            <option value="inline">COM_LIVINGWORD_CONFIG_SCRIPTURE_INLINE</option>
-            <option value="toggle">COM_LIVINGWORD_CONFIG_SCRIPTURE_TOGGLE</option>
-            <option value="link">COM_LIVINGWORD_CONFIG_SCRIPTURE_LINK</option>
+               label="COM_CWMREADINGPLANS_CONFIG_SCRIPTURE_DISPLAY" description="COM_CWMREADINGPLANS_CONFIG_SCRIPTURE_DISPLAY_DESC">
+            <option value="inline">COM_CWMREADINGPLANS_CONFIG_SCRIPTURE_INLINE</option>
+            <option value="toggle">COM_CWMREADINGPLANS_CONFIG_SCRIPTURE_TOGGLE</option>
+            <option value="link">COM_CWMREADINGPLANS_CONFIG_SCRIPTURE_LINK</option>
         </field>
         <field name="config_show_audio" type="radio" layout="joomla.form.field.radio.switcher" default="1"
-               label="COM_LIVINGWORD_CONFIG_SHOW_AUDIO" description="COM_LIVINGWORD_CONFIG_SHOW_AUDIO_DESC">
+               label="COM_CWMREADINGPLANS_CONFIG_SHOW_AUDIO" description="COM_CWMREADINGPLANS_CONFIG_SHOW_AUDIO_DESC">
             <option value="0">JNO</option>
             <option value="1">JYES</option>
         </field>
         <field name="config_audio_default_version" type="BibleVersion" default=""
-               label="COM_LIVINGWORD_CONFIG_AUDIO_VERSION" description="COM_LIVINGWORD_CONFIG_AUDIO_VERSION_DESC">
-            <option value="">COM_LIVINGWORD_PARTNER_NONE</option>
+               label="COM_CWMREADINGPLANS_CONFIG_AUDIO_VERSION" description="COM_CWMREADINGPLANS_CONFIG_AUDIO_VERSION_DESC">
+            <option value="">COM_CWMREADINGPLANS_PARTNER_NONE</option>
         </field>
     </fieldset>
-    <fieldset name="email_settings" label="COM_LIVINGWORD_CONFIG_EMAIL">
+    <fieldset name="email_settings" label="COM_CWMREADINGPLANS_CONFIG_EMAIL">
         <field name="config_email_logo" type="url"
-               label="COM_LIVINGWORD_CONFIG_EMAIL_LOGO" description="COM_LIVINGWORD_CONFIG_EMAIL_LOGO_DESC"
+               label="COM_CWMREADINGPLANS_CONFIG_EMAIL_LOGO" description="COM_CWMREADINGPLANS_CONFIG_EMAIL_LOGO_DESC"
                size="60" hint="https://example.com/logo.png" />
         <field name="config_email_org_name" type="text"
-               label="COM_LIVINGWORD_CONFIG_EMAIL_ORG_NAME" description="COM_LIVINGWORD_CONFIG_EMAIL_ORG_NAME_DESC"
+               label="COM_CWMREADINGPLANS_CONFIG_EMAIL_ORG_NAME" description="COM_CWMREADINGPLANS_CONFIG_EMAIL_ORG_NAME_DESC"
                size="50" hint="First Baptist Church" />
         <field name="config_email_color" type="color"
-               label="COM_LIVINGWORD_CONFIG_EMAIL_COLOR" description="COM_LIVINGWORD_CONFIG_EMAIL_COLOR_DESC"
+               label="COM_CWMREADINGPLANS_CONFIG_EMAIL_COLOR" description="COM_CWMREADINGPLANS_CONFIG_EMAIL_COLOR_DESC"
                default="#0d6efd" />
         <field name="config_email_footer" type="textarea"
-               label="COM_LIVINGWORD_CONFIG_EMAIL_FOOTER" description="COM_LIVINGWORD_CONFIG_EMAIL_FOOTER_DESC"
+               label="COM_CWMREADINGPLANS_CONFIG_EMAIL_FOOTER" description="COM_CWMREADINGPLANS_CONFIG_EMAIL_FOOTER_DESC"
                rows="3" filter="safehtml" />
     </fieldset>
-    <fieldset name="menu_settings" label="COM_LIVINGWORD_CONFIG_MENU">
+    <fieldset name="menu_settings" label="COM_CWMREADINGPLANS_CONFIG_MENU">
         <field name="config_show_menu" type="radio" layout="joomla.form.field.radio.switcher" default="1"
-               label="COM_LIVINGWORD_CONFIG_SHOW_MENU">
+               label="COM_CWMREADINGPLANS_CONFIG_SHOW_MENU">
             <option value="0">JNO</option>
             <option value="1">JYES</option>
         </field>
     </fieldset>
     <fieldset name="permissions" label="JCONFIG_PERMISSIONS_LABEL">
         <field name="rules" type="rules" label="JCONFIG_PERMISSIONS_LABEL"
-               validate="rules" filter="rules" component="com_livingword" section="component" />
+               validate="rules" filter="rules" component="com_cwmreadingplans" section="component" />
     </fieldset>
 </config>

@@ -6,7 +6,7 @@
  * it needs rather than assume somebody made one by hand, or it silently tests
  * nothing on a fresh site.
  *
- * @package  Livingword.Tests
+ * @package  Cwmreadingplans.Tests
  * @since    __DEPLOY_VERSION__
  */
 
@@ -24,7 +24,7 @@ const TASKS = `${ADMIN}&view=tasks&filter%5Bsearch%5D=&filter%5Bstate%5D=`;
  * but the form does not care.
  *
  * @param   {object}  page     Playwright page, authenticated as an administrator
- * @param   {string}  routine  e.g. "livingword.weekly_digest"
+ * @param   {string}  routine  e.g. "cwmreadingplans.weekly_digest"
  * @param   {string}  title    Title to give a task this creates
  *
  * @returns {Promise<boolean>}  Whether a task for the routine now exists

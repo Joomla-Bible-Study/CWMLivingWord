@@ -1,12 +1,12 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Administrator\Field;
+namespace CWM\Component\Cwmreadingplans\Administrator\Field;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -31,9 +31,6 @@ class BibleVersionField extends ListField
     /**
      * Common Bible translation codes, as the scripture library and BibleBrain
      * audio know them.
-     *
-     * The import from LivingWord 3.x keeps a subscriber's version only when
-     * it is one of these.
      *
      * @var array<string, string>
      * @since 5.8.0

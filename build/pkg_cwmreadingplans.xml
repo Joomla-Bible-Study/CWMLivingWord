@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="package" method="upgrade">
+    <name>pkg_cwmreadingplans</name>
+    <packagename>cwmreadingplans</packagename>
+    <author>CWM Team</author>
+    <authorEmail>info@christianwebministries.org</authorEmail>
+    <authorUrl>https://www.christianwebministries.org</authorUrl>
+    <copyright>(C) 2026 CWM Team All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <version>1.0.0</version>
+    <creationDate>2026-12-15</creationDate>
+    <description>CWM Reading Plans package — Bible reading plans component, daily reading module, scheduled email task plugin and REST API web services plugin, plus the bundled CWM Scripture package (scripture library with its content, task and system plugins).</description>
+
+    <changelogurl>https://raw.githubusercontent.com/Joomla-Bible-Study/CWMReadingPlans/main/build/cwmreadingplans-changelog.xml</changelogurl>
+
+    <!-- Installs the bundled pkg_cwmscripture; see the note on <files> below.
+         No <blockChildUninstall>: it would re-assert the ownership we're giving up. -->
+    <scriptfile>script.install.php</scriptfile>
+
+    <!-- ARS update stream 6 (see cwm-build.config.json ars.updateStreamId).
+         task=stream is required — without it ARS returns an <extensionset> index
+         instead of the <updates> document Joomla's update adapter expects. -->
+    <updateservers>
+        <server type="extension" name="CWM Reading Plans Package">https://www.christianwebministries.org/index.php?option=com_ars&amp;view=update&amp;task=stream&amp;format=xml&amp;id=6&amp;dummy=extension.xml</server>
+    </updateservers>
+
+    <!-- folder must match package.innerLayout ("packages-prefix") in
+         cwm-build.config.json, or PackageAdapter can't find the inner zips.
+
+         The scripture stack is deliberately absent: removeExtensionFiles()
+         uninstalls every entry here by element, so declaring it made removing
+         CWM Reading Plans take a stack shared with Proclaim. packages/pkg_cwmscripture.zip
+         ships as an undeclared extra that script.install.php installs. -->
+    <files folder="packages">
+        <file type="component" id="com_cwmreadingplans">com_cwmreadingplans.zip</file>
+        <file type="module" client="site" id="mod_cwmreadingplans">mod_cwmreadingplans.zip</file>
+        <file type="plugin" group="task" id="cwmreadingplans">plg_task_cwmreadingplans.zip</file>
+        <file type="plugin" group="webservices" id="cwmreadingplans">plg_webservices_cwmreadingplans.zip</file>
+    </files>
+</extension>

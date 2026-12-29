@@ -14,13 +14,13 @@
  * Everything created here is deleted from the trash afterwards, so a long-lived
  * dev site gains no residue.
  *
- * @package  Livingword.Tests
+ * @package  Cwmreadingplans.Tests
  * @since    __DEPLOY_VERSION__
  */
 
 const { test, expect } = require('@playwright/test');
 
-const ADMIN = 'administrator/index.php?option=com_livingword';
+const ADMIN = 'administrator/index.php?option=com_cwmreadingplans';
 
 /**
  * The entities, and the least a form needs before it will save.

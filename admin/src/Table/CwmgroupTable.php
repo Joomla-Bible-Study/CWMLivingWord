@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Administrator\Table;
+namespace CWM\Component\Cwmreadingplans\Administrator\Table;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -20,7 +20,7 @@ use Joomla\CMS\Tag\TaggableTableTrait;
 use Joomla\Database\DatabaseInterface;
 
 /**
- * Group reading plan table class for #__livingword_groups
+ * Group reading plan table class for #__cwmreadingplans_groups
  *
  * @since  5.7.0
  */
@@ -51,7 +51,7 @@ class CwmgroupTable extends Table implements TaggableTableInterface
     public ?string $description = '';
 
     /**
-     * FK to #__livingword_plans
+     * FK to #__cwmreadingplans_plans
      *
      * @var int|null
      * @since 5.7.0
@@ -134,9 +134,9 @@ class CwmgroupTable extends Table implements TaggableTableInterface
      */
     public function __construct(&$db)
     {
-        $this->typeAlias = 'com_livingword.group';
+        $this->typeAlias = 'com_cwmreadingplans.group';
 
-        parent::__construct('#__livingword_groups', 'id', $db);
+        parent::__construct('#__cwmreadingplans_groups', 'id', $db);
     }
 
     /**
@@ -159,7 +159,7 @@ class CwmgroupTable extends Table implements TaggableTableInterface
     public function check(): bool
     {
         if (trim($this->name ?? '') === '') {
-            throw new \UnexpectedValueException('COM_LIVINGWORD_ERROR_GROUP_NAME_REQUIRED');
+            throw new \UnexpectedValueException('COM_CWMREADINGPLANS_ERROR_GROUP_NAME_REQUIRED');
         }
 
         return parent::check();

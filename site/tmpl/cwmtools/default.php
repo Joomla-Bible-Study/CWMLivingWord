@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
@@ -13,21 +13,21 @@
 
 use Joomla\CMS\Language\Text;
 
-/** @var \CWM\Component\Livingword\Site\View\Cwmtools\HtmlView $this */
+/** @var \CWM\Component\Cwmreadingplans\Site\View\Cwmtools\HtmlView $this */
 
 $this->getDocument()->getWebAssetManager()
-    ->registerAndUseStyle('com_livingword.main', 'media/com_livingword/css/livingword.css');
+    ->registerAndUseStyle('com_cwmreadingplans.main', 'media/com_cwmreadingplans/css/cwmreadingplans.css');
 ?>
-<div class="com-livingword-tools">
+<div class="com-cwmreadingplans-tools">
     <?php echo $this->menu; ?>
 
-    <div class="livingword-plan-header">
-        <h2><?php echo Text::_('COM_LIVINGWORD_TOOLS'); ?></h2>
+    <div class="cwmreadingplans-plan-header">
+        <h2><?php echo Text::_('COM_CWMREADINGPLANS_TOOLS'); ?></h2>
     </div>
 
     <?php if (empty($this->tools)) : ?>
         <div class="alert alert-info">
-            <?php echo Text::_('COM_LIVINGWORD_NO_TOOLS'); ?>
+            <?php echo Text::_('COM_CWMREADINGPLANS_NO_TOOLS'); ?>
         </div>
     <?php else : ?>
         <?php foreach ($this->tools as $categoryTitle => $tools) : ?>
@@ -38,7 +38,7 @@ $this->getDocument()->getWebAssetManager()
                 <?php foreach ($tools as $tool) : ?>
                     <div class="col">
                         <a href="<?php echo $this->escape($tool['url']); ?>" target="_blank" rel="noopener noreferrer"
-                           class="card h-100 text-decoration-none livingword-resource-card">
+                           class="card h-100 text-decoration-none cwmreadingplans-resource-card">
                             <div class="card-body">
                                 <div class="d-flex align-items-start gap-3">
                                     <?php if (!empty($tool['icon'])) : ?>
@@ -48,7 +48,7 @@ $this->getDocument()->getWebAssetManager()
                                         <h5 class="card-title mb-1"><?php echo $this->escape($tool['name']); ?></h5>
                                         <p class="card-text text-muted mb-2"><?php echo $this->escape($tool['description']); ?></p>
                                         <span class="btn btn-sm btn-outline-primary">
-                                            <?php echo Text::_('COM_LIVINGWORD_TOOLS_OPEN'); ?>
+                                            <?php echo Text::_('COM_CWMREADINGPLANS_TOOLS_OPEN'); ?>
                                             <span class="icon-out-2 small" aria-hidden="true"></span>
                                         </span>
                                     </div>

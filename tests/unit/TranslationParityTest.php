@@ -1,12 +1,12 @@
 <?php
 
 /**
- * @package    Livingword.Tests
+ * @package    Cwmreadingplans.Tests
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Tests;
+namespace CWM\Component\Cwmreadingplans\Tests;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\TestDox;
@@ -124,9 +124,9 @@ class TranslationParityTest extends TestCase
         $pairs = self::translations();
 
         $this->assertGreaterThan(100, \count($pairs), 'Discovery collapsed, so every check below would pass with nothing compared.');
-        $this->assertArrayHasKey('admin/language/de-DE/com_livingword.ini', $pairs);
-        $this->assertArrayHasKey('site/language/ja-JP/com_livingword.ini', $pairs);
-        $this->assertArrayHasKey('plg_webservices_livingword/language/de-DE/plg_webservices_livingword.ini', $pairs);
+        $this->assertArrayHasKey('admin/language/de-DE/com_cwmreadingplans.ini', $pairs);
+        $this->assertArrayHasKey('site/language/ja-JP/com_cwmreadingplans.ini', $pairs);
+        $this->assertArrayHasKey('plg_webservices_cwmreadingplans/language/de-DE/plg_webservices_cwmreadingplans.ini', $pairs);
     }
 
     /**

@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Site\Helper;
+namespace CWM\Component\Cwmreadingplans\Site\Helper;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -28,7 +28,7 @@ use Joomla\Database\DatabaseInterface;
 class CwmuserHelper
 {
     /**
-     * Get user's LivingWord settings, or component defaults if not set.
+     * Get user's CWM Reading Plans settings, or component defaults if not set.
      *
      * @param   DatabaseInterface  $db      Database instance
      * @param   int                $userId  Joomla user ID
@@ -39,7 +39,7 @@ class CwmuserHelper
      */
     /**
      * Guard a restricted site view: redirect to cwmhome unless the current
-     * user has a real LivingWord subscription row.
+     * user has a real CWM Reading Plans subscription row.
      *
      * Called at the top of HtmlView::display() for views that assume a
      * logged-in subscribed user (settings, plan view, groups, group
@@ -66,8 +66,8 @@ class CwmuserHelper
         }
 
         $messageKey = $userId > 0
-            ? 'COM_LIVINGWORD_GUARD_PICK_PLAN_FIRST'
-            : 'COM_LIVINGWORD_GUARD_LOGIN_REQUIRED';
+            ? 'COM_CWMREADINGPLANS_GUARD_PICK_PLAN_FIRST'
+            : 'COM_CWMREADINGPLANS_GUARD_LOGIN_REQUIRED';
 
         $app->enqueueMessage(Text::_($messageKey), 'warning');
 
@@ -75,7 +75,7 @@ class CwmuserHelper
         // pointing at cwmhome and append its Itemid so the router can
         // anchor to it.  On sites without a cwmhome menu item, fall back
         // to the site root — still valid routing.
-        $redirectUrl = 'index.php?option=com_livingword&view=cwmhome';
+        $redirectUrl = 'index.php?option=com_cwmreadingplans&view=cwmhome';
         $itemid      = self::resolveCwmhomeItemid($app);
 
         if ($itemid > 0) {
@@ -100,7 +100,7 @@ class CwmuserHelper
     {
         try {
             $menu  = $app->getMenu();
-            $items = $menu->getItems('link', 'index.php?option=com_livingword&view=cwmhome');
+            $items = $menu->getItems('link', 'index.php?option=com_cwmreadingplans&view=cwmhome');
 
             foreach ((array) $items as $item) {
                 if ((int) ($item->published ?? 1) === 1) {
@@ -115,7 +115,7 @@ class CwmuserHelper
     }
 
     /**
-     * Get user's LivingWord settings, or component defaults if not set.
+     * Get user's CWM Reading Plans settings, or component defaults if not set.
      *
      * @param   DatabaseInterface  $db      Database instance
      * @param   int                $userId  Joomla user ID
@@ -126,7 +126,7 @@ class CwmuserHelper
      */
     public static function getUserData(DatabaseInterface $db, int $userId): object
     {
-        $params = ComponentHelper::getParams('com_livingword');
+        $params = ComponentHelper::getParams('com_cwmreadingplans');
 
         // Resolve default plan_id from config alias
         $defaultPlanAlias = $params->get('config_bible_plan', 'comp');
@@ -150,13 +150,13 @@ class CwmuserHelper
 
         $query = $db->getQuery(true)
             ->select('*')
-            ->from($db->quoteName('#__livingword_users'))
+            ->from($db->quoteName('#__cwmreadingplans_users'))
             ->where($db->quoteName('user_id') . ' = ' . $userId);
 
         $db->setQuery($query);
         $row = $db->loadObject();
 
-        // A real #__livingword_users row is the only thing that counts as
+        // A real #__cwmreadingplans_users row is the only thing that counts as
         // "subscribed".  A logged-in user with no row falls through to the
         // defaults object and gets is_subscribed=false so the home view can
         // render the onboarding plan picker instead of pretending they're
@@ -188,7 +188,7 @@ class CwmuserHelper
 
         $query = $db->getQuery(true)
             ->select('id')
-            ->from($db->quoteName('#__livingword_users'))
+            ->from($db->quoteName('#__cwmreadingplans_users'))
             ->where($db->quoteName('user_id') . ' = ' . (int) $data->user_id);
         $db->setQuery($query);
         $existingId = $db->loadResult();
@@ -200,18 +200,18 @@ class CwmuserHelper
 
         if ($existingId) {
             $data->id = (int) $existingId;
-            $db->updateObject('#__livingword_users', $data, 'id');
+            $db->updateObject('#__cwmreadingplans_users', $data, 'id');
         } else {
-            $db->insertObject('#__livingword_users', $data, 'id');
+            $db->insertObject('#__cwmreadingplans_users', $data, 'id');
         }
 
         return true;
     }
 
     /**
-     * Check if user has access to a specific LivingWord feature.
+     * Check if user has access to a specific CWM Reading Plans feature.
      *
-     * @param   string  $action  The access action (e.g., 'livingword.home')
+     * @param   string  $action  The access action (e.g., 'cwmreadingplans.home')
      * @param   ?int    $userId  User ID (null = current user)
      *
      * @return  bool
@@ -225,7 +225,7 @@ class CwmuserHelper
             ? Factory::getContainer()->get(\Joomla\CMS\User\UserFactoryInterface::class)->loadUserById($userId)
             : Factory::getApplication()->getIdentity();
 
-        return $user->authorise($action, 'com_livingword');
+        return $user->authorise($action, 'com_cwmreadingplans');
     }
 
     /**
@@ -251,7 +251,7 @@ class CwmuserHelper
      */
     public static function getUnsubscribeUrl(string $token): string
     {
-        return Uri::root() . 'index.php?option=com_livingword&task=cwmunsubscribe.unsubscribe&token=' . urlencode($token);
+        return Uri::root() . 'index.php?option=com_cwmreadingplans&task=cwmunsubscribe.unsubscribe&token=' . urlencode($token);
     }
 
     /**
@@ -271,7 +271,7 @@ class CwmuserHelper
         }
 
         $query = $db->getQuery(true)
-            ->update($db->quoteName('#__livingword_users'))
+            ->update($db->quoteName('#__cwmreadingplans_users'))
             ->set($db->quoteName('email') . ' = 0')
             ->where($db->quoteName('unsubscribe_token') . ' = ' . $db->quote($token))
             ->where($db->quoteName('email') . ' = 1');
@@ -296,7 +296,7 @@ class CwmuserHelper
     {
         $query = $db->getQuery(true)
             ->select($db->quoteName('unsubscribe_token'))
-            ->from($db->quoteName('#__livingword_users'))
+            ->from($db->quoteName('#__cwmreadingplans_users'))
             ->where($db->quoteName('user_id') . ' = ' . $userId);
 
         $db->setQuery($query);
@@ -309,7 +309,7 @@ class CwmuserHelper
         $token = self::generateUnsubscribeToken();
 
         $query = $db->getQuery(true)
-            ->update($db->quoteName('#__livingword_users'))
+            ->update($db->quoteName('#__cwmreadingplans_users'))
             ->set($db->quoteName('unsubscribe_token') . ' = ' . $db->quote($token))
             ->where($db->quoteName('user_id') . ' = ' . $userId);
 
@@ -333,7 +333,7 @@ class CwmuserHelper
     {
         $query = $db->getQuery(true)
             ->select($db->quoteName('action_token'))
-            ->from($db->quoteName('#__livingword_users'))
+            ->from($db->quoteName('#__cwmreadingplans_users'))
             ->where($db->quoteName('user_id') . ' = ' . $userId);
 
         $db->setQuery($query);
@@ -346,7 +346,7 @@ class CwmuserHelper
         $token = bin2hex(random_bytes(32));
 
         $query = $db->getQuery(true)
-            ->update($db->quoteName('#__livingword_users'))
+            ->update($db->quoteName('#__cwmreadingplans_users'))
             ->set($db->quoteName('action_token') . ' = ' . $db->quote($token))
             ->where($db->quoteName('user_id') . ' = ' . $userId);
 
@@ -367,7 +367,7 @@ class CwmuserHelper
      */
     public static function getCompleteReadingUrl(string $token): string
     {
-        return Uri::root() . 'index.php?option=com_livingword&task=cwmcomplete.complete&token=' . urlencode($token);
+        return Uri::root() . 'index.php?option=com_cwmreadingplans&task=cwmcomplete.complete&token=' . urlencode($token);
     }
 
     /**
@@ -388,7 +388,7 @@ class CwmuserHelper
 
         $query = $db->getQuery(true)
             ->select('*')
-            ->from($db->quoteName('#__livingword_users'))
+            ->from($db->quoteName('#__cwmreadingplans_users'))
             ->where($db->quoteName('action_token') . ' = ' . $db->quote($token));
 
         $db->setQuery($query);
@@ -414,7 +414,7 @@ class CwmuserHelper
 
         $query = $db->getQuery(true)
             ->select($db->quoteName('id'))
-            ->from($db->quoteName('#__livingword_plans'))
+            ->from($db->quoteName('#__cwmreadingplans_plans'))
             ->where($db->quoteName('alias') . ' = ' . $db->quote($alias))
             ->where($db->quoteName('published') . ' = 1');
 

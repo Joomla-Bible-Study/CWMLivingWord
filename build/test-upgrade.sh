@@ -22,7 +22,7 @@
 # newest release strictly older than the version being released, at or above
 # `baseline.minimum` in cwm-build.config.json, preferring a stable release. That
 # is the artifact most sites are actually on, and it pulls in every migration
-# since. LivingWord used to carry its own copy of this lookup. cwm-baseline was
+# since. CWM Reading Plans used to carry its own copy of this lookup. cwm-baseline was
 # written to replace it and Proclaim's, which had drifted apart.
 #
 # The target is RELEASE_VERSION from gate-versions.sh, passed as --target. It's
@@ -34,7 +34,7 @@
 #
 # Run via: composer test:upgrade [baseline-version]
 #
-# @package  Livingword.Build
+# @package  Cwmreadingplans.Build
 # @since    __DEPLOY_VERSION__
 
 set -euo pipefail
@@ -91,8 +91,8 @@ if [ -z "$BASEVER" ] || [ "$RELEASE_VERSION" = "$BASEVER" ]; then
     not_applicable
 fi
 
-BASEZIP="build/dist/pkg_livingword-${BASEVER}.zip"
-NEWZIP="build/dist/pkg_livingword-${ARTIFACT_VERSION}.zip"
+BASEZIP="build/dist/pkg_cwmreadingplans-${BASEVER}.zip"
+NEWZIP="build/dist/pkg_cwmreadingplans-${ARTIFACT_VERSION}.zip"
 
 echo "========================================================================"
 echo " UPGRADE TEST — ${BASEVER}  ->  ${RELEASE_VERSION}${LABEL_NOTE}"

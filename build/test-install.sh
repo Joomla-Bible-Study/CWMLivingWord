@@ -3,7 +3,7 @@
 # Clean-install release test.
 #
 # Resets every role=test install, builds the package at the version its
-# manifests carry, installs it into a LivingWord-free site (a true fresh
+# manifests carry, installs it into a CWM Reading Plans-free site (a true fresh
 # install — the install() scriptfile path plus the full install.sql), then
 # confirms every extension in the package actually registered.
 #
@@ -18,7 +18,7 @@
 # upgrade test (install the previous stable, upgrade to this, re-verify), which
 # is the path that matters for schema changes like the 5.6.0 tagging work.
 #
-# @package  Livingword.Build
+# @package  Cwmreadingplans.Build
 # @since    __DEPLOY_VERSION__
 
 set -euo pipefail
@@ -32,10 +32,10 @@ BIN="libraries/vendor/bin"
 . "$ROOT/build/gate-versions.sh"
 gate_resolve_versions || exit 1
 
-ZIP="build/dist/pkg_livingword-${ARTIFACT_VERSION}.zip"
+ZIP="build/dist/pkg_cwmreadingplans-${ARTIFACT_VERSION}.zip"
 
 echo "========================================================================"
-echo " CLEAN-INSTALL TEST — pkg_livingword ${RELEASE_VERSION}${LABEL_NOTE}"
+echo " CLEAN-INSTALL TEST — pkg_cwmreadingplans ${RELEASE_VERSION}${LABEL_NOTE}"
 echo "========================================================================"
 
 echo "-- [1/5] reset test site(s) to a clean slate"

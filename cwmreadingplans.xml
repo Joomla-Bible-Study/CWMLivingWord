@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+    <name>com_cwmreadingplans</name>
+    <author>CWM Team</author>
+    <authorEmail>info@christianwebministries.org</authorEmail>
+    <authorUrl>www.christianwebministries.org</authorUrl>
+    <copyright>(C) 2026 CWM Team All rights reserved.</copyright>
+    <version>1.0.0</version>
+    <creationDate>2026-12-15</creationDate>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <description>COM_CWMREADINGPLANS_XML_DESCRIPTION</description>
+    <namespace path="src">CWM\Component\Cwmreadingplans</namespace>
+
+    <compatibility>
+        <cms>
+            <targetplatform name="joomla" version="5[.0-9]" />
+            <targetplatform name="joomla" version="6[.0-9]" />
+        </cms>
+        <php minimum="8.3.0" />
+    </compatibility>
+
+    <scriptfile>script.php</scriptfile>
+
+    <languages folder="site/language">
+        <language tag="cs-CZ">cs-CZ/com_cwmreadingplans.ini</language>
+        <language tag="de-DE">de-DE/com_cwmreadingplans.ini</language>
+        <language tag="en-GB">en-GB/com_cwmreadingplans.ini</language>
+        <language tag="es-ES">es-ES/com_cwmreadingplans.ini</language>
+        <language tag="fr-FR">fr-FR/com_cwmreadingplans.ini</language>
+        <language tag="hu-HU">hu-HU/com_cwmreadingplans.ini</language>
+        <language tag="it-IT">it-IT/com_cwmreadingplans.ini</language>
+        <language tag="ja-JP">ja-JP/com_cwmreadingplans.ini</language>
+        <language tag="ko-KR">ko-KR/com_cwmreadingplans.ini</language>
+        <language tag="nl-NL">nl-NL/com_cwmreadingplans.ini</language>
+        <language tag="nb-NO">nb-NO/com_cwmreadingplans.ini</language>
+        <language tag="pt-BR">pt-BR/com_cwmreadingplans.ini</language>
+        <language tag="ru-RU">ru-RU/com_cwmreadingplans.ini</language>
+        <language tag="zh-CN">zh-CN/com_cwmreadingplans.ini</language>
+    </languages>
+
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+        </sql>
+    </install>
+
+    <uninstall>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+        </sql>
+    </uninstall>
+
+    <update>
+        <schemas>
+            <schemapath type="mysql">sql/updates/mysql</schemapath>
+        </schemas>
+    </update>
+
+    <media destination="com_cwmreadingplans" folder="media/com_cwmreadingplans">
+        <folder>css</folder>
+        <folder>js</folder>
+    </media>
+
+    <files folder="site">
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+
+    <administration>
+        <menu img="class:component">COM_CWMREADINGPLANS</menu>
+        <submenu>
+            <menu link="option=com_cwmreadingplans&amp;view=cwmcpanel"
+                  view="cwmcpanel"
+                  alt="CWM Reading Plans/ControlPanel">
+                COM_CWMREADINGPLANS_CPANEL
+            </menu>
+            <menu link="option=com_cwmreadingplans&amp;view=cwmplans"
+                  view="cwmplans"
+                  alt="CWM Reading Plans/Plans">
+                COM_CWMREADINGPLANS_MANAGE_PLANS
+            </menu>
+            <menu link="option=com_cwmreadingplans&amp;view=cwmlinks"
+                  view="cwmlinks"
+                  alt="CWM Reading Plans/Links">
+                COM_CWMREADINGPLANS_MANAGE_LINKS
+            </menu>
+            <menu link="option=com_cwmreadingplans&amp;view=cwmgroups"
+                  view="cwmgroups"
+                  alt="CWM Reading Plans/Groups">
+                COM_CWMREADINGPLANS_MANAGE_GROUPS
+            </menu>
+            <menu link="option=com_cwmreadingplans&amp;view=cwmtools"
+                  view="cwmtools"
+                  alt="CWM Reading Plans/Tools">
+                COM_CWMREADINGPLANS_MANAGE_TOOLS
+            </menu>
+            <menu link="option=com_cwmreadingplans&amp;view=cwmusers"
+                  view="cwmusers"
+                  alt="CWM Reading Plans/Users">
+                COM_CWMREADINGPLANS_MANAGE_SUBSCRIBERS
+            </menu>
+        </submenu>
+
+        <files folder="admin">
+            <filename>access.xml</filename>
+            <filename>config.xml</filename>
+            <filename>copyright.txt</filename>
+            <filename>LICENSE.txt</filename>
+            <folder>forms</folder>
+            <folder>services</folder>
+            <folder>sql</folder>
+            <folder>src</folder>
+            <folder>tmpl</folder>
+        </files>
+
+        <languages folder="admin/language">
+            <language tag="cs-CZ">cs-CZ/com_cwmreadingplans.ini</language>
+            <language tag="cs-CZ">cs-CZ/com_cwmreadingplans.sys.ini</language>
+            <language tag="de-DE">de-DE/com_cwmreadingplans.ini</language>
+            <language tag="de-DE">de-DE/com_cwmreadingplans.sys.ini</language>
+            <language tag="en-GB">en-GB/com_cwmreadingplans.ini</language>
+            <language tag="en-GB">en-GB/com_cwmreadingplans.sys.ini</language>
+            <language tag="es-ES">es-ES/com_cwmreadingplans.ini</language>
+            <language tag="es-ES">es-ES/com_cwmreadingplans.sys.ini</language>
+            <language tag="fr-FR">fr-FR/com_cwmreadingplans.ini</language>
+            <language tag="fr-FR">fr-FR/com_cwmreadingplans.sys.ini</language>
+            <language tag="hu-HU">hu-HU/com_cwmreadingplans.ini</language>
+            <language tag="hu-HU">hu-HU/com_cwmreadingplans.sys.ini</language>
+            <language tag="it-IT">it-IT/com_cwmreadingplans.ini</language>
+            <language tag="it-IT">it-IT/com_cwmreadingplans.sys.ini</language>
+            <language tag="ja-JP">ja-JP/com_cwmreadingplans.ini</language>
+            <language tag="ja-JP">ja-JP/com_cwmreadingplans.sys.ini</language>
+            <language tag="ko-KR">ko-KR/com_cwmreadingplans.ini</language>
+            <language tag="ko-KR">ko-KR/com_cwmreadingplans.sys.ini</language>
+            <language tag="nl-NL">nl-NL/com_cwmreadingplans.ini</language>
+            <language tag="nl-NL">nl-NL/com_cwmreadingplans.sys.ini</language>
+            <language tag="nb-NO">nb-NO/com_cwmreadingplans.ini</language>
+            <language tag="nb-NO">nb-NO/com_cwmreadingplans.sys.ini</language>
+            <language tag="pt-BR">pt-BR/com_cwmreadingplans.ini</language>
+            <language tag="pt-BR">pt-BR/com_cwmreadingplans.sys.ini</language>
+            <language tag="ru-RU">ru-RU/com_cwmreadingplans.ini</language>
+            <language tag="ru-RU">ru-RU/com_cwmreadingplans.sys.ini</language>
+            <language tag="zh-CN">zh-CN/com_cwmreadingplans.ini</language>
+            <language tag="zh-CN">zh-CN/com_cwmreadingplans.sys.ini</language>
+        </languages>
+    </administration>
+
+    <!-- Web Services API. The routes themselves are registered by
+         plg_webservices_cwmreadingplans; without that plugin enabled these files
+         ship but nothing reaches them. -->
+    <api>
+        <files folder="api">
+            <folder>src</folder>
+        </files>
+    </api>
+</extension>

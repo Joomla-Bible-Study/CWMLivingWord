@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Administrator\Model;
+namespace CWM\Component\Cwmreadingplans\Administrator\Model;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -36,7 +36,7 @@ class CwmtoolModel extends AdminModel
      */
     public function getForm($data = [], $loadData = true): mixed
     {
-        $form = $this->loadForm('com_livingword.tool', 'tool', ['control' => 'jform', 'load_data' => $loadData]);
+        $form = $this->loadForm('com_cwmreadingplans.tool', 'tool', ['control' => 'jform', 'load_data' => $loadData]);
 
         if ($form === null) {
             return false;
@@ -75,7 +75,7 @@ class CwmtoolModel extends AdminModel
      */
     protected function loadFormData(): mixed
     {
-        $data = Factory::getApplication()->getUserState('com_livingword.edit.cwmtool.data', []);
+        $data = Factory::getApplication()->getUserState('com_cwmreadingplans.edit.cwmtool.data', []);
 
         if (empty($data)) {
             $data = $this->getItem();
@@ -94,6 +94,6 @@ class CwmtoolModel extends AdminModel
      */
     protected function cleanCache($group = null, int $client_id = 0): void
     {
-        parent::cleanCache('com_livingword');
+        parent::cleanCache('com_cwmreadingplans');
     }
 }

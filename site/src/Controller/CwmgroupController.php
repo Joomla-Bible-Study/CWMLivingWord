@@ -1,20 +1,20 @@
 <?php
 
 /**
- * @package    Livingword.Site
+ * @package    Cwmreadingplans.Site
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Site\Controller;
+namespace CWM\Component\Cwmreadingplans\Site\Controller;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
 
 // phpcs:enable PSR1.Files.SideEffects
 
-use CWM\Component\Livingword\Site\Helper\CwmgroupHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmgroupHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\BaseController;
@@ -48,7 +48,7 @@ class CwmgroupController extends BaseController
         if ($userId === 0) {
             if ($token !== '') {
                 $this->setRedirect(
-                    Route::_('index.php?option=com_livingword&view=cwminvite&token=' . urlencode($token), false)
+                    Route::_('index.php?option=com_cwmreadingplans&view=cwminvite&token=' . urlencode($token), false)
                 );
 
                 return;
@@ -72,8 +72,8 @@ class CwmgroupController extends BaseController
         }
 
         if ($groupId === 0) {
-            $this->app->enqueueMessage(Text::_('COM_LIVINGWORD_GROUP_NOT_FOUND'), 'error');
-            $this->setRedirect(Route::_('index.php?option=com_livingword&view=cwmgroups', false));
+            $this->app->enqueueMessage(Text::_('COM_CWMREADINGPLANS_GROUP_NOT_FOUND'), 'error');
+            $this->setRedirect(Route::_('index.php?option=com_cwmreadingplans&view=cwmgroups', false));
 
             return;
         }
@@ -81,12 +81,12 @@ class CwmgroupController extends BaseController
         $result = CwmgroupHelper::joinGroup($db, $groupId, $userId);
 
         if ($result) {
-            $this->app->enqueueMessage(Text::_('COM_LIVINGWORD_GROUP_JOINED'), 'success');
+            $this->app->enqueueMessage(Text::_('COM_CWMREADINGPLANS_GROUP_JOINED'), 'success');
         } else {
-            $this->app->enqueueMessage(Text::_('COM_LIVINGWORD_GROUP_ALREADY_MEMBER'), 'notice');
+            $this->app->enqueueMessage(Text::_('COM_CWMREADINGPLANS_GROUP_ALREADY_MEMBER'), 'notice');
         }
 
-        $this->setRedirect(Route::_('index.php?option=com_livingword&view=cwmgroupdetail&group_id=' . $groupId, false));
+        $this->setRedirect(Route::_('index.php?option=com_cwmreadingplans&view=cwmgroupdetail&group_id=' . $groupId, false));
     }
 
     /**
@@ -105,8 +105,8 @@ class CwmgroupController extends BaseController
         $groupId = $this->input->getInt('group_id', 0);
 
         if ($userId === 0 || $groupId === 0) {
-            $this->app->enqueueMessage(Text::_('COM_LIVINGWORD_GROUP_INVALID_REQUEST'), 'error');
-            $this->setRedirect(Route::_('index.php?option=com_livingword&view=cwmgroups', false));
+            $this->app->enqueueMessage(Text::_('COM_CWMREADINGPLANS_GROUP_INVALID_REQUEST'), 'error');
+            $this->setRedirect(Route::_('index.php?option=com_cwmreadingplans&view=cwmgroups', false));
 
             return;
         }
@@ -115,8 +115,8 @@ class CwmgroupController extends BaseController
 
         CwmgroupHelper::leaveGroup($db, $groupId, $userId);
 
-        $this->app->enqueueMessage(Text::_('COM_LIVINGWORD_GROUP_LEFT'), 'success');
-        $this->setRedirect(Route::_('index.php?option=com_livingword&view=cwmgroups', false));
+        $this->app->enqueueMessage(Text::_('COM_CWMREADINGPLANS_GROUP_LEFT'), 'success');
+        $this->setRedirect(Route::_('index.php?option=com_cwmreadingplans&view=cwmgroups', false));
     }
 
     /**
@@ -136,8 +136,8 @@ class CwmgroupController extends BaseController
         $targetUserId  = $this->input->getInt('user_id', 0);
 
         if ($groupId === 0 || $targetUserId === 0) {
-            $this->app->enqueueMessage(Text::_('COM_LIVINGWORD_GROUP_INVALID_REQUEST'), 'error');
-            $this->setRedirect(Route::_('index.php?option=com_livingword&view=cwmgroups', false));
+            $this->app->enqueueMessage(Text::_('COM_CWMREADINGPLANS_GROUP_INVALID_REQUEST'), 'error');
+            $this->setRedirect(Route::_('index.php?option=com_cwmreadingplans&view=cwmgroups', false));
 
             return;
         }
@@ -146,14 +146,14 @@ class CwmgroupController extends BaseController
 
         if (!CwmgroupHelper::canManageGroup($db, $groupId, $currentUserId)) {
             $this->app->enqueueMessage(Text::_('JLIB_APPLICATION_ERROR_ACCESS_FORBIDDEN'), 'error');
-            $this->setRedirect(Route::_('index.php?option=com_livingword&view=cwmgroupdetail&group_id=' . $groupId, false));
+            $this->setRedirect(Route::_('index.php?option=com_cwmreadingplans&view=cwmgroupdetail&group_id=' . $groupId, false));
 
             return;
         }
 
         CwmgroupHelper::leaveGroup($db, $groupId, $targetUserId);
 
-        $this->app->enqueueMessage(Text::_('COM_LIVINGWORD_GROUP_MEMBER_REMOVED'), 'success');
-        $this->setRedirect(Route::_('index.php?option=com_livingword&view=cwmgroupdetail&group_id=' . $groupId, false));
+        $this->app->enqueueMessage(Text::_('COM_CWMREADINGPLANS_GROUP_MEMBER_REMOVED'), 'success');
+        $this->setRedirect(Route::_('index.php?option=com_cwmreadingplans&view=cwmgroupdetail&group_id=' . $groupId, false));
     }
 }

@@ -1,14 +1,14 @@
 <?php
 
 /**
- * @package    Livingword.Tests
+ * @package    Cwmreadingplans.Tests
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace CWM\Component\Livingword\Tests\Site\Helper;
+namespace CWM\Component\Cwmreadingplans\Tests\Site\Helper;
 
-use CWM\Component\Livingword\Site\Helper\CwmprogressHelper;
+use CWM\Component\Cwmreadingplans\Site\Helper\CwmprogressHelper;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\QueryInterface;
 use PHPUnit\Framework\Attributes\DataProvider;

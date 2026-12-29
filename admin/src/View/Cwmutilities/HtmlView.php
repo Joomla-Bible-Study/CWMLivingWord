@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package    Livingword.Admin
+ * @package    Cwmreadingplans.Admin
  * @copyright  (C) 2026 CWM Team All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
  * @link       https://www.christianwebministries.org
  */
 
-namespace CWM\Component\Livingword\Administrator\View\Cwmutilities;
+namespace CWM\Component\Cwmreadingplans\Administrator\View\Cwmutilities;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -41,15 +41,15 @@ class HtmlView extends BaseHtmlView
     #[\Override]
     public function display($tpl = null): void
     {
-        // Every task on this page needs LivingWord's Configure permission.
-        if (!$this->getCurrentUser()->authorise('core.admin', 'com_livingword')) {
+        // Every task on this page needs CWM Reading Plans's Configure permission.
+        if (!$this->getCurrentUser()->authorise('core.admin', 'com_cwmreadingplans')) {
             throw new \RuntimeException(Text::_('JLIB_APPLICATION_ERROR_ACCESS_FORBIDDEN'), 403);
         }
 
         $db    = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true)
             ->select($db->quoteName(['id', 'title']))
-            ->from($db->quoteName('#__livingword_plans'))
+            ->from($db->quoteName('#__cwmreadingplans_plans'))
             ->where($db->quoteName('published') . ' = 1')
             ->order($db->quoteName('ordering') . ' ASC');
         $db->setQuery($query);
@@ -69,7 +69,7 @@ class HtmlView extends BaseHtmlView
     {
         Factory::getApplication()->getInput()->set('hidemainmenu', true);
 
-        ToolbarHelper::title(Text::_('COM_LIVINGWORD_UTILITIES'), 'wrench');
-        ToolbarHelper::back('JTOOLBAR_BACK', 'index.php?option=com_livingword');
+        ToolbarHelper::title(Text::_('COM_CWMREADINGPLANS_UTILITIES'), 'wrench');
+        ToolbarHelper::back('JTOOLBAR_BACK', 'index.php?option=com_cwmreadingplans');
     }
 }
